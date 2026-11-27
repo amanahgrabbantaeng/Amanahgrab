@@ -5,73 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Amanah Grab — Ojek, Kurir, Mobil & Kuliner Multi-Kota</title>
   <meta name="theme-color" content="#059669" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <style>
-    .pac-container { z-index: 20000 !important; border-radius: 12px; font-family: inherit; box-shadow: 0 10px 25px rgba(0,0,0,0.18); }
-    .pac-item { padding: 8px 12px; font-size: 13px; cursor: pointer; }
-    .gmaps-app-link-btn {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
-      padding: 5px 10px; border-radius: 9px; font-size: 11px; font-weight: 800;
-      text-decoration: none;
-    }
-    .map-layer-bar {
-      position: absolute; top: 10px; right: 10px; z-index: 1000;
-      display: flex; gap: 4px; background: rgba(255,255,255,0.95);
-      padding: 4px; border-radius: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-      border: 1px solid rgba(0,0,0,0.08);
-    }
-    .map-layer-btn {
-      border: none; background: transparent; color: #344054;
-      font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 8px;
-      cursor: pointer; transition: all 0.15s;
-    }
-    .map-layer-btn.active {
-      background: #00aa13; color: #fff; box-shadow: 0 2px 6px rgba(0,170,19,0.28);
-    }
-    .map-locate-btn {
-      position: absolute; bottom: 12px; right: 10px; z-index: 1000;
-      background: #ffffff; color: #101828; border: 1px solid rgba(0,0,0,0.12);
-      width: 38px; height: 38px; border-radius: 11px; font-size: 17px;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    }
-    .map-locate-btn:active { transform: scale(0.95); }
-    .custom-realistic-pin {
-      position: relative; width: 38px; height: 46px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .custom-realistic-pin .pin-head {
-      width: 32px; height: 32px; border-radius: 50% 50% 50% 0;
-      background: linear-gradient(135deg, #00c817 0%, #00880f 100%);
-      transform: rotate(-45deg);
-      border: 3px solid #ffffff;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-      display: flex; align-items: center; justify-content: center;
-      position: relative; z-index: 2;
-    }
-    .custom-realistic-pin.dropoff .pin-head {
-      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-    }
-    .custom-realistic-pin .pin-head::after {
-      content: ""; width: 10px; height: 10px; background: #fff; border-radius: 50%;
-    }
-    .custom-realistic-pin .pin-pulse {
-      position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%);
-      width: 24px; height: 10px; border-radius: 50%;
-      background: rgba(0, 170, 19, 0.35);
-      animation: pinPulseAnim 1.8s infinite ease-out;
-      z-index: 1;
-    }
-    .custom-realistic-pin.dropoff .pin-pulse {
-      background: rgba(239, 68, 68, 0.35);
-    }
-    @keyframes pinPulseAnim {
-      0% { transform: translateX(-50%) scale(0.7); opacity: 0.9; }
-      100% { transform: translateX(-50%) scale(1.9); opacity: 0; }
-    }
-  </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<style>
+  .pac-container { z-index: 20000 !important; border-radius: 12px; font-family: inherit; box-shadow: 0 10px 25px rgba(0,0,0,0.18); }
+  .pac-item { padding: 7px 10px; font-size: 12px; cursor: pointer; }
+  .gmaps-app-link-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+    padding: 5px 10px; border-radius: 9px; font-size: 11px; font-weight: 800;
+    text-decoration: none;
+  }
+  .map-layer-bar {
+    position: absolute; top: 8px; right: 8px; z-index: 1000;
+    display: flex; gap: 3px; background: rgba(255,255,255,0.95);
+    padding: 3px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .map-layer-btn {
+    border: none; background: transparent; color: #344054;
+    font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 7px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .map-layer-btn.active {
+    background: #00aa13; color: #fff; box-shadow: 0 2px 6px rgba(0,170,19,0.28);
+  }
+  .map-locate-btn {
+    position: absolute; bottom: 10px; right: 8px; z-index: 1000;
+    background: #ffffff; color: #101828; border: 1px solid rgba(0,0,0,0.12);
+    width: 34px; height: 34px; border-radius: 10px; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .map-locate-btn:active { transform: scale(0.95); }
+  .custom-realistic-pin {
+    position: relative; width: 38px; height: 46px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .custom-realistic-pin .pin-head {
+    width: 32px; height: 32px; border-radius: 50% 50% 50% 0;
+    background: linear-gradient(135deg, #00c817 0%, #00880f 100%);
+    transform: rotate(-45deg);
+    border: 3px solid #ffffff;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+  }
+  .custom-realistic-pin.dropoff .pin-head {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  }
+  .custom-realistic-pin .pin-head::after {
+    content: ""; width: 10px; height: 10px; background: #fff; border-radius: 50%;
+  }
+  .custom-realistic-pin .pin-pulse {
+    position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%);
+    width: 24px; height: 10px; border-radius: 50%;
+    background: rgba(0, 170, 19, 0.35);
+    animation: pinPulseAnim 1.8s infinite ease-out;
+    z-index: 1;
+  }
+  .custom-realistic-pin.dropoff .pin-pulse {
+    background: rgba(239, 68, 68, 0.35);
+  }
+  @keyframes pinPulseAnim {
+    0% { transform: translateX(-50%) scale(0.7); opacity: 0.9; }
+    100% { transform: translateX(-50%) scale(1.9); opacity: 0; }
+  }
+</style>
   <style>
     :root {
       --primary: #00aa13;
@@ -88,111 +88,100 @@
       --info-text: #1d4ed8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 165px; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 112px; -webkit-tap-highlight-color: transparent; }
 
-    /* App Header */
+    /* App Header (Ultra Compact) */
     header {
       background: linear-gradient(135deg, #00aa13 0%, #007a0e 100%);
       color: #fff;
-      padding: 18px 16px 26px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 8px 24px rgba(0, 170, 19, 0.2);
+      padding: 8px 10px 10px;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 170, 19, 0.16);
     }
-    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .brand { display: flex; align-items: center; gap: 7px; }
     .brand-icon {
-      width: 46px; height: 46px; background: #fff; color: var(--primary);
-      border-radius: 15px; display: flex; align-items: center; justify-content: center;
-      font-size: 24px; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      width: 30px; height: 30px; background: #fff; color: var(--primary);
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
       flex-shrink: 0;
     }
-    .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
-    .brand p { font-size: 12px; opacity: 0.92; margin-top: 1px; }
+    .brand h1 { font-size: 14.5px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.1; }
+    .brand p { font-size: 9.5px; opacity: 0.9; margin-top: 1px; }
     .sync-badge {
-      font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.18);
-      backdrop-filter: blur(6px); padding: 6px 11px; border-radius: 999px;
-      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      font-size: 9.5px; font-weight: 700; background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px); padding: 3px 7.5px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
-    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #facc15; box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.28); transition: background 0.3s, box-shadow 0.3s; }
-    .dot-live.connected { background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.35); }
+    .dot-live { width: 6.5px; height: 6.5px; border-radius: 50%; background: #facc15; box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.28); transition: background 0.3s, box-shadow 0.3s; }
+    .dot-live.connected { background: #4ade80; box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.35); }
 
-    /* City Selector Badge */
+    /* City Selector Badge (Ultra Compact) */
     .city-selector-strip {
-      margin-top: 14px; background: rgba(0,0,0,0.2); border-radius: 14px; padding: 10px 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-top: 6px; background: rgba(0,0,0,0.2); border-radius: 9px; padding: 4px 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
-    .city-info { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+    .city-info { display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; }
     .city-select {
-      background: #fff; color: var(--text); border: none; padding: 6px 12px; border-radius: 999px;
-      font-weight: 800; font-size: 12px; cursor: pointer; outline: none; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      background: #fff; color: var(--text); border: none; padding: 3px 8px; border-radius: 999px;
+      font-weight: 800; font-size: 10.5px; cursor: pointer; outline: none;
     }
 
-    /* Promo / Quick Summary Strip */
+    /* Promo / Quick Summary Strip (Ultra Compact) */
     .quick-strip {
-      margin-top: 10px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 14px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; gap: 8px; flex-wrap: wrap;
+      margin-top: 4px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px; padding: 4px 8px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.5px; gap: 6px; flex-wrap: wrap;
     }
     .quick-strip strong { font-weight: 800; }
 
     /* Closed Banner */
     .closed-banner {
       background: #fef2f2; border: 1.5px solid #fecaca; color: #991b1b;
-      border-radius: 18px; padding: 14px 16px; margin-bottom: 14px;
-      display: none; align-items: flex-start; gap: 11px;
-      box-shadow: 0 4px 14px rgba(217, 45, 32, 0.08);
+      border-radius: 11px; padding: 8px 10px; margin-bottom: 7px;
+      display: none; align-items: flex-start; gap: 8px;
     }
     .closed-banner.show { display: flex; }
-    .closed-banner .cb-icon { font-size: 24px; line-height: 1; flex-shrink: 0; }
-    .closed-banner h4 { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
-    .closed-banner p { font-size: 12px; line-height: 1.45; color: #b91c1c; }
+    .closed-banner .cb-icon { font-size: 18px; line-height: 1; flex-shrink: 0; }
+    .closed-banner h4 { font-size: 11.5px; font-weight: 800; margin-bottom: 1px; }
+    .closed-banner p { font-size: 10px; line-height: 1.3; color: #b91c1c; }
 
-    /* Container & Sections */
-    .container { max-width: 540px; margin: 0 auto; padding: 14px; }
-    .section { display: none; animation: fadeIn 0.2s ease; }
+    /* Container & Sections (Ultra Compact) */
+    .container { max-width: 540px; margin: 0 auto; padding: 6px 8px; }
+    .section { display: none; animation: fadeIn 0.18s ease; }
     .section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
-      background: var(--card); border-radius: 20px; padding: 16px;
-      margin-bottom: 14px; box-shadow: 0 2px 10px rgba(16, 24, 40, 0.04);
+      background: var(--card); border-radius: 12px; padding: 8px 9px;
+      margin-bottom: 6px; box-shadow: 0 1px 5px rgba(16, 24, 40, 0.04);
       border: 1px solid var(--border);
     }
     .card-title {
-      font-size: 15px; font-weight: 800; margin-bottom: 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 800; margin-bottom: 5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
 
-    /* Service Mode Pills */
-    .mode-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .mode-pill {
-      border: 1.5px solid var(--border); background: #f9fafb; border-radius: 14px;
-      padding: 11px; text-align: left; cursor: pointer; transition: all 0.15s;
-    }
-    .mode-pill.active { border-color: var(--primary); background: var(--primary-soft); }
-    .mode-pill.active-car { border-color: #2563eb; background: #eff6ff; }
-    .mode-pill.active-pickup { border-color: #d97706; background: #fffbeb; }
-    .mode-pill .m-title { font-size: 13px; font-weight: 800; color: var(--text); display: block; }
-    .mode-pill .m-sub { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; line-height: 1.3; }
-
-    /* Fleet Filter Chips */
+    /* Fleet Filter Chips (Ultra Compact) */
     .fleet-chips {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px;
+      display: flex; gap: 4px; overflow-x: auto; padding-bottom: 1px; margin-bottom: 5px;
       scrollbar-width: none;
     }
     .fleet-chips::-webkit-scrollbar { display: none; }
 
-    /* Forms */
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: #344054; margin-bottom: 6px; }
+    /* Forms (Ultra Compact) */
+    .form-group { margin-bottom: 5px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 5px; }
+    .form-row-2 .form-group { margin-bottom: 0; }
+    label { display: block; font-size: 10px; font-weight: 700; color: #344054; margin-bottom: 2px; }
     input, select, textarea {
-      width: 100%; padding: 12px 13px; border: 1.5px solid var(--border);
-      border-radius: 12px; font-size: 14px; background: #fff; color: var(--text);
+      width: 100%; padding: 6px 8px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 11.5px; background: #fff; color: var(--text);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 170, 19, 0.12);
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0, 170, 19, 0.12);
     }
     select#adminFareCitySelect {
       border: 2px solid #28a745;
@@ -206,12 +195,12 @@
     /* Status Box Tarif */
     .tarif-status-box {
       display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11px;
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.4;
       border: 1px solid transparent;
     }
     .tarif-status-box.show { display: block; }
@@ -231,230 +220,210 @@
       border-color: #bfdbfe;
     }
 
-    /* Buttons */
+    /* Buttons (Ultra Compact) */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      width: 100%; padding: 13px 16px; border: none; border-radius: 14px;
-      font-size: 14px; font-weight: 800; cursor: pointer; transition: transform 0.1s, opacity 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      width: 100%; padding: 8px 11px; border: none; border-radius: 9px;
+      font-size: 11.5px; font-weight: 800; cursor: pointer; transition: transform 0.1s, opacity 0.15s;
       text-decoration: none;
     }
     .btn:active { transform: scale(0.985); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; background: #98a2b3 !important; }
-    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(0, 170, 19, 0.22); }
-    .btn-amber { background: #f59e0b; color: #fff; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.24); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 7px rgba(0, 170, 19, 0.18); }
+    .btn-amber { background: #f59e0b; color: #fff; box-shadow: 0 2px 7px rgba(245, 158, 11, 0.2); }
     .btn-gps {
       background: var(--info-bg); color: var(--info-text); border: 1px solid #c7d7fe;
-      margin-top: 7px; font-size: 12px; padding: 9px 12px; border-radius: 11px; font-weight: 700;
+      margin-top: 0; font-size: 10px; padding: 5.5px 7px; border-radius: 7px; font-weight: 700;
     }
     .btn-danger {
       background: #fef3f2; color: var(--danger); border: 1px solid #fecdca;
-      width: auto; padding: 6px 10px; font-size: 11px; border-radius: 9px; font-weight: 700; cursor: pointer;
+      width: auto; padding: 4px 7px; font-size: 10px; border-radius: 7px; font-weight: 700; cursor: pointer;
     }
     .btn-edit {
       background: #fffaeb; color: #b54708; border: 1px solid #fedf89;
-      width: auto; padding: 6px 10px; font-size: 11px; border-radius: 9px; font-weight: 700; cursor: pointer;
+      width: auto; padding: 4px 7px; font-size: 10px; border-radius: 7px; font-weight: 700; cursor: pointer;
     }
     .btn-ready {
       background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #a6f4c5;
-      width: auto; padding: 6px 10px; font-size: 11px; border-radius: 9px; font-weight: 800; cursor: pointer;
+      width: auto; padding: 4px 7px; font-size: 10px; border-radius: 7px; font-weight: 800; cursor: pointer;
     }
-    .btn-sm { width: auto; padding: 8px 12px; font-size: 12px; border-radius: 10px; }
+    .btn-sm { width: auto; padding: 6px 10px; font-size: 11px; border-radius: 8px; }
 
-    /* Driver Cards, Photo Avatar & Verification Badges */
+    /* Driver Cards (Ultra Compact — Single-Row Meta) */
     .driver-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 11px;
-      padding: 13px; border: 1.5px solid var(--border); border-radius: 16px;
-      margin-bottom: 10px; cursor: pointer; transition: all 0.15s; background: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 7px;
+      padding: 5.5px 7px; border: 1.5px solid var(--border); border-radius: 10px;
+      margin-bottom: 4px; cursor: pointer; transition: all 0.14s; background: #fff;
     }
+    .driver-item:last-child { margin-bottom: 0; }
     .driver-item.selected { border-color: var(--primary); background: var(--primary-soft); }
     .driver-item.offline { opacity: 0.62; background: #f9fafb; cursor: not-allowed; }
     .driver-item.busy { border-color: #fcd34d; background: #fffbeb; }
     .driver-item.busy.selected { border-color: #d97706; background: #fef3c7; }
     .driver-avatar {
-      width: 52px; height: 52px; border-radius: 15px; background: #eef2f6;
-      display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;
-      overflow: hidden; position: relative; border: 1.5px solid var(--border);
+      width: 32px; height: 32px; border-radius: 8px; background: #eef2f6;
+      display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+      overflow: hidden; position: relative; border: 1px solid var(--border);
     }
-    .driver-avatar img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .driver-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .driver-avatar.veh-car { background: #eff6ff; border-color: #bfdbfe; }
     .driver-avatar.veh-pickup { background: #fffbeb; border-color: #fde68a; }
     .driver-avatar.veh-bike { background: #f0fdf4; border-color: #bbf7d0; }
     .driver-item.selected .driver-avatar { border-color: var(--primary); }
     .driver-info { flex: 1; min-width: 0; }
-    .driver-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .driver-info h4 { font-size: 14px; font-weight: 800; }
+    .driver-name-row { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow: hidden; }
+    .driver-info h4 { font-size: 11.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
     .verified-badge {
-      display: inline-flex; align-items: center; gap: 3px;
+      display: inline-flex; align-items: center; gap: 2px;
       background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
-      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      font-size: 8.5px; font-weight: 800; padding: 0.5px 4.5px; border-radius: 999px; white-space: nowrap;
     }
     .unverified-badge {
-      display: inline-flex; align-items: center; gap: 3px;
+      display: inline-flex; align-items: center; gap: 2px;
       background: #f8fafc; color: #64748b; border: 1px solid #cbd5e1;
-      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      font-size: 8.5px; font-weight: 700; padding: 0.5px 4.5px; border-radius: 999px; white-space: nowrap;
     }
-    .doc-tags {
-      display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 5px;
+    .driver-info p {
+      font-size: 9.5px; color: var(--muted); margin-top: 1px; line-height: 1.15;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .doc-tag {
-      font-size: 10px; font-weight: 700; color: #1d4ed8; background: #eff6ff;
-      border: 1px solid #dbeafe; padding: 1px 6px; border-radius: 5px;
-    }
-    .driver-info p { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .eta-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      margin-top: 5px; font-size: 11px; font-weight: 800;
-      padding: 3px 8px; border-radius: 8px;
-    }
-    .eta-pill.ready {
-      background: #dcfce7; color: #15803d; border: 1px solid #86efac;
-    }
-    .eta-pill.busy {
-      background: #fef3c7; color: #b45309; border: 1px solid #fde68a;
-    }
-    .driver-self-actions {
-      display: flex; align-items: center; gap: 6px; margin-top: 7px; flex-wrap: wrap;
-    }
+    .driver-right-col { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .btn-driver-ready {
       background: #15803d; color: #fff; border: none;
-      padding: 6px 11px; border-radius: 9px; font-size: 11px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+      padding: 3px 6px; border-radius: 6px; font-size: 9px; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
     }
-    .btn-driver-ready:active { transform: scale(0.97); }
     .btn-driver-busy {
       background: #fffbeb; color: #b45309; border: 1px solid #fcd34d;
-      padding: 5px 9px; border-radius: 9px; font-size: 11px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 6px; border-radius: 6px; font-size: 9px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
     }
     .btn-map-pin {
       background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
-      margin-top: 6px; font-size: 12px; padding: 9px 12px; border-radius: 11px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+      margin-top: 0; font-size: 10px; padding: 5.5px 7px; border-radius: 7px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 100%;
     }
-    .gps-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; }
-    .gps-btn-row .btn { margin-top: 0; }
+    .gps-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 3px; }
     .map-picker-modal {
       position: fixed; inset: 0; background: rgba(16, 24, 40, 0.62);
-      z-index: 10000; display: none; align-items: center; justify-content: center; padding: 14px;
+      z-index: 10000; display: none; align-items: center; justify-content: center; padding: 12px;
     }
     .map-picker-modal.show { display: flex; }
     .map-picker-box {
-      background: #fff; border-radius: 20px; width: 100%; max-width: 500px;
-      padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 92vh; overflow-y: auto;
+      background: #fff; border-radius: 18px; width: 100%; max-width: 500px;
+      padding: 13px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 92vh; overflow-y: auto;
     }
     .map-picker-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px;
     }
-    .map-picker-header h3 { font-size: 15px; font-weight: 800; }
+    .map-picker-header h3 { font-size: 14px; font-weight: 800; }
     .map-close-btn {
-      background: #f2f4f7; border: none; border-radius: 9px; padding: 6px 10px;
-      font-size: 12px; font-weight: 800; cursor: pointer;
+      background: #f2f4f7; border: none; border-radius: 8px; padding: 5px 9px;
+      font-size: 11px; font-weight: 800; cursor: pointer;
     }
-    .map-search-row { display: flex; gap: 6px; margin-bottom: 10px; }
-    .map-search-row input { padding: 9px 11px; font-size: 13px; }
-    .map-search-row button { width: auto; padding: 9px 12px; font-size: 12px; border-radius: 11px; }
+    .map-search-row { display: flex; gap: 5px; margin-bottom: 8px; }
+    .map-search-row input { padding: 7.5px 10px; font-size: 12px; }
+    .map-search-row button { width: auto; padding: 7.5px 11px; font-size: 11.5px; border-radius: 9px; }
     .map-canvas-wrap {
-      position: relative; width: 100%; height: 250px; border-radius: 14px;
+      position: relative; width: 100%; height: 230px; border-radius: 12px;
       overflow: hidden; border: 1.5px solid var(--border); background: #e5e7eb;
     }
     .map-canvas-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .coord-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .coord-grid input { padding: 9px 11px; font-size: 12px; }
-    .map-actions-row { display: flex; gap: 8px; margin-top: 12px; }
-    .badge { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .coord-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .coord-grid input { padding: 7.5px 9px; font-size: 11.5px; }
+    .map-actions-row { display: flex; gap: 6px; margin-top: 9px; }
+    .badge { padding: 2px 6px; border-radius: 999px; font-size: 9px; font-weight: 800; white-space: nowrap; }
     .badge-online { background: #dcfce7; color: #15803d; }
     .badge-offline { background: #f2f4f7; color: #667085; }
     .badge-warn { background: #fef0c7; color: #a15c07; }
 
-    /* Shop Filter Chips */
-    .shop-chips {
-      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-    .shop-chips::-webkit-scrollbar { display: none; }
+    /* Chip Style */
     .chip {
       border: 1px solid var(--border); background: #fff; color: #344054;
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      cursor: pointer; white-space: nowrap; transition: all 0.15s;
+      padding: 3.5px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all 0.14s;
     }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Food Menu Grid */
-    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .menu-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 13px; border: 1px solid var(--border); border-radius: 15px; background: #fff;
+    /* Food Filter Bar & Menu Grid (Ultra Compact) */
+    .food-filter-row {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 5px; margin-bottom: 5px;
     }
-    .menu-meta h4 { font-size: 14px; font-weight: 800; line-height: 1.3; }
-    .menu-meta .shop { font-size: 11px; color: var(--primary-dark); font-weight: 700; margin-bottom: 2px; }
-    .menu-meta .price { font-size: 13px; font-weight: 800; color: var(--text); margin-top: 5px; }
-    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .food-filter-row input, .food-filter-row select {
+      padding: 6px 7.5px; font-size: 11px;
+    }
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 4px; }
+    .menu-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 5.5px 8px; border: 1px solid var(--border); border-radius: 9px; background: #fff;
+    }
+    .menu-meta { min-width: 0; flex: 1; }
+    .menu-meta h4 { font-size: 11.5px; font-weight: 800; line-height: 1.15; }
+    .menu-meta .shop-price-line {
+      font-size: 10px; color: var(--muted); margin-top: 1px;
+      display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .menu-meta .shop-tag { color: var(--primary-dark); font-weight: 700; white-space: nowrap; }
+    .menu-meta .price-tag { color: var(--text); font-weight: 800; white-space: nowrap; }
+    .qty-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .qty-btn {
-      width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border);
-      background: #f9fafb; font-weight: 800; font-size: 16px; cursor: pointer;
+      width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--border);
+      background: #f9fafb; font-weight: 800; font-size: 12.5px; cursor: pointer;
     }
     .qty-btn.plus { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Floating Checkout Bar */
+    /* Floating Checkout Bar (Compact) */
     .floating-cart {
-      position: fixed; bottom: 112px; left: 12px; right: 12px; max-width: 516px;
-      margin: 0 auto; background: #101828; color: #fff; border-radius: 16px;
-      padding: 11px 14px; display: none; justify-content: space-between; align-items: center;
-      gap: 10px; z-index: 9998; box-shadow: 0 10px 24px rgba(16, 24, 40, 0.25);
+      position: fixed; bottom: 56px; left: 8px; right: 8px; max-width: 520px;
+      margin: 0 auto; background: #101828; color: #fff; border-radius: 11px;
+      padding: 6px 9px; display: none; justify-content: space-between; align-items: center;
+      gap: 8px; z-index: 9998; box-shadow: 0 6px 16px rgba(16, 24, 40, 0.25);
     }
     .floating-cart.show { display: flex; }
-    .floating-cart .fc-title { font-size: 12px; color: #d0d5dd; }
-    .floating-cart .fc-total { font-size: 15px; font-weight: 800; color: #4ade80; }
+    .floating-cart .fc-title { font-size: 9.5px; color: #d0d5dd; }
+    .floating-cart .fc-total { font-size: 12px; font-weight: 800; color: #4ade80; }
     .floating-cart .fc-btn {
-      background: var(--primary); color: #fff; border: none; border-radius: 11px;
-      padding: 8px 13px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      background: var(--primary); color: #fff; border: none; border-radius: 7px;
+      padding: 5px 9px; font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation (Compact) */
     nav.bottom-nav {
-      position: fixed; bottom: 44px; left: 12px; right: 12px; max-width: 516px;
-      margin: 0 auto; height: 62px; background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: 18px;
+      position: fixed; bottom: 6px; left: 8px; right: 8px; max-width: 520px;
+      margin: 0 auto; height: 46px; background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: 13px;
       display: flex; justify-content: space-around; align-items: center; z-index: 9999;
-      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+      box-shadow: 0 5px 15px rgba(16, 24, 40, 0.12);
     }
     .nav-btn {
       flex: 1; height: 100%; border: none; background: none;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer;
+      gap: 1px; color: var(--muted); font-size: 9.5px; font-weight: 800; cursor: pointer;
     }
     .nav-btn.active { color: var(--primary); }
-    .nav-btn span.icon { font-size: 19px; }
+    .nav-btn span.icon { font-size: 14.5px; line-height: 1.05; }
 
-    /* Admin & History Panel */
+    /* Admin & History Panel (Compact) */
     .admin-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 11px 0; border-bottom: 1px solid var(--border); gap: 8px;
+      padding: 6px 0; border-bottom: 1px solid var(--border); gap: 6px;
     }
     .admin-row:last-child { border-bottom: none; }
-    .admin-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .admin-actions { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     .info-note {
-      font-size: 12px; color: #344054; background: #f8fafc;
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
-      font-weight: 600; line-height: 1.45;
-    }
-    .safety-banner {
-      font-size: 11.5px; color: #065f46; background: #ecfdf5;
-      border: 1px solid #a7f3d0; border-radius: 12px; padding: 9px 12px; margin-bottom: 11px;
-      line-height: 1.45; display: flex; align-items: center; gap: 8px;
+      font-size: 10px; color: #344054; background: #f8fafc;
+      border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; margin-bottom: 5px;
+      font-weight: 600; line-height: 1.3;
     }
     .payment-box {
-      font-size: 12px; color: #065f46; background: #ecfdf5;
-      border: 1px solid #a7f3d0; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; line-height: 1.5;
+      font-size: 10px; color: #065f46; background: #ecfdf5;
+      border: 1px solid #a7f3d0; border-radius: 8px; padding: 5.5px 8px; margin-bottom: 5px; line-height: 1.3;
     }
-    .stats-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+    .stats-grid { display: grid; grid-template-columns: 1fr; gap: 5px; margin-bottom: 6px; }
     .checkbox-row {
-      display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: #344054;
+      display: flex; align-items: center; gap: 7px; margin-bottom: 7px; font-size: 11px; font-weight: 700; color: #344054;
     }
-    .checkbox-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); }
+    .checkbox-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); }
   </style>
 </head>
 <body>
@@ -466,20 +435,19 @@
         <div class="brand-icon">🛵</div>
         <div>
           <h1>Amanah Grab</h1>
-          <p>Ojek, Kurir, Mobil & Kuliner Sulawesi</p>
+          <p>Ojek, Kurir, Mobil & Kuliner</p>
         </div>
       </div>
       <div class="sync-badge" id="syncStatus">
-        <span class="dot-live" id="syncDot"></span> <span id="syncText">Menghubungkan...</span>
+        <span class="dot-live" id="syncDot"></span> <span id="syncText">Live</span>
       </div>
     </div>
 
-    <!-- Multi-City Selector Strip -->
     <div class="city-selector-strip">
       <div class="city-info">
-        <span style="font-size:18px;">📍</span>
+        <span style="font-size:13px;">📍</span>
         <div>
-          <span style="opacity:0.9; display:block; font-size:11px;">Wilayah Operasional</span>
+          <span style="opacity:0.85; display:block; font-size:8.5px; line-height:1.05;">Wilayah</span>
           <span id="activeCityLabel">Mendeteksi Kota...</span>
         </div>
       </div>
@@ -487,8 +455,8 @@
     </div>
 
     <div class="quick-strip" id="headerFareStrip">
-      <span>📍 Tarif Motor: <strong id="stripCityFare">Rp 8.000 / 3 km</strong> (<span id="stripExtraFare">+Rp 2.000/km</span>)</span>
-      <span>🕒 Jam Layanan: <strong id="stripHoursLabel">06.00 – 24.00</strong></span>
+      <span>Tarif: <strong id="stripCityFare">Rp 8.000 / 3 km</strong> (<span id="stripExtraFare">+Rp 2.000/km</span>)</span>
+      <span>Jam: <strong id="stripHoursLabel">06.00 – 24.00</strong></span>
     </div>
   </div>
 </header>
@@ -499,48 +467,31 @@
   <div class="closed-banner" id="closedServiceBanner">
     <div class="cb-icon">🌙</div>
     <div>
-      <h4>Layanan Tutup Sementara (Jam Istirahat Driver)</h4>
-      <p id="closedServiceDesc">Operasional Amanah Grab dibatasi agar driver beristirahat.</p>
+      <h4>Layanan Tutup Sementara</h4>
+      <p id="closedServiceDesc">Operasional dibatasi untuk istirahat driver.</p>
     </div>
   </div>
 
-  <!-- TAB 1: OJEK, KURIR, MINIBUS & PICK UP -->
+  <!-- TAB 1: OJEK, KURIR, MINIBUS & PICK UP (ULTRA COMPACT) -->
   <section id="tab-ojek" class="section active">
     <div class="card">
-      <div class="card-title">1. Pilih Layanan Armada</div>
-      <div class="mode-pills">
-        <button type="button" class="mode-pill active" id="pillRide" onclick="setServiceMode('Ojek Motor', 'BIKE', this)">
-          <span class="m-title">🛵 Ojek Motor</span>
-          <span class="m-sub">Antar penumpang cepat</span>
-        </button>
-        <button type="button" class="mode-pill" id="pillCourier" onclick="setServiceMode('Kurir / Titip Beli', 'BIKE', this)">
-          <span class="m-title">📦 Kurir / Titip</span>
-          <span class="m-sub">Kirim paket & belanja</span>
-        </button>
-        <button type="button" class="mode-pill" id="pillMinibus" onclick="setServiceMode('Mobil Minibus / Carter', 'CAR', this)">
-          <span class="m-title">🚗 Mobil Minibus</span>
-          <span class="m-sub">Avanza, keluarga & bandara</span>
-        </button>
-        <button type="button" class="mode-pill" id="pillPickup" onclick="setServiceMode('Mobil Pick Up Angkut', 'PICKUP', this)">
-          <span class="m-title">🛻 Mobil Pick Up</span>
-          <span class="m-sub">Angkut barang & pindahan</span>
-        </button>
+      <div class="card-title">
+        <span>1. Layanan & Driver</span>
+        <span style="font-size:10px; color:var(--muted); font-weight:700;" id="cityDriverCountLabel">0</span>
       </div>
-      <select id="serviceType" style="display:none;">
-        <option value="Ojek Motor">Ojek Motor</option>
-        <option value="Kurir / Titip Beli">Kurir / Titip Beli</option>
-        <option value="Mobil Minibus / Carter">Mobil Minibus / Carter</option>
-        <option value="Mobil Pick Up Angkut">Mobil Pick Up Angkut</option>
-      </select>
 
-      <div class="card-title" style="margin-top:4px;">2. Pilih Mitra Driver (<span id="cityDriverCountLabel">0</span>)</div>
-      <div class="safety-banner">
-        <span style="font-size:18px;">⏱️</span>
-        <span>Pilih mitra driver yang berstatus <strong>🟢 Siap</strong> atau <strong>🟡 Mengantar</strong>. Mitra driver dapat menekan tombol <strong>✅ Saya Sudah Siap</strong> begitu pengantaran selesai.</span>
+      <div class="form-group">
+        <select id="serviceType" aria-label="Jenis Layanan Armada" onchange="onServiceDropdownChange(this.value)">
+          <option value="Ojek Motor" data-fleet="BIKE">🛵 Ojek Motor</option>
+          <option value="Kurir / Titip Beli" data-fleet="BIKE">📦 Kurir / Titip Beli</option>
+          <option value="Mobil Minibus / Carter" data-fleet="CAR">🚗 Mobil Minibus</option>
+          <option value="Mobil Pick Up Angkut" data-fleet="PICKUP">🛻 Mobil Pick Up</option>
+        </select>
       </div>
+
       <div class="fleet-chips" id="fleetFilterChips">
-        <button type="button" class="chip active" data-fleet="ALL" onclick="setFleetFilter('ALL', this)">Semua Armada</button>
-        <button type="button" class="chip" data-fleet="READY" onclick="setFleetFilter('READY', this)">🟢 Siap Sekarang</button>
+        <button type="button" class="chip active" data-fleet="ALL" onclick="setFleetFilter('ALL', this)">Semua</button>
+        <button type="button" class="chip" data-fleet="READY" onclick="setFleetFilter('READY', this)">🟢 Siap</button>
         <button type="button" class="chip" data-fleet="BIKE" onclick="setFleetFilter('BIKE', this)">🛵 Motor</button>
         <button type="button" class="chip" data-fleet="CAR" onclick="setFleetFilter('CAR', this)">🚗 Minibus</button>
         <button type="button" class="chip" data-fleet="PICKUP" onclick="setFleetFilter('PICKUP', this)">🛻 Pick Up</button>
@@ -549,127 +500,126 @@
     </div>
 
     <div class="card">
-      <div class="card-title">3. Detail Rute & Pemesanan</div>
+      <div class="card-title">2. Rute & Pemesanan</div>
 
-      <div class="form-group">
-        <label>Nama Pemesan</label>
-        <input type="text" id="ojekName" placeholder="Contoh: Daeng Rahman" />
-      </div>
-      <div class="form-group">
-        <label>Lokasi Jemput / Muat Barang</label>
-        <input type="text" id="pickupLoc" placeholder="Alamat / Patokan jemput..." oninput="handleLocationTextInput('pickupLoc', 'ojek')" />
-        <div class="gps-btn-row">
-          <button type="button" class="btn btn-gps" onclick="getGPS('pickupLoc', 'ojek')">📍 GPS Saya</button>
-          <button type="button" class="btn-map-pin" onclick="openMapPinModal('pickupLoc', 'ojek')">🗺️ Tandai di Maps</button>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>Nama Pemesan</label>
+          <input type="text" id="ojekName" placeholder="Nama Anda..." />
         </div>
-      </div>
-      <div class="form-group">
-        <label>Tujuan Antar / Bongkar Barang</label>
-        <input type="text" id="dropoffLoc" placeholder="Alamat tujuan pengantaran..." oninput="handleLocationTextInput('dropoffLoc', 'ojek')" />
-        <div class="gps-btn-row">
-          <button type="button" class="btn btn-gps" onclick="getGPS('dropoffLoc', 'ojek')">📍 GPS Saya</button>
-          <button type="button" class="btn-map-pin" onclick="openMapPinModal('dropoffLoc', 'ojek')">🗺️ Tandai di Maps</button>
+        <div class="form-group">
+          <label>Pembayaran</label>
+          <select id="ojekPaymentMethod" onchange="renderPaymentInfo('ojekPaymentMethod', 'ojekPaymentDetails')">
+            <option value="Tunai (Cash)">💵 Tunai</option>
+            <option value="DANA">💙 DANA</option>
+            <option value="Transfer Bank">🏦 Bank</option>
+          </select>
         </div>
-      </div>
-
-      <div class="form-group">
-        <label>Metode Pembayaran</label>
-        <select id="ojekPaymentMethod" onchange="renderPaymentInfo('ojekPaymentMethod', 'ojekPaymentDetails')">
-          <option value="Tunai (Cash)">💵 Tunai (Cash)</option>
-          <option value="DANA">💙 DANA</option>
-          <option value="Transfer Bank">🏦 Transfer Bank</option>
-        </select>
       </div>
       <div class="payment-box" id="ojekPaymentDetails" style="display:none;"></div>
-      <div class="info-note" id="ojekFarePreview">Estimasi Jarak, Waktu & Tarif: Menghitung...</div>
+
       <div class="form-group">
-        <label id="ojekNoteLabel">Catatan Tambahan (Opsional)</label>
+        <label>Lokasi Jemput</label>
+        <input type="text" id="pickupLoc" placeholder="Alamat / Patokan jemput..." oninput="handleLocationTextInput('pickupLoc', 'ojek')" />
+        <div class="gps-btn-row">
+          <button type="button" class="btn btn-gps" onclick="getGPS('pickupLoc', 'ojek')">📍 GPS</button>
+          <button type="button" class="btn-map-pin" onclick="openMapPinModal('pickupLoc', 'ojek')">🗺️ Maps</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Tujuan Antar</label>
+        <input type="text" id="dropoffLoc" placeholder="Alamat tujuan..." oninput="handleLocationTextInput('dropoffLoc', 'ojek')" />
+        <div class="gps-btn-row">
+          <button type="button" class="btn btn-gps" onclick="getGPS('dropoffLoc', 'ojek')">📍 GPS</button>
+          <button type="button" class="btn-map-pin" onclick="openMapPinModal('dropoffLoc', 'ojek')">🗺️ Maps</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label id="ojekNoteLabel">Catatan (Opsional)</label>
         <input type="text" id="ojekNote" placeholder="Contoh: Pakai jaket hitam / titip beli..." />
       </div>
-      <button type="button" id="btnOrderOjek" class="btn btn-primary" onclick="orderOjek()">💬 Pesan Sekarang via WhatsApp</button>
+      <button type="button" id="btnOrderOjek" class="btn btn-primary" onclick="orderOjek()">💬 Pesan via WhatsApp</button>
     </div>
 
-    <!-- Banner Pendaftaran Mandiri Driver -->
-    <div class="card" style="background:#fffbeb; border-color:#fde68a; text-align:center;">
-      <div style="font-size:13px; font-weight:800; color:#92400e; margin-bottom:4px;">Gabung Jadi Mitra Driver Amanah Grab</div>
-      <p style="font-size:12px; color:#b45309; margin-bottom:10px;">Wajib melampirkan foto wajah, KTP, SIM & STNK aktif saat mendaftar.</p>
+    <!-- Link Daftar Driver Ringkas -->
+    <div style="text-align:center; padding:2px 4px 4px;">
       <a href="https://docs.google.com/forms/d/e/1FAIpQLScgf7Wf9-lNiLXAx0IJaL8YE_VdDiZW4eLTL9i_5z-rmSjP7w/viewform?usp=header"
-         target="_blank" rel="noopener noreferrer" class="btn btn-amber" style="font-size:13px;">
-        🛵🚗🛻 Daftar Jadi Mitra Driver Resmi
+         target="_blank" rel="noopener noreferrer"
+         style="font-size:10.5px; font-weight:800; color:#b45309; text-decoration:none;">
+        ➕ Daftar Mitra Driver Resmi ↗
       </a>
     </div>
   </section>
 
-  <!-- TAB 2: KULINER LOKAL -->
+  <!-- TAB 2: KULINER LOKAL (ULTRA COMPACT) -->
   <section id="tab-kuliner" class="section">
     <div class="card">
       <div class="card-title">
-        <span>🍽️ Kuliner Lokal Wilayah Aktif</span>
-        <span class="badge badge-online" id="kulinerStatusBadge">Live Menu</span>
+        <span>🍽️ Kuliner Lokal</span>
+        <span class="badge badge-online" id="kulinerStatusBadge">Live</span>
       </div>
-      <div class="form-group" style="margin-bottom:8px;">
-        <input type="text" id="searchMenu" placeholder="Cari menu, minuman, atau nama warung..." oninput="renderMenus()" />
+      <div class="food-filter-row">
+        <input type="text" id="searchMenu" placeholder="🔍 Cari menu / warung..." oninput="renderMenus()" />
+        <select id="shopSelectFilter" onchange="onShopDropdownChange(this.value)">
+          <option value="ALL">🏪 Semua Warung</option>
+        </select>
       </div>
-      <div id="shopChips" class="shop-chips"></div>
       <div id="menuList" class="menu-grid"></div>
     </div>
 
     <div class="card" id="checkoutCard" style="display:none;">
       <div class="card-title">🛒 Ringkasan & Pengantaran</div>
-      <div id="cartItems" style="font-size:13px; margin-bottom:10px;"></div>
+      <div id="cartItems" style="font-size:11px; margin-bottom:5px;"></div>
 
       <div class="form-group">
-        <label>Pilih Driver Pengantar (<span id="cityFoodCountLabel">0</span> siap sekarang)</label>
+        <label>Driver (<span id="cityFoodCountLabel">0</span> siap)</label>
         <select id="foodDriverSelect"></select>
-        <p style="font-size:11px; color:var(--muted); margin-top:4px;">Pilih driver yang berstatus Siap atau sedang mengantar untuk antrean berikutnya.</p>
-      </div>
-      <div class="form-group">
-        <label>Nama Pemesan</label>
-        <input type="text" id="foodName" placeholder="Nama Anda..." />
-      </div>
-      <div class="form-group">
-        <label>Alamat Antar</label>
-        <input type="text" id="foodAddress" placeholder="Alamat lengkap pengantaran..." oninput="handleLocationTextInput('foodAddress', 'food')" />
-        <div class="gps-btn-row">
-          <button type="button" class="btn btn-gps" onclick="getGPS('foodAddress', 'food')">📍 GPS Saya</button>
-          <button type="button" class="btn-map-pin" onclick="openMapPinModal('foodAddress', 'food')">🗺️ Tandai di Maps</button>
-        </div>
       </div>
 
-      <div class="form-group">
-        <label>Metode Pembayaran</label>
-        <select id="foodPaymentMethod" onchange="renderPaymentInfo('foodPaymentMethod', 'foodPaymentDetails')">
-          <option value="Tunai (Cash)">💵 Tunai (Cash)</option>
-          <option value="DANA">💙 DANA</option>
-          <option value="Transfer Bank">🏦 Transfer Bank</option>
-        </select>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>Nama Pemesan</label>
+          <input type="text" id="foodName" placeholder="Nama Anda..." />
+        </div>
+        <div class="form-group">
+          <label>Pembayaran</label>
+          <select id="foodPaymentMethod" onchange="renderPaymentInfo('foodPaymentMethod', 'foodPaymentDetails')">
+            <option value="Tunai (Cash)">💵 Tunai</option>
+            <option value="DANA">💙 DANA</option>
+            <option value="Transfer Bank">🏦 Bank</option>
+          </select>
+        </div>
       </div>
       <div class="payment-box" id="foodPaymentDetails" style="display:none;"></div>
+
       <div class="form-group">
-        <label>Catatan Pesanan</label>
-        <input type="text" id="foodNote" placeholder="Opsional..." />
+        <label>Alamat Antar</label>
+        <input type="text" id="foodAddress" placeholder="Alamat pengantaran..." oninput="handleLocationTextInput('foodAddress', 'food')" />
+        <div class="gps-btn-row">
+          <button type="button" class="btn btn-gps" onclick="getGPS('foodAddress', 'food')">📍 GPS</button>
+          <button type="button" class="btn-map-pin" onclick="openMapPinModal('foodAddress', 'food')">🗺️ Maps</button>
+        </div>
       </div>
 
-      <div style="font-size:13px; border-top:1px dashed var(--border); padding-top:10px; margin-bottom:12px;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
-          <span>Subtotal Makanan</span>
-          <strong id="cartSubtotal">Rp 0</strong>
+      <div class="form-group">
+        <label>Catatan (Opsional)</label>
+        <input type="text" id="foodNote" placeholder="Contoh: Pedas sedang..." />
+      </div>
+
+      <div style="font-size:11px; border-top:1px dashed var(--border); padding-top:5px; margin-bottom:7px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+          <span>Menu & Ongkir (<span id="cartDistanceLabel">-</span>)</span>
+          <span><strong id="cartSubtotal">Rp 0</strong> + <strong id="cartDeliveryFee">Rp 0</strong></span>
         </div>
-        <div style="display:flex; justify-content:space-between; margin-bottom:5px; color:#344054;">
-          <span>Estimasi Jarak</span>
-          <strong id="cartDistanceLabel">-</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; margin-bottom:7px; color:#344054;">
-          <span>Ongkos Kirim (Ongkir)</span>
-          <strong id="cartDeliveryFee">Rp 0</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:16px; border-top:1px solid var(--border); padding-top:8px;">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:13.5px; border-top:1px solid var(--border); padding-top:4px; margin-top:3px;">
           <span>Total Bayar</span>
           <span id="cartTotal" style="color:var(--primary-dark);">Rp 0</span>
         </div>
       </div>
 
-      <button type="button" id="btnOrderFood" class="btn btn-primary" onclick="orderFood()">💬 Kirim Pesanan Kuliner via WhatsApp</button>
+      <button type="button" id="btnOrderFood" class="btn btn-primary" onclick="orderFood()">💬 Kirim Pesanan via WhatsApp</button>
     </div>
   </section>
 
@@ -680,7 +630,7 @@
         <span>📋 Riwayat & Frekuensi Driver</span>
         <span class="badge badge-online">Multi-Kota Kelola</span>
       </div>
-      <div class="form-group" style="margin-bottom:10px;">
+      <div class="form-group" style="margin-bottom:7px;">
         <label>Filter Berdasarkan Mitra Driver</label>
         <select id="historyDriverFilter" onchange="renderHistorySection()">
           <option value="ALL">Semua Mitra Driver</option>
@@ -693,7 +643,7 @@
     <!-- Login Box Admin -->
     <div class="card" id="adminLoginBox">
       <div class="card-title">🔒 Login Admin Amanah Grab</div>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.45;">
+      <p style="font-size:10.5px; color:var(--muted); margin-bottom:8px; line-height:1.35;">
         Masuk menggunakan Email & Kata Sandi Admin terdaftar untuk mengelola multi-kota & verifikasi surat driver.
       </p>
       <div class="form-group">
@@ -704,7 +654,7 @@
         <label>Kata Sandi</label>
         <input type="password" id="adminPassInput" placeholder="Masukkan kata sandi..." autocomplete="current-password" />
       </div>
-      <p id="adminLoginFeedback" style="font-size:12px; color:var(--danger); margin-bottom:10px; display:none; font-weight:700;"></p>
+      <p id="adminLoginFeedback" style="font-size:10.5px; color:var(--danger); margin-bottom:7px; display:none; font-weight:700;"></p>
       <button type="button" id="btnLoginAdmin" class="btn btn-primary" onclick="loginAdmin()">Masuk ke Panel Kelola</button>
     </div>
 
@@ -713,8 +663,8 @@
       <div class="card" style="background:var(--primary-soft); border-color:#a6f4c5;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
-            <strong style="color:var(--primary-dark); font-size:14px;">🛡️ Mode Admin Aktif</strong>
-            <p id="adminEmailLabel" style="font-size:12px; color:#15803d;">Tersambung ke Cloud Pusat</p>
+            <strong style="color:var(--primary-dark); font-size:12.5px;">🛡️ Mode Admin Aktif</strong>
+            <p id="adminEmailLabel" style="font-size:10.5px; color:#15803d;">Tersambung ke Cloud Pusat</p>
           </div>
           <button type="button" class="btn-danger" onclick="logoutAdmin()">Keluar</button>
         </div>
@@ -723,10 +673,7 @@
       <!-- Pengaturan Multi-Kota Baru -->
       <div class="card">
         <div class="card-title">➕ Tambahkan Wilayah Kota Baru</div>
-        <p style="font-size:11px; color:var(--muted); margin-bottom:10px;">
-          Tambahkan kota operasional baru di Sulawesi agar langsung tersedia di pilihan aplikasi.
-        </p>
-        <div class="form-group" style="margin-bottom:8px;">
+        <div class="form-group" style="margin-bottom:6px;">
           <input type="text" id="newCityNameInput" placeholder="Nama Kota (Contoh: Sengkang / Maros)" />
         </div>
         <button type="button" class="btn btn-primary btn-sm" onclick="addNewCity()">+ Tambahkan Kota Baru</button>
@@ -737,7 +684,7 @@
           <span>🕒 Jam Operasional & Istirahat Driver</span>
           <span class="badge badge-online" id="adminHoursStatusBadge">Otomatis</span>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
           <div class="form-group" style="margin-bottom:0;">
             <label>Jam Buka (0–23)</label>
             <input type="number" id="openHourInput" min="0" max="23" placeholder="6" />
@@ -747,7 +694,7 @@
             <input type="number" id="closeHourInput" min="1" max="24" placeholder="24" />
           </div>
         </div>
-        <div class="form-group" style="margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:7px;">
           <label>Mode Kendali Jam Operasional</label>
           <select id="forceCloseSelect">
             <option value="auto">⏰ Otomatis Sesuai Jam Buka – Tutup</option>
@@ -763,38 +710,32 @@
           <button type="button" class="btn-edit" onclick="loadGoogleSheetsData()">🔄 Refresh</button>
         </div>
         <div id="sheetDriverApplicantsList">
-          <p style="font-size:12px; color:var(--muted);">Memeriksa pendaftar dari Google Sheets...</p>
+          <p style="font-size:10.5px; color:var(--muted);">Memeriksa pendaftar dari Google Sheets...</p>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">💳 Info Pembayaran (DANA & Bank)</div>
-        <div class="form-group" style="margin-bottom:8px;"><label>Nomor DANA</label><input type="text" id="danaNumberInput" /></div>
-        <div class="form-group" style="margin-bottom:8px;"><label>Nama Akun DANA</label><input type="text" id="danaNameInput" /></div>
-        <div class="form-group" style="margin-bottom:8px;"><label>Nama Bank & Nomor Rekening</label><input type="text" id="bankAccountInput" /></div>
-        <div class="form-group" style="margin-bottom:10px;"><label>Atas Nama Rekening Bank</label><input type="text" id="bankHolderInput" /></div>
+        <div class="form-group"><label>Nomor DANA</label><input type="text" id="danaNumberInput" /></div>
+        <div class="form-group"><label>Nama Akun DANA</label><input type="text" id="danaNameInput" /></div>
+        <div class="form-group"><label>Nama Bank & Nomor Rekening</label><input type="text" id="bankAccountInput" /></div>
+        <div class="form-group" style="margin-bottom:7px;"><label>Atas Nama Rekening Bank</label><input type="text" id="bankHolderInput" /></div>
         <button type="button" class="btn btn-primary btn-sm" onclick="savePaymentSettings()">Simpan Info Pembayaran</button>
       </div>
 
       <!-- Pengaturan Google Maps API Key -->
       <div class="card">
         <div class="card-title">🗺️ Pengaturan Google Maps API Key</div>
-        <p style="font-size:11px; color:var(--muted); margin-bottom:10px; line-height:1.45;">
-          Masukkan Google Maps API Key Anda (aktifkan <strong>Maps JavaScript API</strong>, <strong>Places API</strong>, <strong>Geocoding API</strong>, dan <strong>Directions API</strong> di Google Cloud Console).
-        </p>
-        <div class="form-group" style="margin-bottom:8px;">
+        <div class="form-group" style="margin-bottom:6px;">
           <input type="text" id="googleMapsApiKeyInput" placeholder="AIzaSy..." />
         </div>
         <button type="button" class="btn btn-primary btn-sm" onclick="saveGoogleMapsApiKey()">Simpan & Aktifkan Google Maps</button>
-        <p id="gmapsKeyStatusText" style="font-size:11px; color:#047857; font-weight:700; margin-top:6px;"></p>
+        <p id="gmapsKeyStatusText" style="font-size:10px; color:#047857; font-weight:700; margin-top:4px;"></p>
       </div>
 
       <!-- Kartu Pengaturan Tarif Dinamis Per-Kota -->
       <div class="card">
         <div class="card-title">🚚 Kelola Tarif Ongkir Berbasis Wilayah</div>
-        <p style="font-size:11px; color:var(--muted); margin-bottom:10px;">
-          Pilih kota untuk mengatur tarif dasar, batas radius area kota, dan biaya tambahan per kilometer.
-        </p>
         <div class="form-group">
           <label for="adminFareCitySelect">Pilih Wilayah Kota</label>
           <select id="adminFareCitySelect" onchange="loadAdminFareInputs()"></select>
@@ -803,17 +744,17 @@
           <label for="adminNewCityInline" style="color:#15803d;">Nama Kota / Wilayah Baru</label>
           <input type="text" id="adminNewCityInline" placeholder="Contoh: Takalar" oninput="markFareDraftDirty()" />
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
           <div class="form-group">
-            <label for="cityFareInput">Ongkir Area Kota / Dasar (Rp)</label>
+            <label for="cityFareInput">Ongkir Dasar (Rp)</label>
             <input type="number" id="cityFareInput" value="8000" min="0" oninput="markFareDraftDirty()" />
           </div>
           <div class="form-group">
-            <label for="cityRadiusInput">Batas Jarak Area Kota (km)</label>
+            <label for="cityRadiusInput">Batas Radius (km)</label>
             <input type="number" id="cityRadiusInput" value="3" min="0" step="0.5" oninput="markFareDraftDirty()" />
           </div>
         </div>
-        <div class="form-group" style="margin-bottom:10px;">
+        <div class="form-group" style="margin-bottom:7px;">
           <label for="extraPerKmInput">Tarif Tambahan per Km (Rp)</label>
           <input type="number" id="extraPerKmInput" value="2000" min="0" oninput="markFareDraftDirty()" />
         </div>
@@ -821,48 +762,45 @@
         <div id="statusTarifKota" class="tarif-status-box" role="status" aria-live="polite"></div>
       </div>
 
-      <!-- Kelola Driver dengan Foto, Status Siap 30 Menit & Verifikasi Surat-surat -->
+      <!-- Kelola Driver -->
       <div class="card">
-        <div class="card-title">🛡️ Kelola Mitra Driver & Status 30 Menit</div>
-        <p style="font-size:11px; color:var(--muted); margin-bottom:10px;">
-          Setiap order mengaktifkan timer pengantaran ±30 menit secara otomatis, atau admin dapat mengatur status siap/sedang mengantar secara manual.
-        </p>
+        <div class="card-title">🛡️ Kelola Mitra Driver</div>
         <div class="form-group">
-          <input type="text" id="newDriverName" placeholder="Nama Lengkap / Panggilan Driver" style="margin-bottom:8px;" />
-          <input type="tel" id="newDriverWa" placeholder="Nomor WA (Contoh: 6281234567890)" style="margin-bottom:8px;" />
-          <input type="text" id="newDriverPin" placeholder="PIN Driver (4-6 angka, kosongkan = otomatis 4 angka akhir WA)" maxlength="8" style="margin-bottom:8px;" />
-          <input type="url" id="newDriverPhoto" placeholder="Link Foto Wajah Driver (URL Gambar https://..., opsional)" style="margin-bottom:8px;" />
-          <select id="newDriverCitySelect" style="margin-bottom:8px;"></select>
-          <select id="newDriverType" style="margin-bottom:8px;">
+          <input type="text" id="newDriverName" placeholder="Nama Lengkap / Panggilan Driver" style="margin-bottom:6px;" />
+          <input type="tel" id="newDriverWa" placeholder="Nomor WA (Contoh: 6281234567890)" style="margin-bottom:6px;" />
+          <input type="text" id="newDriverPin" placeholder="PIN Driver (4-6 angka, kosongkan = 4 angka akhir WA)" maxlength="8" style="margin-bottom:6px;" />
+          <input type="url" id="newDriverPhoto" placeholder="Link Foto Wajah Driver (URL Gambar https://..., opsional)" style="margin-bottom:6px;" />
+          <select id="newDriverCitySelect" style="margin-bottom:6px;"></select>
+          <select id="newDriverType" style="margin-bottom:6px;">
             <option value="Motor">🛵 Motor (Ojek & Kurir)</option>
             <option value="Mobil Minibus">🚗 Mobil Minibus (Avanza / Carter)</option>
             <option value="Mobil Pick Up">🛻 Mobil Pick Up (Angkut Barang)</option>
           </select>
-          <input type="text" id="newDriverBike" placeholder="Merk Kendaraan & Plat (Contoh: Beat - DD2395AN)" style="margin-bottom:8px;" />
-          <input type="text" id="newDriverDocsNote" placeholder="Catatan Admin: KTP, SIM C, STNK Aktif (Hanya dilihat Admin)" style="margin-bottom:8px;" />
+          <input type="text" id="newDriverBike" placeholder="Merk Kendaraan & Plat (Contoh: Beat - DD2395AN)" style="margin-bottom:6px;" />
+          <input type="text" id="newDriverDocsNote" placeholder="Catatan Admin: KTP, SIM C, STNK Aktif" style="margin-bottom:6px;" />
           <label class="checkbox-row">
             <input type="checkbox" id="newDriverVerified" checked />
-            <span>✅ Surat-surat Lengkap & Terverifikasi (KTP, SIM, STNK)</span>
+            <span>✅ Surat-surat Lengkap & Terverifikasi</span>
           </label>
-          <button type="button" class="btn btn-primary btn-sm" onclick="addDriver()">+ Tambah Driver Terverifikasi</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addDriver()">+ Tambah Driver</button>
         </div>
-        <div id="adminDriverList" style="margin-top:12px;"></div>
+        <div id="adminDriverList" style="margin-top:8px;"></div>
       </div>
 
-      <!-- Kelola Menu Makanan dengan Pilihan Kota -->
+      <!-- Kelola Menu Makanan -->
       <div class="card">
         <div class="card-title">
           <span>🍔 Kelola Menu Kuliner</span>
-          <button type="button" class="btn-edit" onclick="importPhotoMenusToCloud()">📥 Muat Semua Menu</button>
+          <button type="button" class="btn-edit" onclick="importPhotoMenusToCloud()">📥 Muat Menu</button>
         </div>
         <div class="form-group">
-          <input type="text" id="newMenuName" placeholder="Nama Makanan/Minuman" style="margin-bottom:8px;" />
-          <input type="text" id="newMenuShop" placeholder="Nama Warung / Kedai" style="margin-bottom:8px;" />
-          <input type="number" id="newMenuPrice" placeholder="Harga (angka saja)" style="margin-bottom:8px;" />
-          <select id="newMenuCitySelect" style="margin-bottom:8px;"></select>
-          <button type="button" class="btn btn-primary btn-sm" onclick="addMenu()">+ Tambah Menu ke Database</button>
+          <input type="text" id="newMenuName" placeholder="Nama Makanan/Minuman" style="margin-bottom:6px;" />
+          <input type="text" id="newMenuShop" placeholder="Nama Warung / Kedai" style="margin-bottom:6px;" />
+          <input type="number" id="newMenuPrice" placeholder="Harga (angka saja)" style="margin-bottom:6px;" />
+          <select id="newMenuCitySelect" style="margin-bottom:6px;"></select>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addMenu()">+ Tambah Menu</button>
         </div>
-        <div id="adminMenuList" style="margin-top:12px;"></div>
+        <div id="adminMenuList" style="margin-top:8px;"></div>
       </div>
     </div>
   </section>
@@ -982,65 +920,9 @@
     activeTab: "ojek",
     cart: {},
     gpsCoords: { pickupLoc: null, dropoffLoc: null, foodAddress: null },
-    lastComputedOjek: null,
-    lastComputedFood: null,
     isAdmin: false,
     fareDirty: false
   };
-
-  let googleMapInstance = null;
-  let googleMarkerInstance = null;
-  let googlePlacesAutocomplete = null;
-  let googleGeocoder = null;
-  let googleDirectionsService = null;
-  let googleMapsLoadPromise = null;
-
-  function getEffectiveGoogleMapsKey() {
-    if (state.googleMapsApiKey && String(state.googleMapsApiKey).trim()) {
-      return String(state.googleMapsApiKey).trim();
-    }
-    try {
-      return (localStorage.getItem("amanah_gmaps_api_key") || "").trim();
-    } catch (e) {
-      return "";
-    }
-  }
-
-  function loadGoogleMapsSdk() {
-    const apiKey = getEffectiveGoogleMapsKey();
-    if (!apiKey) return Promise.resolve(false);
-    if (window.google && window.google.maps) {
-      if (!googleGeocoder && window.google.maps.Geocoder) googleGeocoder = new window.google.maps.Geocoder();
-      if (!googleDirectionsService && window.google.maps.DirectionsService) googleDirectionsService = new window.google.maps.DirectionsService();
-      return Promise.resolve(true);
-    }
-    if (googleMapsLoadPromise) return googleMapsLoadPromise;
-    googleMapsLoadPromise = new Promise((resolve) => {
-      const existing = document.getElementById("gmaps-sdk-script");
-      if (existing) {
-        existing.addEventListener("load", () => resolve(Boolean(window.google && window.google.maps)));
-        existing.addEventListener("error", () => resolve(false));
-        return;
-      }
-      const script = document.createElement("script");
-      script.id = "gmaps-sdk-script";
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places`;
-      script.async = true;
-      script.defer = true;
-      script.onload = () => {
-        if (window.google && window.google.maps) {
-          if (window.google.maps.Geocoder) googleGeocoder = new window.google.maps.Geocoder();
-          if (window.google.maps.DirectionsService) googleDirectionsService = new window.google.maps.DirectionsService();
-          resolve(true);
-        } else {
-          resolve(false);
-        }
-      };
-      script.onerror = () => resolve(false);
-      document.head.appendChild(script);
-    });
-    return googleMapsLoadPromise;
-  }
 
   function getDriverDeliveryStatus(drv) {
     if (!drv || !drv.online) {
@@ -1127,7 +1009,7 @@
     return { category: "BIKE", icon: "🛵", label: "Motor", avatarClass: "veh-bike", simLabel: "SIM C" };
   }
 
-  function renderDriverAvatarHtml(drv, veh, sizePx = 52) {
+  function renderDriverAvatarHtml(drv, veh, sizePx = 32) {
     const photoUrl = String(drv.photoUrl || "").trim();
     if (photoUrl && /^https?:\/\//i.test(photoUrl)) {
       return `<div class="driver-avatar ${veh.avatarClass}" style="width:${sizePx}px; height:${sizePx}px;">
@@ -1137,16 +1019,29 @@
     return `<div class="driver-avatar ${veh.avatarClass}" style="width:${sizePx}px; height:${sizePx}px;">${veh.icon}</div>`;
   }
 
-  // Firebase Realtime Database selalu menjadi sumber utama untuk tarif lintas perangkat
   function getCityFareConfig(cityName) {
     const target = cityName || state.activeCity || "Bantaeng";
+    let localOverride = null;
+    try {
+      const localMap = JSON.parse(localStorage.getItem("amanah_grab_fare_config_v1") || "{}") || {};
+      if (localMap[target]) localOverride = localMap[target];
+      else {
+        const lk = Object.keys(localMap).find(k => k.toLowerCase() === target.toLowerCase());
+        if (lk) localOverride = localMap[lk];
+      }
+    } catch (e) {}
+
     const allConfigs = state.fareConfig || defaultFareByCity;
-    if (allConfigs[target]) return allConfigs[target];
-    const matchedKey = Object.keys(allConfigs).find(
-      (k) => k.toLowerCase() === target.toLowerCase()
-    );
-    if (matchedKey) return allConfigs[matchedKey];
-    return defaultFareByCity[target] || { cityFare: 8000, cityRadiusKm: 3, extraPerKm: 2000 };
+    let cloudCfg = allConfigs[target];
+    if (!cloudCfg) {
+      const matchedKey = Object.keys(allConfigs).find(k => k.toLowerCase() === target.toLowerCase());
+      if (matchedKey) cloudCfg = allConfigs[matchedKey];
+    }
+
+    if (localOverride && cloudCfg) {
+      return Number(localOverride.updatedAt || 0) >= Number(cloudCfg.updatedAt || 0) ? localOverride : cloudCfg;
+    }
+    return localOverride || cloudCfg || { cityFare: 8000, cityRadiusKm: 3, extraPerKm: 2000 };
   }
 
   function calculateFareByDistance(km, cityName) {
@@ -1192,12 +1087,12 @@
     if (!status.isOpen) {
       if (banner) banner.classList.add("show");
       if (desc) desc.textContent = status.reason;
-      if (btnOjek) { btnOjek.disabled = true; btnOjek.textContent = "🌙 Layanan Tutup (Istirahat)"; }
-      if (btnFood) { btnFood.disabled = true; btnFood.textContent = "🌙 Layanan Tutup (Istirahat)"; }
+      if (btnOjek) { btnOjek.disabled = true; btnOjek.textContent = "🌙 Layanan Tutup"; }
+      if (btnFood) { btnFood.disabled = true; btnFood.textContent = "🌙 Layanan Tutup"; }
     } else {
       if (banner) banner.classList.remove("show");
-      if (btnOjek) { btnOjek.disabled = false; btnOjek.textContent = "💬 Pesan Sekarang via WhatsApp"; }
-      if (btnFood) { btnFood.disabled = false; btnFood.textContent = "💬 Kirim Pesanan Kuliner via WhatsApp"; }
+      if (btnOjek) { btnOjek.disabled = false; btnOjek.textContent = "💬 Pesan via WhatsApp"; }
+      if (btnFood) { btnFood.disabled = false; btnFood.textContent = "💬 Kirim Pesanan via WhatsApp"; }
     }
   }
 
@@ -1236,8 +1131,7 @@
 
   function setActiveCity(cityName) {
     state.activeCity = cityName;
-    state.lastComputedOjek = null;
-    state.lastComputedFood = null;
+    state.selectedShop = "ALL";
     const label = document.getElementById("activeCityLabel");
     if (label) label.textContent = cityName;
     const select = document.getElementById("userCitySelect");
@@ -1711,8 +1605,8 @@
     const key = `${coordA.lat.toFixed(5)},${coordA.lng.toFixed(5)}->${coordB.lat.toFixed(5)},${coordB.lng.toFixed(5)}`;
     if (routeDistanceCache[key]) return routeDistanceCache[key];
 
-    await loadGoogleMapsSdk();
-    if (googleDirectionsService && window.google && window.google.maps) {
+    if (typeof loadGoogleMapsSdk === "function") await loadGoogleMapsSdk();
+    if (typeof googleDirectionsService !== "undefined" && googleDirectionsService && window.google && window.google.maps) {
       const gKm = await new Promise((resolve) => {
         googleDirectionsService.route(
           {
@@ -1759,8 +1653,8 @@
     const cacheKey = `${state.activeCity.toLowerCase()}::${clean.toLowerCase()}`;
     if (geocodeCache[cacheKey]) return geocodeCache[cacheKey];
 
-    await loadGoogleMapsSdk();
-    if (googleGeocoder) {
+    if (typeof loadGoogleMapsSdk === "function") await loadGoogleMapsSdk();
+    if (typeof googleGeocoder !== "undefined" && googleGeocoder) {
       const qGoogle = clean.toLowerCase().includes(state.activeCity.toLowerCase()) ? clean : `${clean}, ${state.activeCity}`;
       const gCoords = await new Promise((resolve) => {
         googleGeocoder.geocode({ address: qGoogle, region: "ID" }, (results, status) => {
@@ -1821,36 +1715,15 @@
   };
 
   window.updateOjekEstimate = function() {
-    const preview = document.getElementById("ojekFarePreview");
-    if (!preview) return { km: 0, fare: 0 };
-
     const service = document.getElementById("serviceType")?.value || "Ojek Motor";
-    const cityDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity && d.online);
-    const chosen = cityDrivers.find(d => d.id === state.selectedDriverId) || cityDrivers.find(d => isDriverAvailable(d)) || cityDrivers[0];
-    let etaNote = `🟢 Siap melayani pengantaran Anda.`;
-    if (chosen) {
-      const st = getDriverDeliveryStatus(chosen);
-      if (st.isDelivering) {
-        etaNote = `🟡 Driver <strong>${escapeHtml(chosen.name)}</strong> sedang mengantar (masuk antrean berikutnya).`;
-      } else {
-        etaNote = `🟢 Driver <strong>${escapeHtml(chosen.name)}</strong> <strong>Siap Sekarang</strong>.`;
-      }
-    }
-
     const cPick = state.gpsCoords.pickupLoc;
     const cDrop = state.gpsCoords.dropoffLoc;
+    const cfg = getCityFareConfig(state.activeCity);
 
     if (!cPick || !cDrop) {
-      const cfg = getCityFareConfig(state.activeCity);
       let baseFare = Number(cfg.cityFare) || 8000;
       if (service.includes("Minibus")) baseFare = Math.round(baseFare * 2.5);
       if (service.includes("Pick Up")) baseFare = Math.round(baseFare * 3);
-
-      const missingLabel = !cPick && !cDrop
-        ? "Tandai lokasi jemput & tujuan lewat Maps / GPS untuk menghitung jarak otomatis"
-        : (!cPick ? "Tandai lokasi jemput lewat Maps / GPS" : "Tandai lokasi tujuan lewat Maps / GPS");
-
-      preview.innerHTML = `📍 Wilayah: <strong>${escapeHtml(state.activeCity)}</strong><br>🗺️ <em>${missingLabel}</em><br>💰 Tarif Dasar (${escapeHtml(service)}): <strong style="color:#00880f;">Mulai Rp ${baseFare.toLocaleString("id-ID")}</strong><br>${etaNote}`;
       return { km: Number(cfg.cityRadiusKm) || 3, fare: baseFare, hasExactMaps: false };
     }
 
@@ -1858,8 +1731,6 @@
     let immediateFare = calculateFareByDistance(straightEstKm, state.activeCity);
     if (service.includes("Minibus")) immediateFare = Math.round(immediateFare * 2.5);
     if (service.includes("Pick Up")) immediateFare = Math.round(immediateFare * 3);
-
-    preview.innerHTML = `📍 Wilayah: <strong>${escapeHtml(state.activeCity)}</strong> (Jarak Maps: <strong>±${straightEstKm} km</strong>)<br>💰 Estimasi Tarif (${escapeHtml(service)}): <strong style="color:#00880f;">Rp ${immediateFare.toLocaleString("id-ID")}</strong><br>${etaNote}`;
 
     fetchRoadRouteKm(cPick, cDrop).then((roadKm) => {
       if (!roadKm) return;
@@ -1869,7 +1740,6 @@
       if (curService.includes("Minibus")) roadFare = Math.round(roadFare * 2.5);
       if (curService.includes("Pick Up")) roadFare = Math.round(roadFare * 3);
       state.lastComputedOjek = { km: roadKm, fare: roadFare };
-      preview.innerHTML = `📍 Wilayah: <strong>${escapeHtml(state.activeCity)}</strong> (Rute Jalan Maps: <strong>${roadKm} km</strong>)<br>💰 Estimasi Tarif (${escapeHtml(curService)}): <strong style="color:#00880f;">Rp ${roadFare.toLocaleString("id-ID")}</strong><br>${etaNote}`;
     });
 
     const best = (state.lastComputedOjek && state.lastComputedOjek.km) ? state.lastComputedOjek : { km: straightEstKm, fare: immediateFare };
@@ -1884,13 +1754,13 @@
     if (method === "DANA") {
       box.style.display = "block";
       box.innerHTML = p.danaNumber
-        ? `💙 <strong>Transfer DANA:</strong> ${escapeHtml(p.danaNumber)}<br>Atas Nama: <strong>${escapeHtml(p.danaName || "-")}</strong>`
-        : `💙 Pembayaran via <strong>DANA</strong> — Konfirmasi nomor tujuan ke driver via WhatsApp.`;
+        ? `💙 <strong>Transfer DANA:</strong> ${escapeHtml(p.danaNumber)} • a.n <strong>${escapeHtml(p.danaName || "-")}</strong>`
+        : `💙 Pembayaran via <strong>DANA</strong> — Konfirmasi ke driver via WA.`;
     } else if (method === "Transfer Bank") {
       box.style.display = "block";
       box.innerHTML = p.bankAccount
-        ? `🏦 <strong>Rekening Bank:</strong> ${escapeHtml(p.bankAccount)}<br>Atas Nama: <strong>${escapeHtml(p.bankHolder || "-")}</strong>`
-        : `🏦 Pembayaran via <strong>Transfer Bank</strong> — Konfirmasi rekening ke driver via WhatsApp.`;
+        ? `🏦 <strong>Rekening:</strong> ${escapeHtml(p.bankAccount)} • a.n <strong>${escapeHtml(p.bankHolder || "-")}</strong>`
+        : `🏦 Pembayaran via <strong>Transfer Bank</strong> — Konfirmasi ke driver via WA.`;
     } else {
       box.style.display = "none";
     }
@@ -1979,7 +1849,7 @@
     const box = document.getElementById("sheetDriverApplicantsList");
     if (!box) return;
     if (!state.sheetDrivers || state.sheetDrivers.length === 0) {
-      box.innerHTML = `<p style="font-size:12px; color:var(--muted);">Belum ada data pendaftar di Google Sheets.</p>`;
+      box.innerHTML = `<p style="font-size:10.5px; color:var(--muted);">Belum ada data pendaftar di Google Sheets.</p>`;
       return;
     }
     box.innerHTML = "";
@@ -1987,11 +1857,11 @@
       const veh = getVehicleVisual(sd.vehicle);
       const row = document.createElement("div"); row.className = "admin-row";
       row.innerHTML = `
-        <div style="display:flex; align-items:center; gap:9px; flex:1; min-width:0;">
-          <div class="driver-avatar ${veh.avatarClass}" style="width:40px; height:40px;">${veh.icon}</div>
+        <div style="display:flex; align-items:center; gap:7px; flex:1; min-width:0;">
+          <div class="driver-avatar ${veh.avatarClass}" style="width:32px; height:32px;">${veh.icon}</div>
           <div style="flex:1; min-width:0;">
-            <strong>${escapeHtml(sd.name)} (${escapeHtml(sd.city || "Bantaeng")})</strong>
-            <div style="font-size:11px; color:#78350f;">${escapeHtml(sd.vehicle)} - ${escapeHtml(sd.plate)} • WA: ${escapeHtml(sd.waRaw)}</div>
+            <strong style="font-size:11.5px;">${escapeHtml(sd.name)} (${escapeHtml(sd.city || "Bantaeng")})</strong>
+            <div style="font-size:9.5px; color:#78350f;">${escapeHtml(sd.vehicle)} - ${escapeHtml(sd.plate)} • WA: ${escapeHtml(sd.waRaw)}</div>
           </div>
         </div>
         <div class="admin-actions">
@@ -2035,16 +1905,14 @@
     } catch (e) {}
   };
 
-  window.setServiceMode = function(val, fleetCategory, pillEl) {
-    document.getElementById("serviceType").value = val;
-    document.querySelectorAll(".mode-pill").forEach(p => p.classList.remove("active", "active-car", "active-pickup"));
-    if (pillEl) {
-      if (fleetCategory === "CAR") pillEl.classList.add("active-car");
-      else if (fleetCategory === "PICKUP") pillEl.classList.add("active-pickup");
-      else pillEl.classList.add("active");
-    }
+  window.onServiceDropdownChange = function(val) {
+    const sel = document.getElementById("serviceType");
+    const opt = sel ? sel.options[sel.selectedIndex] : null;
+    const fleetCategory = opt?.dataset?.fleet || "ALL";
     state.selectedFleetFilter = fleetCategory;
-    document.querySelectorAll("#fleetFilterChips .chip").forEach(c => c.classList.toggle("active", c.dataset.fleet === fleetCategory));
+    document.querySelectorAll("#fleetFilterChips .chip").forEach(c => {
+      c.classList.toggle("active", c.dataset.fleet === fleetCategory);
+    });
     if (state.lastComputedOjek && state.lastComputedOjek.km) {
       let updatedFare = calculateFareByDistance(state.lastComputedOjek.km, state.activeCity);
       if (val.includes("Minibus")) updatedFare = Math.round(updatedFare * 2.5);
@@ -2077,7 +1945,7 @@
 
     const cityDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity);
     const readyCount = cityDrivers.filter(d => isDriverAvailable(d)).length;
-    document.getElementById("cityDriverCountLabel").textContent = `${readyCount} siap / ${cityDrivers.length} di ${state.activeCity}`;
+    document.getElementById("cityDriverCountLabel").textContent = `${readyCount}/${cityDrivers.length} siap`;
 
     const sortedCityDrivers = cityDrivers.slice().sort((a, b) => {
       const sa = getDriverDeliveryStatus(a);
@@ -2113,58 +1981,31 @@
 
       const verifyBadgeHtml = isVerified
         ? `<span class="verified-badge">✅ Terverifikasi</span>`
-        : `<span class="unverified-badge">⏳ Verifikasi Berkas</span>`;
+        : `<span class="unverified-badge">⏳ Verifikasi</span>`;
 
-      const docTagsHtml = isVerified
-        ? `<div class="doc-tags">
-            <span class="doc-tag">🪪 KTP Aktif</span>
-            <span class="doc-tag">🪪 ${veh.simLabel}</span>
-            <span class="doc-tag">📄 STNK Sah</span>
-          </div>`
-        : "";
-
-      let etaBadgeHtml = "";
-      let rightBadgeHtml = `<span class="badge badge-offline">Offline</span>`;
+      let actionBtnHtml = "";
+      let statusBadgeHtml = `<span class="badge badge-offline">Offline</span>`;
       if (st.isReadyNow) {
-        etaBadgeHtml = `<div class="eta-pill ready">🟢 Siap Antar Sekarang</div>`;
-        rightBadgeHtml = `<span class="badge badge-online">Siap</span>`;
+        statusBadgeHtml = `<span class="badge badge-online">🟢 Siap</span>`;
+        actionBtnHtml = `<button type="button" class="btn-driver-busy" onclick="event.stopPropagation(); driverSelfSetDelivering('${escapeHtml(drv.id)}')">🛵 Antar</button>`;
       } else if (st.isDelivering) {
-        etaBadgeHtml = `<div class="eta-pill busy">🟡 Sedang Mengantar</div>`;
-        rightBadgeHtml = `<span class="badge badge-warn">Mengantar</span>`;
-      }
-
-      let selfActionHtml = "";
-      if (st.isOnline) {
-        const unlocked = isDriverSessionVerified(drv);
-        const lockLabel = unlocked
-          ? `<span class="verified-badge">🔓 HP Driver Teraktivasi</span> <button type="button" class="btn-driver-busy" onclick="event.stopPropagation(); logoutDriverSession('${escapeHtml(drv.id)}')">Kunci</button>`
-          : "";
-        if (st.isDelivering) {
-          selfActionHtml = `<div class="driver-self-actions">
-            <button type="button" class="btn-driver-ready" onclick="event.stopPropagation(); driverSelfSetReady('${escapeHtml(drv.id)}')">✅ Saya Sudah Siap Antar Lagi</button>
-            ${lockLabel}
-          </div>`;
-        } else {
-          selfActionHtml = `<div class="driver-self-actions">
-            <button type="button" class="btn-driver-busy" onclick="event.stopPropagation(); driverSelfSetDelivering('${escapeHtml(drv.id)}')">🛵 Mulai Mengantar</button>
-            ${lockLabel}
-          </div>`;
-        }
+        statusBadgeHtml = `<span class="badge badge-warn">🟡 Antar</span>`;
+        actionBtnHtml = `<button type="button" class="btn-driver-ready" onclick="event.stopPropagation(); driverSelfSetReady('${escapeHtml(drv.id)}')">✅ Siap</button>`;
       }
 
       div.innerHTML = `
-        ${renderDriverAvatarHtml(drv, veh, 54)}
+        ${renderDriverAvatarHtml(drv, veh, 32)}
         <div class="driver-info">
           <div class="driver-name-row">
             <h4>${escapeHtml(drv.name)}</h4>
             ${verifyBadgeHtml}
           </div>
           <p>${escapeHtml(drv.bike)} • ${escapeHtml(drv.city || "Bantaeng")}</p>
-          ${etaBadgeHtml}
-          ${docTagsHtml}
-          ${selfActionHtml}
         </div>
-        ${rightBadgeHtml}
+        <div class="driver-right-col">
+          ${actionBtnHtml}
+          ${statusBadgeHtml}
+        </div>
       `;
       listEl.appendChild(div);
     });
@@ -2176,9 +2017,7 @@
         if (st.isReadyNow) availCount++;
         const opt = document.createElement("option");
         opt.value = drv.id;
-        const statusLabel = st.isReadyNow
-          ? `🟢 Siap Sekarang`
-          : `🟡 Sedang Mengantar`;
+        const statusLabel = st.isReadyNow ? `🟢 Siap` : `🟡 Mengantar`;
         opt.textContent = `${drv.name} — ${statusLabel}`;
         if (prevFoodDriver && drv.id === prevFoodDriver) opt.selected = true;
         selectEl.appendChild(opt);
@@ -2200,28 +2039,27 @@
       const deliveryStateLabel = !st.isOnline
         ? `<span style="color:#667085;">⚪ Offline</span>`
         : (st.isReadyNow
-          ? `<span style="color:#15803d; font-weight:800;">🟢 Siap Antar (±30 mnt)</span>`
-          : `<span style="color:#b45309; font-weight:800;">🟡 Mengantar (Siap ±${st.remainingMinutes} mnt lagi)</span>`);
+          ? `<span style="color:#15803d; font-weight:800;">🟢 Siap Antar</span>`
+          : `<span style="color:#b45309; font-weight:800;">🟡 Mengantar (±${st.remainingMinutes} mnt)</span>`);
 
       row.innerHTML = `
-        <div style="display:flex; align-items:center; gap:9px; flex:1; min-width:0;">
-          ${renderDriverAvatarHtml(drv, veh, 44)}
+        <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:0;">
+          ${renderDriverAvatarHtml(drv, veh, 34)}
           <div style="flex:1; min-width:0;">
-            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-              <strong>${escapeHtml(drv.name)}</strong>
-              <span class="${isVerified ? "verified-badge" : "unverified-badge"}">${isVerified ? "✅ Terverifikasi" : "⚠️ Belum Verifikasi"}</span>
+            <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+              <strong style="font-size:11.5px;">${escapeHtml(drv.name)}</strong>
+              <span class="${isVerified ? "verified-badge" : "unverified-badge"}">${isVerified ? "✅ Terverifikasi" : "⚠️ Belum Verif"}</span>
             </div>
-            <div style="font-size:11px; color:var(--muted);">${escapeHtml(drv.bike)} • ${escapeHtml(drv.city || "Bantaeng")}</div>
-            <div style="font-size:11px; margin-top:2px;">${deliveryStateLabel}</div>
-            ${drv.docsNote ? `<div style="font-size:10.5px; color:#047857; margin-top:2px;">📋 ${escapeHtml(drv.docsNote)}</div>` : ""}
+            <div style="font-size:10px; color:var(--muted);">${escapeHtml(drv.bike)} • ${escapeHtml(drv.city || "Bantaeng")}</div>
+            <div style="font-size:10px;">${deliveryStateLabel}</div>
           </div>
         </div>
         <div class="admin-actions">
-          <button type="button" class="btn-ready" onclick="toggleDriverOnline(${idx})">${drv.online ? "🟢 Online" : "⚪ Offline"}</button>
-          <button type="button" class="btn-edit" onclick="toggleDriverDeliveryTimer(${idx})">${st.isDelivering ? "✅ Tandai Siap" : "⏱️ Antar 30m"}</button>
-          <button type="button" class="btn-edit" onclick="editDriverPin(${idx})">🔑 PIN (${escapeHtml(getDriverExpectedPin(drv) || "-")})</button>
+          <button type="button" class="btn-ready" onclick="toggleDriverOnline(${idx})">${drv.online ? "🟢 On" : "⚪ Off"}</button>
+          <button type="button" class="btn-edit" onclick="toggleDriverDeliveryTimer(${idx})">${st.isDelivering ? "✅ Siap" : "⏱️ 30m"}</button>
+          <button type="button" class="btn-edit" onclick="editDriverPin(${idx})">🔑 ${escapeHtml(getDriverExpectedPin(drv) || "-")}</button>
           <button type="button" class="btn-edit" onclick="editDriverPhotoAndDocs(${idx})">🪪 Foto/Surat</button>
-          <button type="button" class="btn-ready" onclick="toggleDriverVerify(${idx})">${isVerified ? "Cabut Verif" : "Verifikasi"}</button>
+          <button type="button" class="btn-ready" onclick="toggleDriverVerify(${idx})">${isVerified ? "Cabut" : "Verif"}</button>
           <button type="button" class="btn-danger" onclick="deleteDriver(${idx})">Hapus</button>
         </div>
       `;
@@ -2298,7 +2136,7 @@
       set(ref(db, `amanah_grab_data/drivers/${idx}/busyUntil`), 0)
     ]).catch(() => {});
     renderAll();
-    alert(`✅ Status ${drv.name} sekarang SIAP ANTAR LAGI! Pelanggan sudah dapat langsung memilih Anda.`);
+    alert(`✅ Status ${drv.name} sekarang SIAP ANTAR LAGI!`);
   };
 
   window.driverSelfSetDelivering = function(driverId) {
@@ -2423,7 +2261,7 @@
       const lineTotal = Number(m.price) * qty;
       subtotal += lineTotal;
       totalItems += qty;
-      html += `<div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+      html += `<div style="display:flex; justify-content:space-between; margin-bottom:2px;">
         <span>${escapeHtml(m.name)} (${escapeHtml(m.shop)}) × ${qty}</span>
         <strong>Rp ${lineTotal.toLocaleString("id-ID")}</strong>
       </div>`;
@@ -2434,10 +2272,10 @@
     const cfg = getCityFareConfig(state.activeCity);
 
     let km = Number(cfg.cityRadiusKm) || 3;
-    let distText = `Area ${state.activeCity} (Tandai Maps untuk jarak akurat)`;
+    let distText = `Area ${state.activeCity}`;
     if (cDrop) {
       km = Math.max(1, Number((calcStraightKm(cOrigin, cDrop) * 1.25).toFixed(1)));
-      distText = `±${km} km via Maps (${state.activeCity})`;
+      distText = `±${km} km`;
     }
 
     const deliveryFee = calculateFareByDistance(km, state.activeCity);
@@ -2458,7 +2296,7 @@
         const roadFee = calculateFareByDistance(roadKm, state.activeCity);
         const roadTotal = subtotal + roadFee;
         state.lastComputedFood = { km: roadKm, deliveryFee: roadFee, total: roadTotal };
-        document.getElementById("cartDistanceLabel").textContent = `${roadKm} km Rute Maps (${state.activeCity})`;
+        document.getElementById("cartDistanceLabel").textContent = `${roadKm} km`;
         document.getElementById("cartDeliveryFee").textContent = `Rp ${roadFee.toLocaleString("id-ID")}`;
         document.getElementById("cartTotal").textContent = `Rp ${roadTotal.toLocaleString("id-ID")}`;
         document.getElementById("fcGrandTotal").textContent = `Rp ${roadTotal.toLocaleString("id-ID")}`;
@@ -2534,6 +2372,11 @@
     window.open(`https://wa.me/${normalizeWaNumber(driver.wa)}?text=${encodeURIComponent(text)}`, "_blank");
   };
 
+  window.onShopDropdownChange = function(shopVal) {
+    state.selectedShop = shopVal || "ALL";
+    renderMenus();
+  };
+
   window.renderMenus = function() {
     const q = (document.getElementById("searchMenu").value || "").toLowerCase();
     const listEl = document.getElementById("menuList");
@@ -2555,9 +2398,12 @@
       div.className = "menu-item";
       div.innerHTML = `
         <div class="menu-meta">
-          <div class="shop">🏪 ${escapeHtml(item.shop)}</div>
           <h4>${escapeHtml(item.name)}</h4>
-          <div class="price">Rp ${Number(item.price).toLocaleString("id-ID")}</div>
+          <div class="shop-price-line">
+            <span class="shop-tag">🏪 ${escapeHtml(item.shop)}</span>
+            <span>•</span>
+            <span class="price-tag">Rp ${Number(item.price).toLocaleString("id-ID")}</span>
+          </div>
         </div>
         <div class="qty-controls">
           ${qty > 0 ? `<button type="button" class="qty-btn" onclick="updateCartQty('${escapeHtml(item.id)}', -1)">−</button><strong>${qty}</strong>` : ""}
@@ -2569,18 +2415,20 @@
   };
 
   function renderShopChips() {
-    const chipsEl = document.getElementById("shopChips");
-    if (!chipsEl) return;
+    const shopSel = document.getElementById("shopSelectFilter");
+    if (!shopSel) return;
     const allMenus = getMergedMenus().filter(m => (m.city || "Bantaeng") === state.activeCity);
-    const shops = ["ALL", ...Array.from(new Set(allMenus.map(m => m.shop).filter(Boolean)))];
-    chipsEl.innerHTML = "";
+    const shops = Array.from(new Set(allMenus.map(m => m.shop).filter(Boolean)));
+    if (state.selectedShop !== "ALL" && !shops.includes(state.selectedShop)) {
+      state.selectedShop = "ALL";
+    }
+    shopSel.innerHTML = `<option value="ALL">🏪 Semua Warung (${shops.length})</option>`;
     shops.forEach(s => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `chip ${state.selectedShop === s ? "active" : ""}`;
-      btn.textContent = s === "ALL" ? "Semua Warung" : s;
-      btn.onclick = () => { state.selectedShop = s; renderShopChips(); renderMenus(); };
-      chipsEl.appendChild(btn);
+      const opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = s;
+      if (state.selectedShop === s) opt.selected = true;
+      shopSel.appendChild(opt);
     });
   }
 
@@ -2593,8 +2441,8 @@
       row.className = "admin-row";
       row.innerHTML = `
         <div>
-          <strong>${escapeHtml(m.name)}</strong>
-          <div style="font-size:11px; color:var(--muted);">${escapeHtml(m.shop)} • ${escapeHtml(m.city || "Bantaeng")} • Rp ${Number(m.price).toLocaleString("id-ID")}</div>
+          <strong style="font-size:11.5px;">${escapeHtml(m.name)}</strong>
+          <div style="font-size:10px; color:var(--muted);">${escapeHtml(m.shop)} • ${escapeHtml(m.city || "Bantaeng")} • Rp ${Number(m.price).toLocaleString("id-ID")}</div>
         </div>
         <button type="button" class="btn-danger" onclick="deleteMenu(${idx})">Hapus</button>
       `;
@@ -2644,8 +2492,8 @@
       row.className = "admin-row";
       row.innerHTML = `
         <div>
-          <strong>${escapeHtml(o.type || "Order")} — ${escapeHtml(o.driverName || "-")}</strong>
-          <div style="font-size:11px; color:var(--muted);">${escapeHtml(o.city || "")} • ${escapeHtml(o.customerName || "Pelanggan")}</div>
+          <strong style="font-size:11.5px;">${escapeHtml(o.type || "Order")} — ${escapeHtml(o.driverName || "-")}</strong>
+          <div style="font-size:10px; color:var(--muted);">${escapeHtml(o.city || "")} • ${escapeHtml(o.customerName || "Pelanggan")}</div>
         </div>
         <span class="badge badge-online">Rp ${Number(o.total || 0).toLocaleString("id-ID")}</span>
       `;
@@ -2711,9 +2559,6 @@
       if (keyVal) localStorage.setItem("amanah_gmaps_api_key", keyVal);
       else localStorage.removeItem("amanah_gmaps_api_key");
     } catch (e) {}
-    googleMapInstance = null;
-    googleMarkerInstance = null;
-    googlePlacesAutocomplete = null;
     saveToCloud(["googleMapsApiKey"]);
     const stText = document.getElementById("gmapsKeyStatusText");
     if (stText) {
@@ -2721,7 +2566,7 @@
         ? "✅ Google Maps API Key tersimpan & aktif untuk semua pengguna!"
         : "ℹ️ API Key dikosongkan.";
     }
-    loadGoogleMapsSdk();
+    if (typeof loadGoogleMapsSdk === "function") loadGoogleMapsSdk();
   };
 
   window.savePaymentSettings = function() {
@@ -2900,12 +2745,12 @@
       state.cities.push(city);
     }
     state.fareConfig[city] = updated;
-    state.lastComputedOjek = null;
-    state.lastComputedFood = null;
     state.fareDirty = false;
 
     try {
-      localStorage.setItem("amanah_grab_fare_config_v1", JSON.stringify(state.fareConfig));
+      const prevLocal = JSON.parse(localStorage.getItem("amanah_grab_fare_config_v1") || "{}") || {};
+      prevLocal[city] = updated;
+      localStorage.setItem("amanah_grab_fare_config_v1", JSON.stringify(prevLocal));
     } catch (e) {}
 
     if (btn) {
@@ -3045,23 +2890,17 @@
     if (gmapsInput && state.googleMapsApiKey && !gmapsInput.value) {
       gmapsInput.value = state.googleMapsApiKey;
     }
-    const gmapsSt = document.getElementById("gmapsKeyStatusText");
-    if (gmapsSt && getEffectiveGoogleMapsKey()) {
-      gmapsSt.textContent = "✅ Google Maps API aktif.";
-    }
 
-    const cloudFare = (v.fareConfig && typeof v.fareConfig.cityFare === "number")
-      ? { "Bantaeng": v.fareConfig }
-      : (v.fareConfig || {});
-
-    // Data dari Firebase menimpa cache lokal agar semua perangkat sinkron secara real-time
-    state.fareConfig = { ...defaultFareByCity, ...cloudFare };
-    state.lastComputedOjek = null;
-    state.lastComputedFood = null;
-
+    let localFare = {};
     try {
-      localStorage.setItem("amanah_grab_fare_config_v1", JSON.stringify(state.fareConfig));
+      localFare = JSON.parse(localStorage.getItem("amanah_grab_fare_config_v1") || "{}") || {};
     } catch (e) {}
+
+    if (v.fareConfig && typeof v.fareConfig.cityFare === "number") {
+      state.fareConfig = { ...defaultFareByCity, "Bantaeng": v.fareConfig, ...localFare };
+    } else {
+      state.fareConfig = { ...defaultFareByCity, ...(v.fareConfig || {}), ...localFare };
+    }
 
     if (document.getElementById("openHourInput")) document.getElementById("openHourInput").value = state.operatingHours.openHour ?? 6;
     if (document.getElementById("closeHourInput")) document.getElementById("closeHourInput").value = state.operatingHours.closeHour ?? 24;
@@ -3101,14 +2940,14 @@
       <h3 id="mapModalTitle">🗺️ Tandai & Pilih Titik di Peta</h3>
       <button type="button" class="map-close-btn" onclick="closeMapPinModal()">✕ Tutup</button>
     </div>
-    <p style="font-size:11.5px; color:var(--muted); margin-bottom:9px; line-height:1.4;">
+    <p style="font-size:11px; color:var(--muted); margin-bottom:7px; line-height:1.35;">
       <strong>Ketuk / klik langsung pada peta</strong> untuk menandai titik, cari nama lokasi, atau salin link/koordinat dari aplikasi <strong>Google Maps</strong> lalu tempel di sini.
     </p>
     <div class="map-search-row">
       <input type="text" id="mapSearchQuery" placeholder="Cari tempat atau tempel link / koordinat Google Maps..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
       <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">Cari</button>
     </div>
-    <div class="map-canvas-wrap" id="mapCanvasBox" style="height:290px;">
+    <div class="map-canvas-wrap" id="mapCanvasBox" style="height:230px;">
       <div class="map-layer-bar" role="group" aria-label="Tampilan Peta">
         <button type="button" class="map-layer-btn active" data-layer="street" onclick="switchRealisticMapLayer('street')">🗺️ Jalan</button>
         <button type="button" class="map-layer-btn" data-layer="satellite" onclick="switchRealisticMapLayer('satellite')">🛰️ Satelit HD</button>
@@ -3117,7 +2956,7 @@
       <button type="button" class="map-locate-btn" title="Pusatkan ke GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
       <div id="googlePickerMap" style="width:100%; height:100%; z-index:1;"></div>
     </div>
-    <p style="font-size:11px; color:#047857; font-weight:700; margin-top:6px;">
+    <p style="font-size:10.5px; color:#047857; font-weight:700; margin-top:5px;">
       👆 Klik / ketuk langsung pada peta atau geser pin untuk memilih titik, lalu tekan tombol hijau di bawah.
     </p>
     <div class="coord-grid">
@@ -3130,11 +2969,11 @@
         <input type="text" id="mapLngInput" oninput="previewMapFromInputs()" />
       </div>
     </div>
-    <div class="form-group" style="margin-top:8px; margin-bottom:0;">
+    <div class="form-group" style="margin-top:6px; margin-bottom:0;">
       <label for="mapLabelInput">Nama Tempat / Patokan (Terisi otomatis / bisa diedit)</label>
       <input type="text" id="mapLabelInput" placeholder="Contoh: Pasar Sentral / Rumah Daeng Budi" />
     </div>
-    <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:11.5px;">
+    <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px;">
       <a id="mapExternalLink" class="gmaps-app-link-btn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
         Buka di Aplikasi Google Maps ↗
       </a>
@@ -3147,4 +2986,4 @@
 </div>
 
 </body>
-        </html>
+  </html>
