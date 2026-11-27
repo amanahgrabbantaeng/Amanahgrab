@@ -259,7 +259,7 @@
     .driver-item.selected { border-color: var(--primary); background: var(--primary-soft); }
     .driver-item.offline { opacity: 0.62; background: #f9fafb; cursor: not-allowed; }
     .driver-item.busy { border-color: #fcd34d; background: #fffbeb; }
-    .driver-item.busy.selected { border-color: #d97706; background: #fef3c7; }
+    .driver-item.locked-busy { opacity: 0.72; cursor: not-allowed; }
     .driver-avatar {
       width: 32px; height: 32px; border-radius: 8px; background: #eef2f6;
       display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
@@ -1138,10 +1138,7 @@
     if (select) select.value = cityName;
 
     const readyDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === cityName && isDriverAvailable(d));
-    const onlineDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === cityName && d.online);
-    state.selectedDriverId = readyDrivers.length > 0
-      ? readyDrivers[0].id
-      : (onlineDrivers.length > 0 ? onlineDrivers[0].id : null);
+    state.selectedDriverId = readyDrivers.length > 0 ? readyDrivers[0].id : null;
 
     const fCfg = getCityFareConfig(cityName);
     const stripFare = document.getElementById("stripCityFare");
@@ -1768,9 +1765,11 @@
 
   window.orderOjek = function() {
     if (!checkServiceOpenStatus().isOpen) return alert("Layanan sedang tutup sementara.");
-    const cityDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity && d.online);
-    const driver = cityDrivers.find(d => d.id === state.selectedDriverId) || cityDrivers.find(d => isDriverAvailable(d)) || cityDrivers[0];
-    if (!driver) return alert(`Belum ada mitra driver aktif di ${state.activeCity}.`);
+    const readyDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity && isDriverAvailable(d));
+    const driver = readyDrivers.find(d => d.id === state.selectedDriverId) || readyDrivers[0];
+    if (!driver) {
+      return alert(`Semua driver di ${state.activeCity} sedang mengantar atau offline. Silakan tunggu hingga ada driver yang siap mengantar lagi.`);
+    }
 
     const name = document.getElementById("ojekName").value.trim() || "Pelanggan";
     const pickup = document.getElementById("pickupLoc").value.trim();
@@ -1781,7 +1780,6 @@
     const payMethod = document.getElementById("ojekPaymentMethod").value;
     const note = document.getElementById("ojekNote").value.trim();
     const est = updateOjekEstimate();
-    const drvStatus = getDriverDeliveryStatus(driver);
 
     const orderRecord = {
       id: "ord_" + Date.now(),
@@ -1800,16 +1798,12 @@
     markDriverBusyFor30Minutes(driver.id);
     renderAll();
 
-    const queueInfo = drvStatus.isDelivering
-      ? `⏳ Antrean Pengantaran (Driver sedang mengantar)\n`
-      : `🟢 Penjemputan Langsung (Driver Siap Sekarang)\n`;
-
     const text = `Halo *${driver.name}*, saya mau pesan *${service}* (Amanah Grab - ${state.activeCity}):\n\n`
       + `👤 Nama: ${name}\n`
       + `📍 Jemput: ${pickup}\n`
       + `🏁 Tujuan: ${dropoff}\n`
       + `📏 Estimasi Jarak: ±${est.km} km\n`
-      + queueInfo
+      + `🟢 Penjemputan Langsung (Driver Siap)\n`
       + `💰 Estimasi Tarif: Rp ${est.fare.toLocaleString("id-ID")}\n`
       + `💳 Pembayaran: ${payMethod}\n`
       + (note ? `📝 Catatan: ${note}\n` : "")
@@ -1944,8 +1938,19 @@
     selectEl.innerHTML = "";
 
     const cityDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity);
-    const readyCount = cityDrivers.filter(d => isDriverAvailable(d)).length;
+    const readyDrivers = cityDrivers.filter(d => isDriverAvailable(d));
+    const readyCount = readyDrivers.length;
     document.getElementById("cityDriverCountLabel").textContent = `${readyCount}/${cityDrivers.length} siap`;
+
+    // Pastikan driver yang sedang dipilih tidak berstatus mengantar/offline
+    if (state.selectedDriverId) {
+      const curSelected = readyDrivers.find(d => d.id === state.selectedDriverId);
+      if (!curSelected) {
+        state.selectedDriverId = readyDrivers.length > 0 ? readyDrivers[0].id : null;
+      }
+    } else if (readyDrivers.length > 0) {
+      state.selectedDriverId = readyDrivers[0].id;
+    }
 
     const sortedCityDrivers = cityDrivers.slice().sort((a, b) => {
       const sa = getDriverDeliveryStatus(a);
@@ -1968,12 +1973,13 @@
     filtered.forEach(drv => {
       const veh = getVehicleVisual(drv.bike);
       const st = getDriverDeliveryStatus(drv);
-      const isSelected = drv.id === state.selectedDriverId && st.isOnline;
+      const canCustomerPick = st.isReadyNow;
+      const isSelected = drv.id === state.selectedDriverId && canCustomerPick;
       const isVerified = drv.verified !== false;
       const div = document.createElement("div");
-      div.className = `driver-item ${isSelected ? "selected" : ""} ${!st.isOnline ? "offline" : ""} ${st.isDelivering ? "busy" : ""}`;
+      div.className = `driver-item ${isSelected ? "selected" : ""} ${!st.isOnline ? "offline" : ""} ${st.isDelivering ? "busy locked-busy" : ""}`;
       div.onclick = () => {
-        if (!st.isOnline) return;
+        if (!canCustomerPick) return;
         state.selectedDriverId = drv.id;
         renderDrivers();
         updateOjekEstimate();
@@ -1989,7 +1995,7 @@
         statusBadgeHtml = `<span class="badge badge-online">🟢 Siap</span>`;
         actionBtnHtml = `<button type="button" class="btn-driver-busy" onclick="event.stopPropagation(); driverSelfSetDelivering('${escapeHtml(drv.id)}')">🛵 Antar</button>`;
       } else if (st.isDelivering) {
-        statusBadgeHtml = `<span class="badge badge-warn">🟡 Antar</span>`;
+        statusBadgeHtml = `<span class="badge badge-warn">🟡 Mengantar</span>`;
         actionBtnHtml = `<button type="button" class="btn-driver-ready" onclick="event.stopPropagation(); driverSelfSetReady('${escapeHtml(drv.id)}')">✅ Siap</button>`;
       }
 
@@ -2010,20 +2016,22 @@
       listEl.appendChild(div);
     });
 
-    let availCount = 0;
-    sortedCityDrivers.forEach(drv => {
-      const st = getDriverDeliveryStatus(drv);
-      if (st.isOnline) {
-        if (st.isReadyNow) availCount++;
-        const opt = document.createElement("option");
-        opt.value = drv.id;
-        const statusLabel = st.isReadyNow ? `🟢 Siap` : `🟡 Mengantar`;
-        opt.textContent = `${drv.name} — ${statusLabel}`;
-        if (prevFoodDriver && drv.id === prevFoodDriver) opt.selected = true;
-        selectEl.appendChild(opt);
-      }
+    // Di Kuliner, hanya driver yang berstatus SIAP yang bisa dipilih pelanggan
+    readyDrivers.forEach(drv => {
+      const opt = document.createElement("option");
+      opt.value = drv.id;
+      opt.textContent = `${drv.name} — 🟢 Siap`;
+      if (prevFoodDriver && drv.id === prevFoodDriver) opt.selected = true;
+      selectEl.appendChild(opt);
     });
-    if (foodCountEl) foodCountEl.textContent = availCount;
+
+    if (readyDrivers.length === 0) {
+      const optEmpty = document.createElement("option");
+      optEmpty.value = "";
+      optEmpty.textContent = "Semua driver sedang mengantar";
+      selectEl.appendChild(optEmpty);
+    }
+    if (foodCountEl) foodCountEl.textContent = readyCount;
   }
 
   function renderAdminDriverList() {
@@ -2148,6 +2156,7 @@
     drv.online = true;
     drv.busy = true;
     drv.busyUntil = busyUntil;
+    if (state.selectedDriverId === drv.id) state.selectedDriverId = null;
     Promise.all([
       set(ref(db, `amanah_grab_data/drivers/${idx}/online`), true),
       set(ref(db, `amanah_grab_data/drivers/${idx}/busy`), true),
@@ -2166,6 +2175,7 @@
       state.drivers[idx].online = true;
       state.drivers[idx].busy = true;
       state.drivers[idx].busyUntil = Date.now() + DELIVERY_DURATION_MS;
+      if (state.selectedDriverId === state.drivers[idx].id) state.selectedDriverId = null;
     }
     saveToCloud(["drivers"]);
     renderAll();
@@ -2177,6 +2187,7 @@
     if (!state.drivers[idx].online) {
       state.drivers[idx].busy = false;
       state.drivers[idx].busyUntil = 0;
+      if (state.selectedDriverId === state.drivers[idx].id) state.selectedDriverId = null;
     }
     saveToCloud(["drivers"]);
     renderAll();
@@ -2307,8 +2318,10 @@
   window.orderFood = function() {
     if (!checkServiceOpenStatus().isOpen) return alert("Layanan sedang tutup sementara.");
     const driverId = document.getElementById("foodDriverSelect")?.value;
-    const driver = state.drivers.find(d => d.id === driverId);
-    if (!driver) return alert(`Belum ada driver pengantar tersedia di ${state.activeCity}.`);
+    const driver = state.drivers.find(d => d.id === driverId && (d.city || "Bantaeng") === state.activeCity && isDriverAvailable(d));
+    if (!driver) {
+      return alert(`Tidak ada driver yang sedang siap mengantar di ${state.activeCity}. Silakan tunggu hingga ada driver yang siap lagi.`);
+    }
 
     const name = document.getElementById("foodName").value.trim() || "Pelanggan";
     const addr = document.getElementById("foodAddress").value.trim();
@@ -2336,7 +2349,6 @@
     const total = subtotal + deliveryFee;
     const payMethod = document.getElementById("foodPaymentMethod").value;
     const note = document.getElementById("foodNote").value.trim();
-    const drvStatus = getDriverDeliveryStatus(driver);
 
     push(ref(db, "amanah_grab_data/orders"), {
       id: "ord_" + Date.now(),
@@ -2353,15 +2365,11 @@
     markDriverBusyFor30Minutes(driver.id);
     renderAll();
 
-    const queueInfo = drvStatus.isDelivering
-      ? `⏳ Antrean Pengantaran (Driver sedang mengantar)\n`
-      : `🟢 Pengantaran Langsung (Driver Siap Sekarang)\n`;
-
     const text = `Halo *${driver.name}*, saya mau pesan *Kuliner Amanah Grab (${state.activeCity})*:\n\n`
       + lines.join("\n")
       + `\n\n👤 Nama: ${name}\n`
       + `📍 Alamat Antar: ${addr}\n`
-      + queueInfo
+      + `🟢 Pengantaran Langsung (Driver Siap)\n`
       + `💵 Subtotal: Rp ${subtotal.toLocaleString("id-ID")}\n`
       + `🛵 Ongkir (±${km} km): Rp ${deliveryFee.toLocaleString("id-ID")}\n`
       + `💰 Total Bayar: Rp ${total.toLocaleString("id-ID")}\n`
