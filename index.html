@@ -249,6 +249,71 @@
     }
     .btn-sm { width: auto; padding: 6px 10px; font-size: 11px; border-radius: 8px; }
 
+    /* Trip Route & Status Monitor Card (Battery-Friendly) */
+    .trip-monitor-card {
+      display: none;
+      background: #ffffff;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 8px 9px;
+      margin-bottom: 6px;
+      box-shadow: 0 2px 8px rgba(0, 170, 19, 0.08);
+    }
+    .trip-monitor-card.show { display: block; }
+    .trip-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 10.5px;
+      margin-bottom: 6px;
+    }
+    .trip-map-box {
+      width: 100%;
+      height: 165px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #e5e7eb;
+      margin-bottom: 6px;
+      position: relative;
+    }
+    .trip-steps-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .trip-step-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #475467;
+      border-radius: 7px;
+      padding: 4px 3px;
+      font-size: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .trip-step-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .trip-footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
     /* Driver Cards (Ultra Compact — Single-Row Meta) */
     .driver-item {
       display: flex; align-items: center; justify-content: space-between; gap: 7px;
@@ -541,6 +606,42 @@
         <input type="text" id="ojekNote" placeholder="Contoh: Pakai jaket hitam / titip beli..." />
       </div>
       <button type="button" id="btnOrderOjek" class="btn btn-primary" onclick="orderOjek()">💬 Pesan via WhatsApp</button>
+    </div>
+
+    <!-- Pemantau Rute & Status Perjalanan (Hemat Baterai) -->
+    <div class="trip-monitor-card" id="tripMonitorCard">
+      <div class="card-title">
+        <span>🧭 Pemantau Rute & Status</span>
+        <span class="badge badge-online" id="tripStatusBadge">Menunggu Driver</span>
+      </div>
+
+      <div class="trip-summary-bar">
+        <div>
+          <strong id="tripMonitorTitle">Rute Perjalanan</strong>
+          <div style="font-size:9.5px; color:#166534;" id="tripMonitorDriverLine">Pilih driver & titik rute</div>
+        </div>
+        <div style="text-align:right;">
+          <strong id="tripMonitorEta" style="color:#00880f;">±3 km • ±10 mnt</strong>
+          <div style="font-size:9.5px; color:#166534;" id="tripMonitorFare">Rp 8.000</div>
+        </div>
+      </div>
+
+      <div class="trip-steps-bar" id="tripStepsBar">
+        <button type="button" class="trip-step-btn active" data-stage="0" onclick="setTripStage(0)">1. Pesan</button>
+        <button type="button" class="trip-step-btn" data-stage="1" onclick="setTripStage(1)">2. Menuju Jemput</button>
+        <button type="button" class="trip-step-btn" data-stage="2" onclick="setTripStage(2)">3. Mengantar</button>
+        <button type="button" class="trip-step-btn" data-stage="3" onclick="setTripStage(3)">4. Selesai</button>
+      </div>
+
+      <div class="trip-map-box" id="tripMonitorMapBox">
+        <div id="tripMonitorMap" style="width:100%; height:100%; z-index:1;"></div>
+      </div>
+
+      <div class="trip-footer-meta">
+        <span>🔋 Mode hemat baterai (tanpa GPS latar belakang)</span>
+        <a id="tripExternalNavLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"
+           style="font-weight:800; color:#1d4ed8; text-decoration:none;">Buka Rute Maps ↗</a>
+      </div>
     </div>
 
     <!-- Link Daftar Driver Ringkas -->
@@ -920,9 +1021,181 @@
     activeTab: "ojek",
     cart: {},
     gpsCoords: { pickupLoc: null, dropoffLoc: null, foodAddress: null },
+    tripStage: 0,
+    lastTripDriverName: "",
+    lastTripService: "",
     isAdmin: false,
     fareDirty: false
   };
+
+  let monitorMap = null;
+  let monitorPickMarker = null;
+  let monitorDropMarker = null;
+  let monitorLine = null;
+  let routePolylineCache = {};
+
+  const TRIP_STAGE_LABELS = [
+    { text: "1. Pesan", badge: "Menunggu Driver", cls: "badge-warn" },
+    { text: "2. Menuju Jemput", badge: "Menuju Jemput", cls: "badge-online" },
+    { text: "3. Mengantar", badge: "Sedang Mengantar", cls: "badge-online" },
+    { text: "4. Selesai", badge: "Selesai", cls: "badge-offline" }
+  ];
+
+  window.setTripStage = function(stageIdx) {
+    const idx = Math.max(0, Math.min(3, Number(stageIdx) || 0));
+    state.tripStage = idx;
+    renderTripMonitor();
+  };
+
+  async function fetchRouteGeometryAndKm(coordA, coordB) {
+    if (!coordA || !coordB) return null;
+    const key = `${coordA.lat.toFixed(5)},${coordA.lng.toFixed(5)}->${coordB.lat.toFixed(5)},${coordB.lng.toFixed(5)}`;
+    if (routePolylineCache[key]) return routePolylineCache[key];
+
+    try {
+      const url = `https://router.project-osrm.org/route/v1/driving/${coordA.lng},${coordA.lat};${coordB.lng},${coordB.lat}?overview=full&geometries=geojson`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data && data.code === "Ok" && Array.isArray(data.routes) && data.routes.length > 0) {
+        const r = data.routes[0];
+        const km = Math.max(0.5, Number((r.distance / 1000).toFixed(1)));
+        const mins = Math.max(2, Math.round((r.duration || (km * 2.5 * 60)) / 60));
+        const coords = Array.isArray(r.geometry?.coordinates)
+          ? r.geometry.coordinates.map(pt => [pt[1], pt[0]])
+          : [[coordA.lat, coordA.lng], [coordB.lat, coordB.lng]];
+        const packed = { km, mins, coords };
+        routePolylineCache[key] = packed;
+        return packed;
+      }
+    } catch (e) {}
+
+    const km = Math.max(1, Number((calcStraightKm(coordA, coordB) * 1.25).toFixed(1)));
+    const mins = Math.max(3, Math.round(km * 3));
+    const packed = { km, mins, coords: [[coordA.lat, coordA.lng], [coordB.lat, coordB.lng]] };
+    routePolylineCache[key] = packed;
+    return packed;
+  }
+
+  function renderTripMonitor() {
+    const card = document.getElementById("tripMonitorCard");
+    if (!card) return;
+
+    const cPick = state.gpsCoords.pickupLoc;
+    const cDrop = state.gpsCoords.dropoffLoc;
+    const hasCoords = Boolean(cPick && cDrop);
+    const hasActiveOrder = state.tripStage > 0 && Boolean(state.lastTripDriverName);
+
+    if (!hasCoords && !hasActiveOrder) {
+      card.classList.remove("show");
+      return;
+    }
+
+    card.classList.add("show");
+
+    const cityDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity);
+    const chosenDriver = cityDrivers.find(d => d.id === state.selectedDriverId && isDriverAvailable(d))
+      || cityDrivers.find(d => isDriverAvailable(d));
+    const driverLabel = state.lastTripDriverName || (chosenDriver ? chosenDriver.name : "Belum ada driver siap");
+    const serviceLabel = state.lastTripService || (document.getElementById("serviceType")?.value || "Ojek Motor");
+    const est = updateOjekEstimate();
+    const estMins = Math.max(3, Math.round((est.km || 3) * 3));
+
+    const stageCfg = TRIP_STAGE_LABELS[state.tripStage] || TRIP_STAGE_LABELS[0];
+    const badgeEl = document.getElementById("tripStatusBadge");
+    if (badgeEl) {
+      badgeEl.textContent = stageCfg.badge;
+      badgeEl.className = `badge ${stageCfg.cls}`;
+    }
+
+    document.querySelectorAll("#tripStepsBar .trip-step-btn").forEach(btn => {
+      btn.classList.toggle("active", Number(btn.dataset.stage) === state.tripStage);
+    });
+
+    const titleEl = document.getElementById("tripMonitorTitle");
+    const drvLineEl = document.getElementById("tripMonitorDriverLine");
+    const etaEl = document.getElementById("tripMonitorEta");
+    const fareEl = document.getElementById("tripMonitorFare");
+    const navLinkEl = document.getElementById("tripExternalNavLink");
+
+    if (titleEl) titleEl.textContent = `${serviceLabel} • ${state.activeCity}`;
+    if (drvLineEl) drvLineEl.textContent = `Driver: ${driverLabel}`;
+    if (etaEl) etaEl.textContent = `±${est.km} km • ±${estMins} mnt`;
+    if (fareEl) fareEl.textContent = `Rp ${Number(est.fare || 0).toLocaleString("id-ID")}`;
+
+    if (navLinkEl) {
+      if (cPick && cDrop) {
+        navLinkEl.href = `https://www.google.com/maps/dir/?api=1&origin=${cPick.lat},${cPick.lng}&destination=${cDrop.lat},${cDrop.lng}&travelmode=driving`;
+      } else if (cPick) {
+        navLinkEl.href = `https://www.google.com/maps/search/?api=1&query=${cPick.lat},${cPick.lng}`;
+      } else {
+        navLinkEl.href = "https://www.google.com/maps";
+      }
+    }
+
+    const mapBox = document.getElementById("tripMonitorMapBox");
+    const mapCanvas = document.getElementById("tripMonitorMap");
+    if (!mapBox || !mapCanvas || typeof L === "undefined") return;
+
+    if (!cPick && !cDrop) {
+      mapBox.style.display = "none";
+      return;
+    }
+    mapBox.style.display = "block";
+
+    const centerPt = cPick || cDrop;
+    if (!monitorMap) {
+      monitorMap = L.map(mapCanvas, {
+        zoomControl: false,
+        attributionControl: false,
+        dragging: true,
+        scrollWheelZoom: false
+      }).setView([centerPt.lat, centerPt.lng], 14);
+
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        maxZoom: 19,
+        subdomains: "abcd"
+      }).addTo(monitorMap);
+    }
+
+    if (monitorPickMarker) { monitorMap.removeLayer(monitorPickMarker); monitorPickMarker = null; }
+    if (monitorDropMarker) { monitorMap.removeLayer(monitorDropMarker); monitorDropMarker = null; }
+    if (monitorLine) { monitorMap.removeLayer(monitorLine); monitorLine = null; }
+
+    const boundsPts = [];
+    if (cPick) {
+      monitorPickMarker = L.marker([cPick.lat, cPick.lng], { icon: buildRealisticPinIcon(false) }).addTo(monitorMap);
+      boundsPts.push([cPick.lat, cPick.lng]);
+    }
+    if (cDrop) {
+      monitorDropMarker = L.marker([cDrop.lat, cDrop.lng], { icon: buildRealisticPinIcon(true) }).addTo(monitorMap);
+      boundsPts.push([cDrop.lat, cDrop.lng]);
+    }
+
+    if (cPick && cDrop) {
+      fetchRouteGeometryAndKm(cPick, cDrop).then((routeData) => {
+        if (!routeData || !monitorMap) return;
+        if (monitorLine) monitorMap.removeLayer(monitorLine);
+        monitorLine = L.polyline(routeData.coords, {
+          color: "#00880f",
+          weight: 4,
+          opacity: 0.9
+        }).addTo(monitorMap);
+        if (etaEl) {
+          etaEl.textContent = `${routeData.km} km • ±${routeData.mins} mnt`;
+        }
+      });
+    }
+
+    if (boundsPts.length === 2) {
+      monitorMap.fitBounds(boundsPts, { padding: [22, 22] });
+    } else if (boundsPts.length === 1) {
+      monitorMap.setView(boundsPts[0], 15);
+    }
+
+    setTimeout(() => {
+      if (monitorMap) monitorMap.invalidateSize();
+    }, 120);
+  }
 
   function getDriverDeliveryStatus(drv) {
     if (!drv || !drv.online) {
@@ -1562,8 +1835,12 @@
     }
 
     closeMapPinModal();
-    if (mapPickerState.mode === "ojek") updateOjekEstimate();
-    else renderCart();
+    if (mapPickerState.mode === "ojek") {
+      updateOjekEstimate();
+      renderTripMonitor();
+    } else {
+      renderCart();
+    }
   };
 
   window.getGPS = function(inputId, mode) {
@@ -1582,8 +1859,12 @@
         if (mode === "ojek") state.lastComputedOjek = null;
         else state.lastComputedFood = null;
         if (input) input.value = `https://maps.google.com/?q=${lat},${lng}`;
-        if (mode === "ojek") updateOjekEstimate();
-        else renderCart();
+        if (mode === "ojek") {
+          updateOjekEstimate();
+          renderTripMonitor();
+        } else {
+          renderCart();
+        }
       },
       () => {
         if (input) input.value = prev;
@@ -1690,13 +1971,21 @@
     else state.lastComputedFood = null;
     if (parsed) {
       state.gpsCoords[inputId] = parsed;
-      if (mode === "ojek") updateOjekEstimate();
-      else renderCart();
+      if (mode === "ojek") {
+        updateOjekEstimate();
+        renderTripMonitor();
+      } else {
+        renderCart();
+      }
       return;
     }
     state.gpsCoords[inputId] = null;
-    if (mode === "ojek") updateOjekEstimate();
-    else renderCart();
+    if (mode === "ojek") {
+      updateOjekEstimate();
+      renderTripMonitor();
+    } else {
+      renderCart();
+    }
 
     clearTimeout(locationDebounceTimers[inputId]);
     if (val.trim().length >= 4) {
@@ -1704,8 +1993,12 @@
         const resolved = await resolveTextAddressToCoords(val);
         if (resolved && (document.getElementById(inputId)?.value || "").trim() === val.trim()) {
           state.gpsCoords[inputId] = resolved;
-          if (mode === "ojek") updateOjekEstimate();
-          else renderCart();
+          if (mode === "ojek") {
+            updateOjekEstimate();
+            renderTripMonitor();
+          } else {
+            renderCart();
+          }
         }
       }, 850);
     }
@@ -1796,6 +2089,9 @@
     };
     push(ref(db, "amanah_grab_data/orders"), orderRecord).catch(() => {});
     markDriverBusyFor30Minutes(driver.id);
+    state.lastTripDriverName = driver.name;
+    state.lastTripService = service;
+    state.tripStage = 1;
     renderAll();
 
     const text = `Halo *${driver.name}*, saya mau pesan *${service}* (Amanah Grab - ${state.activeCity}):\n\n`
@@ -1915,6 +2211,7 @@
     }
     renderDrivers();
     updateOjekEstimate();
+    renderTripMonitor();
   };
 
   window.setFleetFilter = function(fleetCode, chipEl) {
@@ -1942,7 +2239,6 @@
     const readyCount = readyDrivers.length;
     document.getElementById("cityDriverCountLabel").textContent = `${readyCount}/${cityDrivers.length} siap`;
 
-    // Pastikan driver yang sedang dipilih tidak berstatus mengantar/offline
     if (state.selectedDriverId) {
       const curSelected = readyDrivers.find(d => d.id === state.selectedDriverId);
       if (!curSelected) {
@@ -1983,6 +2279,7 @@
         state.selectedDriverId = drv.id;
         renderDrivers();
         updateOjekEstimate();
+        renderTripMonitor();
       };
 
       const verifyBadgeHtml = isVerified
@@ -2016,7 +2313,6 @@
       listEl.appendChild(div);
     });
 
-    // Di Kuliner, hanya driver yang berstatus SIAP yang bisa dipilih pelanggan
     readyDrivers.forEach(drv => {
       const opt = document.createElement("option");
       opt.value = drv.id;
@@ -2518,6 +2814,7 @@
     renderMenus();
     renderCart();
     updateOjekEstimate();
+    renderTripMonitor();
     renderHistorySection();
     if (state.isAdmin) {
       renderAdminDriverList();
@@ -2814,6 +3111,12 @@
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     document.getElementById("tab-" + tabName).classList.add("active");
     btn.classList.add("active");
+    if (tabName === "ojek") {
+      setTimeout(() => {
+        if (monitorMap) monitorMap.invalidateSize();
+        renderTripMonitor();
+      }, 150);
+    }
     const floatingBar = document.getElementById("floatingCartBar");
     if (floatingBar) {
       if (tabName === "kuliner" && Object.keys(state.cart).length > 0) floatingBar.classList.add("show");
@@ -2932,6 +3235,7 @@
   setInterval(() => {
     renderDrivers();
     updateOjekEstimate();
+    renderTripMonitor();
     if (state.isAdmin) renderAdminDriverList();
   }, 30000);
 
@@ -2994,4 +3298,4 @@
 </div>
 
 </body>
-  </html>
+            </html>
