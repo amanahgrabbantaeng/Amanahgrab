@@ -2470,6 +2470,15 @@
     renderHistorySection();
   };
 
+  async function syncDriverStatusIfAdmin(drvIdx, payload) {
+    if (!state.isAdmin || drvIdx === -1 || !state.drivers[drvIdx]) return;
+    try {
+      await update(ref(db, `amanah_grab_data/drivers/${drvIdx}`), payload);
+    } catch (e) {
+      console.warn("Gagal mengupdate status driver di Firebase:", e?.message || e);
+    }
+  }
+
   window.markOrderAsCompleted = async function(orderId) {
     const idx = (state.orders || []).findIndex(o => String(o.id || "") === String(orderId || ""));
     if (idx === -1) return;
@@ -2493,26 +2502,21 @@
       });
     } catch (e) {
       console.warn("Gagal mengupdate status order di Firebase:", e?.message || e);
+      alert("⚠️ Gagal memperbarui status order ke Selesai: " + (e?.message || "Periksa Rules Firebase pada orders."));
+      return;
     }
 
     if (drv) {
       const drvIdx = state.drivers.findIndex(d => d.id === drv.id);
       if (drvIdx !== -1) {
+        const driverPayload = { online: true, busy: false, busyUntil: 0 };
         state.drivers[drvIdx].online = true;
         state.drivers[drvIdx].busy = false;
         state.drivers[drvIdx].busyUntil = 0;
         if (state.activeCity === (drv.city || "Bantaeng")) {
           state.selectedDriverId = drv.id;
         }
-        try {
-          await update(ref(db, `amanah_grab_data/drivers/${drvIdx}`), {
-            online: true,
-            busy: false,
-            busyUntil: 0
-          });
-        } catch (e) {
-          console.warn("Gagal mengupdate status driver di Firebase:", e?.message || e);
-        }
+        await syncDriverStatusIfAdmin(drvIdx, driverPayload);
       }
     }
 
@@ -2546,7 +2550,9 @@
             status: "Selesai",
             completedAt
           });
-        } catch (e) {}
+        } catch (e) {
+          console.warn("Gagal mengupdate order saat set siap:", e?.message || e);
+        }
       }
     }
 
@@ -2554,19 +2560,14 @@
       delete lastOrderByDriver[drv.id];
     }
 
+    const driverPayload = { online: true, busy: false, busyUntil: 0 };
     drv.online = true;
     drv.busy = false;
     drv.busyUntil = 0;
     state.selectedDriverId = drv.id;
     state.tripStage = 3;
 
-    try {
-      await update(ref(db, `amanah_grab_data/drivers/${idx}`), {
-        online: true,
-        busy: false,
-        busyUntil: 0
-      });
-    } catch (e) {}
+    await syncDriverStatusIfAdmin(idx, driverPayload);
 
     renderAll();
     renderTripMonitor();
