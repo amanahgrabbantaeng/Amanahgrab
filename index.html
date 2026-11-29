@@ -729,7 +729,10 @@
     <div class="card" id="driverHistoryCard">
       <div class="card-title">
         <span>📋 Riwayat & Frekuensi Driver</span>
-        <span class="badge badge-online">Multi-Kota Kelola</span>
+        <div style="display:flex; align-items:center; gap:5px;">
+          <button type="button" id="btnClearAllHistory" class="btn-danger" style="display:none;" onclick="clearAllOrderHistory()">🗑️ Hapus Semua</button>
+          <span class="badge badge-online">Multi-Kota Kelola</span>
+        </div>
       </div>
       <div class="form-group" style="margin-bottom:7px;">
         <label>Filter Berdasarkan Mitra Driver</label>
@@ -1894,7 +1897,7 @@
           },
           (result, status) => {
             if (status === "OK" && result?.routes?.[0]?.legs?.[0]?.distance?.value) {
-              resolve(Math.max(0.5, Number((result.routes[0].distance.value / 1000).toFixed(1))));
+              resolve(Math.max(0.5, Number((result.routes[0].legs[0].distance.value / 1000).toFixed(1))));
             } else {
               resolve(null);
             }
@@ -2056,6 +2059,26 @@
     }
   };
 
+  function recordOrderToHistory(orderRecord) {
+    const cleanOrder = {
+      id: String(orderRecord.id || ("ord_" + Date.now())),
+      type: String(orderRecord.type || "Order"),
+      city: String(orderRecord.city || state.activeCity || "Bantaeng"),
+      driverId: String(orderRecord.driverId || ""),
+      driverName: String(orderRecord.driverName || "-"),
+      customerName: String(orderRecord.customerName || "Pelanggan"),
+      pickup: String(orderRecord.pickup || ""),
+      dropoff: String(orderRecord.dropoff || ""),
+      total: Number(orderRecord.total) || 0,
+      estimatedMinutes: Number(orderRecord.estimatedMinutes) || DELIVERY_DURATION_MINUTES,
+      createdAt: Number(orderRecord.createdAt) || Date.now()
+    };
+
+    push(ref(db, "amanah_grab_data/orders"), cleanOrder).catch((err) => {
+      console.warn("Gagal menyimpan riwayat ke Firebase:", err?.message || err);
+    });
+  }
+
   window.orderOjek = function() {
     if (!checkServiceOpenStatus().isOpen) return alert("Layanan sedang tutup sementara.");
     const readyDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity && isDriverAvailable(d));
@@ -2074,7 +2097,7 @@
     const note = document.getElementById("ojekNote").value.trim();
     const est = updateOjekEstimate();
 
-    const orderRecord = {
+    recordOrderToHistory({
       id: "ord_" + Date.now(),
       type: service,
       city: state.activeCity,
@@ -2083,11 +2106,10 @@
       customerName: name,
       pickup,
       dropoff,
-      total: est.fare,
+      total: Number(est.fare) || 0,
       estimatedMinutes: DELIVERY_DURATION_MINUTES,
       createdAt: Date.now()
-    };
-    push(ref(db, "amanah_grab_data/orders"), orderRecord).catch(() => {});
+    });
     markDriverBusyFor30Minutes(driver.id);
     state.lastTripDriverName = driver.name;
     state.lastTripService = service;
@@ -2644,11 +2666,11 @@
     };
     const km = foodEst.km;
     const deliveryFee = foodEst.deliveryFee;
-    const total = subtotal + deliveryFee;
+    const total = Number(subtotal + deliveryFee) || 0;
     const payMethod = document.getElementById("foodPaymentMethod").value;
     const note = document.getElementById("foodNote").value.trim();
 
-    push(ref(db, "amanah_grab_data/orders"), {
+    recordOrderToHistory({
       id: "ord_" + Date.now(),
       type: "Kuliner",
       city: state.activeCity,
@@ -2660,7 +2682,7 @@
       total,
       estimatedMinutes: DELIVERY_DURATION_MINUTES,
       createdAt: Date.now()
-    }).catch(() => {});
+    });
     markDriverBusyFor30Minutes(driver.id);
     renderAll();
 
@@ -2775,11 +2797,54 @@
     alert("Semua menu bawaan berhasil dimuat ke database!");
   };
 
+  window.deleteOrderHistoryItem = function(orderId) {
+    if (!state.isAdmin) {
+      return alert("Hanya Admin yang dapat menghapus riwayat pengantaran.");
+    }
+    const target = (state.orders || []).find(o => String(o.id || "") === String(orderId || ""));
+    if (!target) return;
+    if (!confirm(`Hapus riwayat ${target.type || "Order"} untuk ${target.customerName || "Pelanggan"}?`)) return;
+
+    state.orders = (state.orders || []).filter(o => String(o.id || "") !== String(orderId || ""));
+    set(ref(db, "amanah_grab_data/orders"), state.orders)
+      .then(() => {
+        renderHistorySection();
+      })
+      .catch((err) => {
+        alert("Gagal menghapus riwayat di Firebase: " + (err?.message || err));
+      });
+  };
+
+  window.clearAllOrderHistory = function() {
+    if (!state.isAdmin) {
+      return alert("Hanya Admin yang dapat menghapus seluruh riwayat pengantaran.");
+    }
+    if (!state.orders || state.orders.length === 0) {
+      return alert("Riwayat pengantaran sudah kosong.");
+    }
+    if (!confirm(`Hapus SEMUA (${state.orders.length}) riwayat pengantaran? Tindakan ini tidak bisa dibatalkan.`)) return;
+
+    state.orders = [];
+    set(ref(db, "amanah_grab_data/orders"), [])
+      .then(() => {
+        renderHistorySection();
+        alert("Semua riwayat pengantaran berhasil dihapus.");
+      })
+      .catch((err) => {
+        alert("Gagal menghapus semua riwayat di Firebase: " + (err?.message || err));
+      });
+  };
+
   window.renderHistorySection = function() {
     const filterSel = document.getElementById("historyDriverFilter");
     const statsEl = document.getElementById("driverFrequencyStats");
     const listEl = document.getElementById("deliveryHistoryList");
+    const clearAllBtn = document.getElementById("btnClearAllHistory");
     if (!filterSel || !statsEl || !listEl) return;
+
+    if (clearAllBtn) {
+      clearAllBtn.style.display = state.isAdmin ? "inline-flex" : "none";
+    }
 
     const currentVal = filterSel.value || "ALL";
     filterSel.innerHTML = `<option value="ALL">Semua Mitra Driver</option>`;
@@ -2791,10 +2856,11 @@
       filterSel.appendChild(opt);
     });
 
-    const orders = (state.orders || []).filter(o => currentVal === "ALL" || o.driverId === currentVal);
-    statsEl.innerHTML = `<div class="info-note">Total Riwayat Pengantaran Tercatat: <strong>${orders.length} order</strong></div>`;
+    const allOrders = Array.isArray(state.orders) ? state.orders : [];
+    const orders = allOrders.filter(o => currentVal === "ALL" || o.driverId === currentVal);
+    statsEl.innerHTML = `<div class="info-note">Total Riwayat Pengantaran Tercatat: <strong>${orders.length} order</strong> (Semua data tersimpan: ${allOrders.length} order)</div>`;
     listEl.innerHTML = "";
-    orders.slice().reverse().slice(0, 20).forEach(o => {
+    orders.slice().reverse().slice(0, 50).forEach((o, revIdx) => {
       const pickText = (o.pickup || "").trim();
       const dropText = (o.dropoff || "").trim();
       let routeLine = "";
@@ -2808,6 +2874,11 @@
         routeLine = `📍 Rute: <em>Tidak tercatat</em>`;
       }
 
+      const safeOrderId = escapeHtml(o.id || ("idx_" + revIdx));
+      const deleteBtnHtml = state.isAdmin
+        ? `<button type="button" class="btn-danger" onclick="deleteOrderHistoryItem('${safeOrderId}')">Hapus</button>`
+        : "";
+
       const row = document.createElement("div");
       row.className = "admin-row";
       row.innerHTML = `
@@ -2816,7 +2887,10 @@
           <div style="font-size:10px; color:var(--muted);">${escapeHtml(o.city || "")} • ${escapeHtml(o.customerName || "Pelanggan")}</div>
           <div style="font-size:10px; color:#344054; margin-top:2px; word-break:break-word;">${routeLine}</div>
         </div>
-        <span class="badge badge-online">Rp ${Number(o.total || 0).toLocaleString("id-ID")}</span>
+        <div class="admin-actions">
+          <span class="badge badge-online">Rp ${Number(o.total || 0).toLocaleString("id-ID")}</span>
+          ${deleteBtnHtml}
+        </div>
       `;
       listEl.appendChild(row);
     });
@@ -3191,6 +3265,7 @@
     if (emailLabel && u?.email) {
       emailLabel.textContent = `Masuk sebagai ${u.email}`;
     }
+    renderHistorySection();
     if (state.isAdmin) {
       setLoginFeedback("");
       renderAdminCityDropdowns();
@@ -3210,7 +3285,11 @@
     state.cities = Array.isArray(v.cities) && v.cities.length > 0 ? v.cities : ["Bantaeng", "Bulukumba", "Jeneponto", "Takalar", "Gowa", "Makassar", "Palu"];
     state.drivers = Array.isArray(v.drivers) ? v.drivers : Object.values(v.drivers || {});
     state.menus = Array.isArray(v.menus) ? v.menus : Object.values(v.menus || {});
-    state.orders = Array.isArray(v.orders) ? v.orders : Object.values(v.orders || {});
+    const rawOrders = Array.isArray(v.orders) ? v.orders : Object.values(v.orders || {});
+    state.orders = rawOrders.filter(Boolean).map((item, idx) => ({
+      ...item,
+      id: item?.id || ("ord_item_" + idx)
+    }));
     state.operatingHours = v.operatingHours || { openHour: 6, closeHour: 24, forceClosed: false };
     state.paymentConfig = v.paymentConfig || { danaNumber: "", danaName: "", bankAccount: "", bankHolder: "" };
     state.googleMapsApiKey = v.googleMapsApiKey || "";
