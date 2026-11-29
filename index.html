@@ -982,9 +982,9 @@
   };
 
   let state = {
-    cities: ["Bantaeng", "Bulukumba", "Jeneponto", "Takalar", "Gowa", "Makassar", "Palu"],
-    drivers: [],
-    menus: [],
+    cities: [...defaultData.cities],
+    drivers: [...defaultData.drivers],
+    menus: [...defaultData.menus],
     sheetMenus: [],
     sheetDrivers: [],
     fareConfig: { ...defaultFareByCity },
@@ -993,7 +993,7 @@
     googleMapsApiKey: "",
     orders: [],
     activeCity: "Bantaeng",
-    selectedDriverId: null,
+    selectedDriverId: "drv1",
     selectedFleetFilter: "ALL",
     selectedShop: "ALL",
     activeTab: "ojek",
@@ -3432,15 +3432,20 @@
   });
 
   onValue(connectedRef, (snap) => {
-    updateSyncBadge(snap.val() === true, snap.val() === true ? "Live" : "Menghubungkan...");
+    const isConn = snap.val() === true;
+    updateSyncBadge(isConn, isConn ? "Live" : "Menghubungkan...");
   });
 
   onValue(appDataRef, (snap) => {
     updateSyncBadge(true, "Live");
     const v = snap.val() || defaultData;
-    state.cities = Array.isArray(v.cities) && v.cities.length > 0 ? v.cities : ["Bantaeng", "Bulukumba", "Jeneponto", "Takalar", "Gowa", "Makassar", "Palu"];
-    state.drivers = Array.isArray(v.drivers) ? v.drivers : Object.values(v.drivers || {});
-    state.menus = Array.isArray(v.menus) ? v.menus : Object.values(v.menus || {});
+    state.cities = Array.isArray(v.cities) && v.cities.length > 0 ? v.cities : defaultData.cities;
+    state.drivers = Array.isArray(v.drivers) && v.drivers.length > 0
+      ? v.drivers
+      : (v.drivers && Object.keys(v.drivers).length > 0 ? Object.values(v.drivers) : defaultData.drivers);
+    state.menus = Array.isArray(v.menus) && v.menus.length > 0
+      ? v.menus
+      : (v.menus && Object.keys(v.menus).length > 0 ? Object.values(v.menus) : defaultData.menus);
 
     const rawOrdersObj = v.orders || {};
     state.orders = Object.entries(rawOrdersObj)
