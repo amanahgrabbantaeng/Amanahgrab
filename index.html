@@ -548,6 +548,7 @@
     <div class="quick-strip" id="headerFareStrip">
       <span>Tarif: <strong id="stripCityFare">Rp 8.000 / 3 km</strong> (<span id="stripExtraFare">+Rp 2.000/km</span>)</span>
       <span>Jam: <strong id="stripHoursLabel">06.00 – 24.00</strong></span>
+      <span>👁️ <strong id="headerVisitorCount">0 lihat</strong></span>
     </div>
   </div>
 </header>
@@ -823,6 +824,23 @@
       </div>
 
       <div class="card">
+        <div class="card-title">
+          <span>👁️ Statistik Pengunjung Website</span>
+          <span class="badge badge-online" id="adminTodayVisitsBadge">Hari ini: 0</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px;">
+            <div style="font-size:10px; color:var(--muted); font-weight:700;">Total Kunjungan</div>
+            <div id="adminTotalVisitsValue" style="font-size:16px; font-weight:800; color:var(--primary-dark);">0</div>
+          </div>
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px;">
+            <div style="font-size:10px; color:var(--muted); font-weight:700;">Kunjungan Hari Ini</div>
+            <div id="adminTodayVisitsValue" style="font-size:16px; font-weight:800; color:#1d4ed8;">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-title">➕ Tambahkan Wilayah Kota Baru</div>
         <div class="form-group" style="margin-bottom:6px;">
           <input type="text" id="newCityNameInput" placeholder="Nama Kota (Contoh: Sengkang / Maros)" />
@@ -979,7 +997,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-  import { getDatabase, ref, onValue, set, update, push, remove } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+  import { getDatabase, ref, onValue, set, update, push, remove, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
   import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
   const firebaseConfig = {
@@ -995,6 +1013,7 @@
   const DELIVERY_DURATION_MINUTES = 30;
   const DELIVERY_DURATION_MS = DELIVERY_DURATION_MINUTES * 60 * 1000;
   const MY_ORDER_IDS_KEY = "amanah_my_order_ids_v1";
+  const VISIT_SESSION_KEY = "amanah_grab_visit_counted_v1";
 
   const SHEET_ID = "1DBCk6e-P26yW6YRrxgyTcCYcCwSp9d28K7LsmsYJYiI";
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbykM7SdpBSWuYfug8HqpteUlq5Qk3gyGXAzXpEe5silCmlqrSVGYgT9_pcJb8OQvV1Aig/exec";
@@ -1005,6 +1024,7 @@
   const auth = getAuth(app);
   const appDataRef = ref(db, "amanah_grab_data");
   const driverLocationsRef = ref(db, "amanah_grab_data/driverLocations");
+  const analyticsRef = ref(db, "amanah_grab_data/analytics");
   const connectedRef = ref(db, ".info/connected");
 
   const CITY_COORDS = {
@@ -1143,6 +1163,7 @@
     cities: [...defaultData.cities],
     drivers: loadCachedDriversLocal(),
     driverLocations: {},
+    analytics: { totalViews: 0, todayDate: "", todayViews: 0 },
     menus: [...defaultData.menus],
     sheetMenus: [],
     sheetDrivers: [],
@@ -1181,6 +1202,56 @@
   let routeDistanceCache = {};
   let geocodeCache = {};
   let locationDebounceTimers = {};
+
+  function getTodayDateKey() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function renderVisitorStats() {
+    const todayKey = getTodayDateKey();
+    const total = Number(state.analytics?.totalViews || 0);
+    const todayCount = state.analytics?.todayDate === todayKey
+      ? Number(state.analytics?.todayViews || 0)
+      : 0;
+
+    const headerEl = document.getElementById("headerVisitorCount");
+    const totalEl = document.getElementById("adminTotalVisitsValue");
+    const todayEl = document.getElementById("adminTodayVisitsValue");
+    const todayBadge = document.getElementById("adminTodayVisitsBadge");
+
+    if (headerEl) headerEl.textContent = `${total.toLocaleString("id-ID")} lihat`;
+    if (totalEl) totalEl.textContent = total.toLocaleString("id-ID");
+    if (todayEl) todayEl.textContent = todayCount.toLocaleString("id-ID");
+    if (todayBadge) todayBadge.textContent = `Hari ini: ${todayCount.toLocaleString("id-ID")}`;
+  }
+
+  function recordSiteVisitOncePerSession() {
+    try {
+      if (sessionStorage.getItem(VISIT_SESSION_KEY)) return;
+      sessionStorage.setItem(VISIT_SESSION_KEY, "1");
+    } catch (e) {}
+
+    const todayKey = getTodayDateKey();
+    runTransaction(analyticsRef, (current) => {
+      const prev = (current && typeof current === "object") ? current : {};
+      const nextTotal = (Number(prev.totalViews) || 0) + 1;
+      const nextToday = prev.todayDate === todayKey
+        ? (Number(prev.todayViews) || 0) + 1
+        : 1;
+      return {
+        totalViews: nextTotal,
+        todayDate: todayKey,
+        todayViews: nextToday,
+        lastVisitedAt: Date.now()
+      };
+    }).catch((err) => {
+      console.warn("Gagal mencatat statistik pengunjung:", err?.message || err);
+    });
+  }
 
   const TRIP_STAGE_LABELS = [
     { text: "1. Pesan", badge: "Menunggu Driver", cls: "badge-warn" },
@@ -2525,7 +2596,6 @@
     const est = updateOjekEstimate();
     const cityCenter = CITY_COORDS[state.activeCity] || { lat: -5.5469, lng: 119.9498 };
     const pickPt = state.gpsCoords.pickupLoc || cityCenter;
-    const dropPt = state.gpsCoords.dropoffLoc || null;
 
     recordOrderToHistory({
       type: service,
@@ -3530,6 +3600,7 @@
     applyOperatingHoursUI();
     initCitySelector();
     syncCityFareStrip(state.activeCity);
+    renderVisitorStats();
     renderDrivers();
     renderShopChips();
     renderMenus();
@@ -3896,6 +3967,7 @@
     renderHistorySection();
     if (state.isAdmin) {
       setLoginFeedback("");
+      renderVisitorStats();
       renderAdminCityDropdowns();
       renderSheetApplicants();
       renderAdminDriverList();
@@ -3913,6 +3985,18 @@
     state.driverLocations = (val && typeof val === "object") ? val : {};
     renderTripMonitor();
     renderCustomerOrderHistory();
+  });
+
+  onValue(analyticsRef, (snap) => {
+    const val = snap.val();
+    if (val && typeof val === "object") {
+      state.analytics = {
+        totalViews: Number(val.totalViews || 0),
+        todayDate: String(val.todayDate || ""),
+        todayViews: Number(val.todayViews || 0)
+      };
+      renderVisitorStats();
+    }
   });
 
   onValue(appDataRef, (snap) => {
@@ -3950,6 +4034,14 @@
 
     if (v.driverLocations && typeof v.driverLocations === "object") {
       state.driverLocations = v.driverLocations;
+    }
+
+    if (v.analytics && typeof v.analytics === "object") {
+      state.analytics = {
+        totalViews: Number(v.analytics.totalViews || 0),
+        todayDate: String(v.analytics.todayDate || ""),
+        todayViews: Number(v.analytics.todayViews || 0)
+      };
     }
 
     state.menus = Array.isArray(v.menus) && v.menus.length > 0
@@ -4003,6 +4095,7 @@
   refreshLiveStatusIndicator();
   initCitySelector();
   renderAll();
+  recordSiteVisitOncePerSession();
   loadGoogleSheetsData();
   detectUserCityAutomatically();
 </script>
