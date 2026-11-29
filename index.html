@@ -2625,6 +2625,7 @@
 
     const allMenus = getMergedMenus();
     let lines = [];
+    let shopNames = [];
     let subtotal = 0;
     Object.keys(state.cart).forEach(id => {
       const m = allMenus.find(x => x.id === id);
@@ -2633,6 +2634,7 @@
       const sub = Number(m.price) * qty;
       subtotal += sub;
       lines.push(`- ${m.name} (${m.shop}) × ${qty} = Rp ${sub.toLocaleString("id-ID")}`);
+      if (m.shop && !shopNames.includes(m.shop)) shopNames.push(m.shop);
     });
 
     const foodEst = state.lastComputedFood || {
@@ -2653,6 +2655,7 @@
       driverId: driver.id,
       driverName: driver.name,
       customerName: name,
+      pickup: shopNames.length > 0 ? `Warung: ${shopNames.join(", ")}` : "Kuliner Lokal",
       dropoff: addr,
       total,
       estimatedMinutes: DELIVERY_DURATION_MINUTES,
@@ -2792,12 +2795,26 @@
     statsEl.innerHTML = `<div class="info-note">Total Riwayat Pengantaran Tercatat: <strong>${orders.length} order</strong></div>`;
     listEl.innerHTML = "";
     orders.slice().reverse().slice(0, 20).forEach(o => {
+      const pickText = (o.pickup || "").trim();
+      const dropText = (o.dropoff || "").trim();
+      let routeLine = "";
+      if (pickText && dropText) {
+        routeLine = `📍 Jemput: <strong>${escapeHtml(pickText)}</strong> → 🏁 Arah Tujuan: <strong>${escapeHtml(dropText)}</strong>`;
+      } else if (pickText) {
+        routeLine = `📍 Jemput: <strong>${escapeHtml(pickText)}</strong>`;
+      } else if (dropText) {
+        routeLine = `🏁 Arah Tujuan: <strong>${escapeHtml(dropText)}</strong>`;
+      } else {
+        routeLine = `📍 Rute: <em>Tidak tercatat</em>`;
+      }
+
       const row = document.createElement("div");
       row.className = "admin-row";
       row.innerHTML = `
-        <div>
+        <div style="flex:1; min-width:0;">
           <strong style="font-size:11.5px;">${escapeHtml(o.type || "Order")} — ${escapeHtml(o.driverName || "-")}</strong>
           <div style="font-size:10px; color:var(--muted);">${escapeHtml(o.city || "")} • ${escapeHtml(o.customerName || "Pelanggan")}</div>
+          <div style="font-size:10px; color:#344054; margin-top:2px; word-break:break-word;">${routeLine}</div>
         </div>
         <span class="badge badge-online">Rp ${Number(o.total || 0).toLocaleString("id-ID")}</span>
       `;
@@ -3298,4 +3315,4 @@
 </div>
 
 </body>
-            </html>
+  </html>
