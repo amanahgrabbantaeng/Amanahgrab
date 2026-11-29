@@ -54,6 +54,9 @@
     .custom-realistic-pin.dropoff .pin-head {
       background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
     }
+    .custom-realistic-pin.driver-live .pin-head {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    }
     .custom-realistic-pin .pin-head::after {
       content: ""; width: 10px; height: 10px; background: #fff; border-radius: 50%;
     }
@@ -66,6 +69,9 @@
     }
     .custom-realistic-pin.dropoff .pin-pulse {
       background: rgba(239, 68, 68, 0.35);
+    }
+    .custom-realistic-pin.driver-live .pin-pulse {
+      background: rgba(37, 99, 235, 0.42);
     }
     @keyframes pinPulseAnim {
       0% { transform: translateX(-50%) scale(0.7); opacity: 0.9; }
@@ -241,6 +247,10 @@
       background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #a6f4c5;
       width: auto; padding: 4px 7px; font-size: 10px; border-radius: 7px; font-weight: 800; cursor: pointer;
     }
+    .btn-track {
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+      width: auto; padding: 4px 7px; font-size: 10px; border-radius: 7px; font-weight: 800; cursor: pointer;
+    }
     .btn-sm { width: auto; padding: 6px 10px; font-size: 11px; border-radius: 8px; }
 
     .trip-monitor-card {
@@ -265,9 +275,23 @@
       font-size: 10.5px;
       margin-bottom: 6px;
     }
+    .driver-pos-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
     .trip-map-box {
       width: 100%;
-      height: 165px;
+      height: 175px;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -305,6 +329,21 @@
       gap: 6px;
       font-size: 9.5px;
       color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .customer-history-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+      background: #fafafa;
+      font-size: 10.5px;
+    }
+    .customer-history-item:last-child { margin-bottom: 0; }
+    .customer-history-item.active-order {
+      background: #f0fdf4;
+      border-color: #86efac;
     }
 
     .driver-item {
@@ -596,8 +635,8 @@
 
     <div class="trip-monitor-card" id="tripMonitorCard">
       <div class="card-title">
-        <span>🧭 Pemantau Rute & Status</span>
-        <span class="badge badge-online" id="tripStatusBadge">Menunggu Driver</span>
+        <span>🧭 Peta Posisi & Status Pengantaran</span>
+        <span class="badge badge-online" id="tripStatusBadge">Masih Diantar</span>
       </div>
 
       <div class="trip-summary-bar">
@@ -611,10 +650,15 @@
         </div>
       </div>
 
+      <div class="driver-pos-banner" id="driverLivePosBanner">
+        <span id="driverLivePosText">📍 Posisi Driver: Menunggu pembaruan lokasi...</span>
+        <button type="button" class="btn-track" id="btnSyncDriverGpsNow" onclick="syncActiveDriverGpsNow()">📡 Update GPS</button>
+      </div>
+
       <div class="trip-steps-bar" id="tripStepsBar">
         <button type="button" class="trip-step-btn active" data-stage="0" onclick="setTripStage(0)">1. Pesan</button>
         <button type="button" class="trip-step-btn" data-stage="1" onclick="setTripStage(1)">2. Menuju Jemput</button>
-        <button type="button" class="trip-step-btn" data-stage="2" onclick="setTripStage(2)">3. Mengantar</button>
+        <button type="button" class="trip-step-btn" data-stage="2" onclick="setTripStage(2)">3. Masih Diantar</button>
         <button type="button" class="trip-step-btn" data-stage="3" onclick="setTripStage(3)">4. Selesai</button>
       </div>
 
@@ -623,9 +667,19 @@
       </div>
 
       <div class="trip-footer-meta">
-        <span>🔋 Mode hemat baterai (tanpa GPS latar belakang)</span>
+        <span>🔵 Biru: Posisi Driver • 🟢 Hijau: Jemput • 🔴 Merah: Tujuan</span>
         <a id="tripExternalNavLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"
            style="font-weight:800; color:#1d4ed8; text-decoration:none;">Buka Rute Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="card" id="myCustomerOrdersCardOjek">
+      <div class="card-title">
+        <span>🧾 Riwayat Pengantaran Saya</span>
+        <span class="badge badge-online" id="myCustomerOrderCountOjek">0 Pesanan</span>
+      </div>
+      <div id="myCustomerOrdersListOjek">
+        <p style="font-size:10px; color:var(--muted);">Belum ada riwayat pesanan di perangkat ini.</p>
       </div>
     </div>
 
@@ -705,6 +759,16 @@
       </div>
 
       <button type="button" id="btnOrderFood" class="btn btn-primary" onclick="orderFood()">💬 Kirim Pesanan via WhatsApp</button>
+    </div>
+
+    <div class="card" id="myCustomerOrdersCardFood">
+      <div class="card-title">
+        <span>🧾 Status & Riwayat Pesanan Saya</span>
+        <span class="badge badge-online" id="myCustomerOrderCountFood">0 Pesanan</span>
+      </div>
+      <div id="myCustomerOrdersListFood">
+        <p style="font-size:10px; color:var(--muted);">Belum ada riwayat pesanan di perangkat ini.</p>
+      </div>
     </div>
   </section>
 
@@ -930,6 +994,7 @@
 
   const DELIVERY_DURATION_MINUTES = 30;
   const DELIVERY_DURATION_MS = DELIVERY_DURATION_MINUTES * 60 * 1000;
+  const MY_ORDER_IDS_KEY = "amanah_my_order_ids_v1";
 
   const SHEET_ID = "1DBCk6e-P26yW6YRrxgyTcCYcCwSp9d28K7LsmsYJYiI";
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbykM7SdpBSWuYfug8HqpteUlq5Qk3gyGXAzXpEe5silCmlqrSVGYgT9_pcJb8OQvV1Aig/exec";
@@ -939,6 +1004,7 @@
   const db = getDatabase(app);
   const auth = getAuth(app);
   const appDataRef = ref(db, "amanah_grab_data");
+  const driverLocationsRef = ref(db, "amanah_grab_data/driverLocations");
   const connectedRef = ref(db, ".info/connected");
 
   const CITY_COORDS = {
@@ -981,6 +1047,29 @@
     orders: {}
   };
 
+  function loadMyCustomerOrderIds() {
+    try {
+      const raw = localStorage.getItem(MY_ORDER_IDS_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.map(String) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveMyCustomerOrderId(orderId) {
+    if (!orderId) return;
+    try {
+      const cur = loadMyCustomerOrderIds();
+      const strId = String(orderId);
+      if (!cur.includes(strId)) {
+        cur.unshift(strId);
+        localStorage.setItem(MY_ORDER_IDS_KEY, JSON.stringify(cur.slice(0, 30)));
+      }
+    } catch (e) {}
+  }
+
   function mergeCitiesList(...sources) {
     const merged = [];
     const seen = new Set();
@@ -1020,23 +1109,32 @@
 
   function parseDriversCollection(rawDrivers) {
     if (!rawDrivers) return [];
+    const normalizeEntry = (v, fallbackId) => {
+      const statusStr = String(v.status || v.state || "").toLowerCase();
+      const onlineVal = typeof v.online === "boolean"
+        ? v.online
+        : (typeof v.isOnline === "boolean"
+          ? v.isOnline
+          : (typeof v.active === "boolean" ? v.active : (statusStr !== "offline")));
+      const busyVal = Boolean(v.busy) || ["busy", "delivering", "mengantar", "on_trip"].includes(statusStr);
+      const busyUntilVal = Number(v.busyUntil || 0) || 0;
+      return {
+        ...v,
+        id: v.id || fallbackId,
+        city: v.city || "Bantaeng",
+        online: onlineVal,
+        busy: busyVal,
+        busyUntil: busyUntilVal
+      };
+    };
+
     if (Array.isArray(rawDrivers)) {
-      return rawDrivers.filter(Boolean).map((d, i) => ({
-        ...d,
-        id: d.id || ("drv_" + i),
-        city: d.city || "Bantaeng",
-        online: d.online !== false
-      }));
+      return rawDrivers.filter(Boolean).map((d, i) => normalizeEntry(d, "drv_" + i));
     }
     if (typeof rawDrivers === "object") {
       return Object.entries(rawDrivers)
         .filter(([, v]) => v && typeof v === "object")
-        .map(([k, v], i) => ({
-          ...v,
-          id: v.id || k || ("drv_" + i),
-          city: v.city || "Bantaeng",
-          online: v.online !== false
-        }));
+        .map(([k, v], i) => normalizeEntry(v, v.id || k || ("drv_" + i)));
     }
     return [];
   }
@@ -1044,6 +1142,7 @@
   let state = {
     cities: [...defaultData.cities],
     drivers: loadCachedDriversLocal(),
+    driverLocations: {},
     menus: [...defaultData.menus],
     sheetMenus: [],
     sheetDrivers: [],
@@ -1059,8 +1158,10 @@
     activeTab: "ojek",
     cart: {},
     gpsCoords: { pickupLoc: null, dropoffLoc: null, foodAddress: null },
+    trackedOrderId: null,
     tripStage: 0,
     lastTripDriverName: "",
+    lastTripDriverId: "",
     lastTripService: "",
     lastComputedOjek: null,
     lastComputedFood: null,
@@ -1074,6 +1175,7 @@
   let monitorMap = null;
   let monitorPickMarker = null;
   let monitorDropMarker = null;
+  let monitorDriverMarker = null;
   let monitorLine = null;
   let routePolylineCache = {};
   let routeDistanceCache = {};
@@ -1083,14 +1185,127 @@
   const TRIP_STAGE_LABELS = [
     { text: "1. Pesan", badge: "Menunggu Driver", cls: "badge-warn" },
     { text: "2. Menuju Jemput", badge: "Menuju Jemput", cls: "badge-online" },
-    { text: "3. Mengantar", badge: "Sedang Mengantar", cls: "badge-online" },
+    { text: "3. Masih Diantar", badge: "Masih Diantar", cls: "badge-online" },
     { text: "4. Selesai", badge: "Selesai", cls: "badge-offline" }
   ];
+
+  function getTrackedOrder() {
+    if (!state.trackedOrderId) return null;
+    return (state.orders || []).find(o => String(o.id || "") === String(state.trackedOrderId)) || null;
+  }
+
+  function getLiveDriverCoordForOrder(orderObj) {
+    const drvId = orderObj?.driverId || state.lastTripDriverId || "";
+    const liveLoc = drvId ? state.driverLocations?.[drvId] : null;
+    if (liveLoc && Number.isFinite(Number(liveLoc.lat)) && Number.isFinite(Number(liveLoc.lng))) {
+      return {
+        lat: Number(liveLoc.lat),
+        lng: Number(liveLoc.lng),
+        updatedAt: Number(liveLoc.updatedAt || 0),
+        source: "GPS Driver"
+      };
+    }
+    if (orderObj?.driverCoords && Number.isFinite(Number(orderObj.driverCoords.lat)) && Number.isFinite(Number(orderObj.driverCoords.lng))) {
+      return {
+        lat: Number(orderObj.driverCoords.lat),
+        lng: Number(orderObj.driverCoords.lng),
+        updatedAt: Number(orderObj.updatedAt || orderObj.createdAt || 0),
+        source: "Titik Pesanan"
+      };
+    }
+    return null;
+  }
+
+  window.trackMyOrderOnMap = function(orderId, focusTab = "ojek") {
+    const ord = (state.orders || []).find(o => String(o.id || "") === String(orderId));
+    if (!ord) return;
+    state.trackedOrderId = ord.id;
+    state.lastTripDriverName = ord.driverName || "";
+    state.lastTripDriverId = ord.driverId || "";
+    state.lastTripService = ord.type || "Pengantaran";
+
+    if (String(ord.status || "").toLowerCase() === "selesai") {
+      state.tripStage = 3;
+    } else if (typeof ord.trackingStage === "number") {
+      state.tripStage = Math.max(0, Math.min(3, ord.trackingStage));
+    } else {
+      state.tripStage = 2;
+    }
+
+    if (ord.pickupCoords) state.gpsCoords.pickupLoc = ord.pickupCoords;
+    if (ord.dropoffCoords) state.gpsCoords.dropoffLoc = ord.dropoffCoords;
+
+    const btn = document.querySelector(`.nav-btn[onclick*="'${focusTab}'"]`);
+    if (btn) window.switchTab(focusTab, btn);
+    renderTripMonitor();
+    const card = document.getElementById("tripMonitorCard");
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  window.syncActiveDriverGpsNow = function() {
+    const ord = getTrackedOrder();
+    const drvId = ord?.driverId || state.lastTripDriverId || state.selectedDriverId;
+    const drv = (state.drivers || []).find(d => d.id === drvId);
+    if (!drv) {
+      alert("Belum ada driver aktif yang dipantau.");
+      return;
+    }
+    if (!state.isAdmin && !verifyDriverIdentity(drv)) {
+      return;
+    }
+    if (!navigator.geolocation) {
+      alert("Perangkat tidak mendukung GPS.");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lng = Number(pos.coords.longitude.toFixed(6));
+        const updatedAt = Date.now();
+        const stage = state.tripStage || 2;
+        const locPayload = {
+          driverId: drv.id,
+          driverName: drv.name,
+          orderId: ord?.id || "",
+          lat,
+          lng,
+          stage,
+          updatedAt
+        };
+        state.driverLocations[drv.id] = locPayload;
+        set(ref(db, `amanah_grab_data/driverLocations/${drv.id}`), locPayload).catch(() => {});
+        if (ord?.id) {
+          const orderDbKey = ord.fbKey || ord.id;
+          update(ref(db, `amanah_grab_data/orders/${orderDbKey}`), {
+            driverCoords: { lat, lng },
+            trackingStage: stage,
+            updatedAt
+          }).catch(() => {});
+        }
+        renderTripMonitor();
+      },
+      () => alert("Gagal mengambil GPS perangkat."),
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  };
 
   window.setTripStage = function(stageIdx) {
     const idx = Math.max(0, Math.min(3, Number(stageIdx) || 0));
     state.tripStage = idx;
+    const ord = getTrackedOrder();
+    if (ord) {
+      const nextStatus = idx === 3 ? "Selesai" : (idx === 1 ? "Menuju Jemput" : "Masih Diantar");
+      ord.trackingStage = idx;
+      ord.status = nextStatus;
+      const orderDbKey = ord.fbKey || ord.id;
+      update(ref(db, `amanah_grab_data/orders/${orderDbKey}`), {
+        trackingStage: idx,
+        status: nextStatus,
+        ...(idx === 3 ? { completedAt: Date.now() } : {})
+      }).catch(() => {});
+    }
     renderTripMonitor();
+    renderCustomerOrderHistory();
   };
 
   async function fetchRouteGeometryAndKm(coordA, coordB) {
@@ -1137,10 +1352,12 @@
     const card = document.getElementById("tripMonitorCard");
     if (!card) return;
 
-    const cPick = state.gpsCoords.pickupLoc;
-    const cDrop = state.gpsCoords.dropoffLoc;
-    const hasCoords = Boolean(cPick && cDrop);
-    const hasActiveOrder = state.tripStage > 0 && Boolean(state.lastTripDriverName);
+    const trackedOrder = getTrackedOrder();
+    const cPick = trackedOrder?.pickupCoords || state.gpsCoords.pickupLoc;
+    const cDrop = trackedOrder?.dropoffCoords || state.gpsCoords.dropoffLoc;
+    const liveDriverPt = getLiveDriverCoordForOrder(trackedOrder);
+    const hasCoords = Boolean(cPick || cDrop || liveDriverPt);
+    const hasActiveOrder = Boolean(trackedOrder) || (state.tripStage > 0 && Boolean(state.lastTripDriverName));
 
     if (!hasCoords && !hasActiveOrder) {
       card.classList.remove("show");
@@ -1152,20 +1369,21 @@
     const cityDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity);
     const chosenDriver = cityDrivers.find(d => d.id === state.selectedDriverId && isDriverAvailable(d))
       || cityDrivers.find(d => isDriverAvailable(d));
-    const driverLabel = state.lastTripDriverName || (chosenDriver ? chosenDriver.name : "Belum ada driver siap");
-    const serviceLabel = state.lastTripService || (document.getElementById("serviceType")?.value || "Ojek Motor");
-    const est = updateOjekEstimate();
-    const estMins = Math.max(3, Math.round((est.km || 3) * 3));
+    const driverLabel = trackedOrder?.driverName || state.lastTripDriverName || (chosenDriver ? chosenDriver.name : "Belum ada driver siap");
+    const serviceLabel = trackedOrder?.type || state.lastTripService || (document.getElementById("serviceType")?.value || "Ojek Motor");
 
-    const stageCfg = TRIP_STAGE_LABELS[state.tripStage] || TRIP_STAGE_LABELS[0];
+    const isDone = trackedOrder && String(trackedOrder.status || "").toLowerCase() === "selesai";
+    const effectiveStage = isDone ? 3 : state.tripStage;
+    const stageCfg = TRIP_STAGE_LABELS[effectiveStage] || TRIP_STAGE_LABELS[2];
+
     const badgeEl = document.getElementById("tripStatusBadge");
     if (badgeEl) {
-      badgeEl.textContent = stageCfg.badge;
-      badgeEl.className = `badge ${stageCfg.cls}`;
+      badgeEl.textContent = trackedOrder?.status || stageCfg.badge;
+      badgeEl.className = `badge ${isDone ? "badge-offline" : stageCfg.cls}`;
     }
 
     document.querySelectorAll("#tripStepsBar .trip-step-btn").forEach(btn => {
-      btn.classList.toggle("active", Number(btn.dataset.stage) === state.tripStage);
+      btn.classList.toggle("active", Number(btn.dataset.stage) === effectiveStage);
     });
 
     const titleEl = document.getElementById("tripMonitorTitle");
@@ -1173,14 +1391,40 @@
     const etaEl = document.getElementById("tripMonitorEta");
     const fareEl = document.getElementById("tripMonitorFare");
     const navLinkEl = document.getElementById("tripExternalNavLink");
+    const posTextEl = document.getElementById("driverLivePosText");
 
-    if (titleEl) titleEl.textContent = `${serviceLabel} • ${state.activeCity}`;
-    if (drvLineEl) drvLineEl.textContent = `Driver: ${driverLabel}`;
-    if (etaEl) etaEl.textContent = `±${est.km} km • ±${estMins} mnt`;
-    if (fareEl) fareEl.textContent = `Rp ${Number(est.fare || 0).toLocaleString("id-ID")}`;
+    const est = updateOjekEstimate();
+    const displayFare = trackedOrder ? Number(trackedOrder.total || 0) : Number(est.fare || 0);
+    const displayKm = est.km || 3;
+    const estMins = Math.max(3, Math.round(displayKm * 3));
+
+    if (titleEl) titleEl.textContent = `${serviceLabel} • ${trackedOrder?.city || state.activeCity}`;
+    if (drvLineEl) {
+      const stText = trackedOrder?.status || (effectiveStage === 3 ? "Selesai" : "Masih Diantar");
+      drvLineEl.textContent = `Driver: ${driverLabel} (${stText})`;
+    }
+    if (etaEl) etaEl.textContent = `±${displayKm} km • ±${estMins} mnt`;
+    if (fareEl) fareEl.textContent = `Rp ${displayFare.toLocaleString("id-ID")}`;
+
+    if (posTextEl) {
+      if (isDone) {
+        posTextEl.textContent = `✅ Pengantaran telah Selesai.`;
+      } else if (liveDriverPt) {
+        const timeStr = liveDriverPt.updatedAt
+          ? new Date(liveDriverPt.updatedAt).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+          : "";
+        posTextEl.textContent = `📍 Posisi Driver (${liveDriverPt.source}): ${liveDriverPt.lat.toFixed(5)}, ${liveDriverPt.lng.toFixed(5)} ${timeStr ? `• ${timeStr}` : ""}`;
+      } else if (cPick) {
+        posTextEl.textContent = `🛵 Driver menuju titik jemput / sedang mengantar ke tujuan.`;
+      } else {
+        posTextEl.textContent = `📍 Menunggu koordinat GPS driver...`;
+      }
+    }
 
     if (navLinkEl) {
-      if (cPick && cDrop) {
+      if (liveDriverPt && cDrop && !isDone) {
+        navLinkEl.href = `https://www.google.com/maps/dir/?api=1&origin=${liveDriverPt.lat},${liveDriverPt.lng}&destination=${cDrop.lat},${cDrop.lng}&travelmode=driving`;
+      } else if (cPick && cDrop) {
         navLinkEl.href = `https://www.google.com/maps/dir/?api=1&origin=${cPick.lat},${cPick.lng}&destination=${cDrop.lat},${cDrop.lng}&travelmode=driving`;
       } else if (cPick) {
         navLinkEl.href = `https://www.google.com/maps/search/?api=1&query=${cPick.lat},${cPick.lng}`;
@@ -1193,13 +1437,13 @@
     const mapCanvas = document.getElementById("tripMonitorMap");
     if (!mapBox || !mapCanvas || typeof L === "undefined") return;
 
-    if (!cPick && !cDrop) {
+    if (!cPick && !cDrop && !liveDriverPt) {
       mapBox.style.display = "none";
       return;
     }
     mapBox.style.display = "block";
 
-    const centerPt = cPick || cDrop;
+    const centerPt = (!isDone && liveDriverPt) ? liveDriverPt : (cPick || cDrop);
     if (!monitorMap) {
       monitorMap = L.map(mapCanvas, {
         zoomControl: false,
@@ -1216,6 +1460,7 @@
 
     if (monitorPickMarker) { monitorMap.removeLayer(monitorPickMarker); monitorPickMarker = null; }
     if (monitorDropMarker) { monitorMap.removeLayer(monitorDropMarker); monitorDropMarker = null; }
+    if (monitorDriverMarker) { monitorMap.removeLayer(monitorDriverMarker); monitorDriverMarker = null; }
     if (monitorLine) { monitorMap.removeLayer(monitorLine); monitorLine = null; }
 
     const boundsPts = [];
@@ -1227,9 +1472,15 @@
       monitorDropMarker = L.marker([cDrop.lat, cDrop.lng], { icon: buildRealisticPinIcon(true) }).addTo(monitorMap);
       boundsPts.push([cDrop.lat, cDrop.lng]);
     }
+    if (!isDone && liveDriverPt) {
+      monitorDriverMarker = L.marker([liveDriverPt.lat, liveDriverPt.lng], { icon: buildRealisticPinIcon(false, true) }).addTo(monitorMap);
+      boundsPts.push([liveDriverPt.lat, liveDriverPt.lng]);
+    }
 
-    if (cPick && cDrop) {
-      fetchRouteGeometryAndKm(cPick, cDrop).then((routeData) => {
+    const routeStart = (!isDone && liveDriverPt) ? liveDriverPt : cPick;
+    const routeEnd = (!isDone && effectiveStage === 1 && cPick) ? cPick : cDrop;
+    if (routeStart && routeEnd) {
+      fetchRouteGeometryAndKm(routeStart, routeEnd).then((routeData) => {
         if (!routeData || !monitorMap) return;
         if (monitorLine) monitorMap.removeLayer(monitorLine);
         monitorLine = L.polyline(routeData.coords, {
@@ -1243,7 +1494,7 @@
       });
     }
 
-    if (boundsPts.length === 2) {
+    if (boundsPts.length >= 2) {
       monitorMap.fitBounds(boundsPts, { padding: [22, 22] });
     } else if (boundsPts.length === 1) {
       monitorMap.setView(boundsPts[0], 15);
@@ -1252,6 +1503,63 @@
     setTimeout(() => {
       if (monitorMap) monitorMap.invalidateSize();
     }, 120);
+  }
+
+  function renderCustomerOrderHistory() {
+    const myIds = loadMyCustomerOrderIds();
+    const myOrders = (state.orders || []).filter(o => myIds.includes(String(o.id || "")));
+
+    const countOjek = document.getElementById("myCustomerOrderCountOjek");
+    const countFood = document.getElementById("myCustomerOrderCountFood");
+    const listOjek = document.getElementById("myCustomerOrdersListOjek");
+    const listFood = document.getElementById("myCustomerOrdersListFood");
+
+    const labelText = `${myOrders.length} Pesanan`;
+    if (countOjek) countOjek.textContent = labelText;
+    if (countFood) countFood.textContent = labelText;
+
+    const renderInto = (container, focusTab) => {
+      if (!container) return;
+      if (myOrders.length === 0) {
+        container.innerHTML = `<p style="font-size:10px; color:var(--muted);">Belum ada riwayat pengantaran untuk pesanan Anda di perangkat ini.</p>`;
+        return;
+      }
+      container.innerHTML = "";
+      myOrders.slice().reverse().slice(0, 10).forEach((ord) => {
+        const isDone = String(ord.status || "").toLowerCase() === "selesai";
+        const statusText = ord.status || "Masih Diantar";
+        const isTracked = String(ord.id || "") === String(state.trackedOrderId || "");
+        const livePt = getLiveDriverCoordForOrder(ord);
+        const posSummary = isDone
+          ? "Sudah sampai / Selesai"
+          : (livePt
+            ? `Posisi driver: ${livePt.lat.toFixed(4)}, ${livePt.lng.toFixed(4)}`
+            : "Driver sedang dalam perjalanan");
+
+        const div = document.createElement("div");
+        div.className = `customer-history-item ${isTracked && !isDone ? "active-order" : ""}`;
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:2px;">
+            <strong>${escapeHtml(ord.type || "Order")} • ${escapeHtml(ord.driverName || "Driver")}</strong>
+            <span class="badge ${isDone ? "badge-offline" : "badge-online"}">${escapeHtml(statusText)}</span>
+          </div>
+          <div style="font-size:9.5px; color:var(--muted); margin-bottom:3px;">
+            ${escapeHtml(ord.city || "")} • Rp ${Number(ord.total || 0).toLocaleString("id-ID")} • ${escapeHtml(posSummary)}
+          </div>
+          <div style="font-size:9.5px; color:#344054; margin-bottom:4px; word-break:break-word;">
+            ${ord.pickup ? `📍 ${escapeHtml(ord.pickup)}` : ""}${ord.pickup && ord.dropoff ? " → " : ""}${ord.dropoff ? `🏁 ${escapeHtml(ord.dropoff)}` : ""}
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button type="button" class="btn-track" onclick="trackMyOrderOnMap('${escapeHtml(ord.id)}', '${focusTab}')">🗺️ Pantau Posisi di Peta</button>
+            ${!isDone ? `<button type="button" class="btn-ready" onclick="markOrderAsCompleted('${escapeHtml(ord.id)}')">✅ Tandai Selesai</button>` : ""}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    };
+
+    renderInto(listOjek, "ojek");
+    renderInto(listFood, "kuliner");
   }
 
   function getDriverDeliveryStatus(drv) {
@@ -1405,8 +1713,9 @@
     const base = Number(cfg.cityFare) || 8000;
     const radius = Number(cfg.cityRadiusKm) || 3;
     const extra = Number(cfg.extraPerKm) || 2000;
-    if (km <= radius) return base;
-    return Math.round(base + Math.ceil(km - radius) * extra);
+    const dist = Math.max(0, Number(km) || 0);
+    if (dist <= radius) return base;
+    return Math.round(base + Math.ceil(dist - radius) * extra);
   }
 
   function getCurrentWitaHour() {
@@ -1477,8 +1786,7 @@
     state.drivers[idx].busy = true;
     state.drivers[idx].busyUntil = busyUntil;
     saveCachedDriversLocal(state.drivers);
-    set(ref(db, `amanah_grab_data/drivers/${idx}/busy`), true).catch(() => {});
-    set(ref(db, `amanah_grab_data/drivers/${idx}/busyUntil`), busyUntil).catch(() => {});
+    update(ref(db, `amanah_grab_data/drivers/${idx}`), { busy: true, busyUntil }).catch(() => {});
   }
 
   window.switchCityFromDropdown = function() {
@@ -1564,10 +1872,11 @@
   let mapBaseLayers = {};
   let mapLabelOverlay = null;
 
-  function buildRealisticPinIcon(isDropoff) {
+  function buildRealisticPinIcon(isDropoff, isDriverLive = false) {
+    const cls = isDriverLive ? "driver-live" : (isDropoff ? "dropoff" : "");
     return L.divIcon({
       className: "",
-      html: `<div class="custom-realistic-pin ${isDropoff ? "dropoff" : ""}">
+      html: `<div class="custom-realistic-pin ${cls}">
                <div class="pin-head"></div>
                <div class="pin-pulse"></div>
              </div>`,
@@ -2155,14 +2464,36 @@
       customerName: String(orderRecord.customerName || "Pelanggan"),
       pickup: String(orderRecord.pickup || ""),
       dropoff: String(orderRecord.dropoff || ""),
+      pickupCoords: orderRecord.pickupCoords || null,
+      dropoffCoords: orderRecord.dropoffCoords || null,
+      driverCoords: orderRecord.driverCoords || null,
+      trackingStage: typeof orderRecord.trackingStage === "number" ? orderRecord.trackingStage : 2,
       total: Number(orderRecord.total) || 0,
       estimatedMinutes: Number(orderRecord.estimatedMinutes) || DELIVERY_DURATION_MINUTES,
-      status: String(orderRecord.status || "Sedang Diantar"),
-      createdAt: Number(orderRecord.createdAt) || Date.now()
+      status: String(orderRecord.status || "Masih Diantar"),
+      createdAt: Number(orderRecord.createdAt) || Date.now(),
+      updatedAt: Number(orderRecord.updatedAt) || Date.now()
     };
+
+    saveMyCustomerOrderId(fbKey);
+    state.trackedOrderId = fbKey;
+    state.orders.push(cleanOrder);
 
     if (cleanOrder.driverId) {
       lastOrderByDriver[cleanOrder.driverId] = { ...cleanOrder };
+      if (cleanOrder.driverCoords) {
+        const locObj = {
+          driverId: cleanOrder.driverId,
+          driverName: cleanOrder.driverName,
+          orderId: fbKey,
+          lat: Number(cleanOrder.driverCoords.lat),
+          lng: Number(cleanOrder.driverCoords.lng),
+          stage: cleanOrder.trackingStage,
+          updatedAt: Date.now()
+        };
+        state.driverLocations[cleanOrder.driverId] = locObj;
+        set(ref(db, `amanah_grab_data/driverLocations/${cleanOrder.driverId}`), locObj).catch(() => {});
+      }
     }
 
     set(newOrderRef, cleanOrder).catch((err) => {
@@ -2192,6 +2523,9 @@
     const payMethod = document.getElementById("ojekPaymentMethod").value;
     const note = document.getElementById("ojekNote").value.trim();
     const est = updateOjekEstimate();
+    const cityCenter = CITY_COORDS[state.activeCity] || { lat: -5.5469, lng: 119.9498 };
+    const pickPt = state.gpsCoords.pickupLoc || cityCenter;
+    const dropPt = state.gpsCoords.dropoffLoc || null;
 
     recordOrderToHistory({
       type: service,
@@ -2201,15 +2535,20 @@
       customerName: name,
       pickup,
       dropoff,
+      pickupCoords: state.gpsCoords.pickupLoc || null,
+      dropoffCoords: state.gpsCoords.dropoffLoc || null,
+      driverCoords: { lat: pickPt.lat, lng: pickPt.lng },
+      trackingStage: 2,
       total: Number(est.fare) || 0,
       estimatedMinutes: DELIVERY_DURATION_MINUTES,
-      status: "Sedang Diantar",
+      status: "Masih Diantar",
       createdAt: Date.now()
     }, { silent: false });
     markDriverBusyFor30Minutes(driver.id);
     state.lastTripDriverName = driver.name;
+    state.lastTripDriverId = driver.id;
     state.lastTripService = service;
-    state.tripStage = 1;
+    state.tripStage = 2;
     renderAll();
 
     const text = `Halo *${driver.name}*, saya mau pesan *${service}* (Amanah Grab - ${state.activeCity}):\n\n`
@@ -2353,7 +2692,7 @@
     listEl.innerHTML = "";
     selectEl.innerHTML = "";
 
-    const cityDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity);
+    const cityDrivers = state.drivers.filter(d => (d.city || "Bantaeng").toLowerCase() === String(state.activeCity || "Bantaeng").toLowerCase());
     const readyDrivers = cityDrivers.filter(d => isDriverAvailable(d));
     const readyCount = readyDrivers.length;
     document.getElementById("cityDriverCountLabel").textContent = `${readyCount}/${cityDrivers.length} siap`;
@@ -2574,20 +2913,24 @@
     if (idx === -1) return;
 
     const targetOrder = state.orders[idx];
+    const myIds = loadMyCustomerOrderIds();
+    const isMyCustomerOrder = myIds.includes(String(targetOrder.id || ""));
     const drv = (state.drivers || []).find(d => d.id === targetOrder.driverId);
 
-    if (!state.isAdmin && drv && !verifyDriverIdentity(drv)) {
+    if (!isMyCustomerOrder && !state.isAdmin && drv && !verifyDriverIdentity(drv)) {
       return;
     }
 
     const completedAt = Date.now();
     state.orders[idx].status = "Selesai";
+    state.orders[idx].trackingStage = 3;
     state.orders[idx].completedAt = completedAt;
 
     const orderDbKey = targetOrder.fbKey || targetOrder.id;
     try {
       await update(ref(db, `amanah_grab_data/orders/${orderDbKey}`), {
         status: "Selesai",
+        trackingStage: 3,
         completedAt
       });
     } catch (e) {
@@ -2634,11 +2977,13 @@
     if (pendingOrders.length > 0) {
       for (const ord of pendingOrders) {
         ord.status = "Selesai";
+        ord.trackingStage = 3;
         ord.completedAt = completedAt;
         const orderDbKey = ord.fbKey || ord.id;
         try {
           await update(ref(db, `amanah_grab_data/orders/${orderDbKey}`), {
             status: "Selesai",
+            trackingStage: 3,
             completedAt
           });
         } catch (e) {
@@ -2682,6 +3027,22 @@
       busy: true,
       busyUntil
     }).catch(() => {});
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const locObj = {
+          driverId: drv.id,
+          driverName: drv.name,
+          lat: Number(pos.coords.latitude.toFixed(6)),
+          lng: Number(pos.coords.longitude.toFixed(6)),
+          stage: 2,
+          updatedAt: Date.now()
+        };
+        state.driverLocations[drv.id] = locObj;
+        set(ref(db, `amanah_grab_data/driverLocations/${drv.id}`), locObj).catch(() => {});
+        renderTripMonitor();
+      }, () => {}, { enableHighAccuracy: true, timeout: 6000 });
+    }
     renderAll();
   };
 
@@ -2877,6 +3238,8 @@
     const total = Number(subtotal + deliveryFee) || 0;
     const payMethod = document.getElementById("foodPaymentMethod").value;
     const note = document.getElementById("foodNote").value.trim();
+    const cityCenter = CITY_COORDS[state.activeCity] || { lat: -5.5469, lng: 119.9498 };
+    const dropPt = state.gpsCoords.foodAddress || null;
 
     recordOrderToHistory({
       type: "Kuliner",
@@ -2886,12 +3249,21 @@
       customerName: name,
       pickup: shopNames.length > 0 ? `Warung: ${shopNames.join(", ")}` : "Kuliner Lokal",
       dropoff: addr,
+      pickupCoords: cityCenter,
+      dropoffCoords: dropPt,
+      driverCoords: { lat: cityCenter.lat, lng: cityCenter.lng },
+      trackingStage: 2,
       total,
       estimatedMinutes: DELIVERY_DURATION_MINUTES,
-      status: "Sedang Diantar",
+      status: "Masih Diantar",
       createdAt: Date.now()
     }, { silent: false });
     markDriverBusyFor30Minutes(driver.id);
+    state.lastTripDriverName = driver.name;
+    state.lastTripDriverId = driver.id;
+    state.lastTripService = "Kuliner";
+    state.tripStage = 2;
+    if (dropPt) state.gpsCoords.dropoffLoc = dropPt;
     renderAll();
 
     const text = `Halo *${driver.name}*, saya mau pesan *Kuliner Amanah Grab (${state.activeCity})*:\n\n`
@@ -3164,6 +3536,7 @@
     renderCart();
     updateOjekEstimate();
     renderTripMonitor();
+    renderCustomerOrderHistory();
     renderHistorySection();
     if (state.isAdmin) {
       renderAdminDriverList();
@@ -3535,6 +3908,13 @@
     refreshLiveStatusIndicator();
   });
 
+  onValue(driverLocationsRef, (snap) => {
+    const val = snap.val();
+    state.driverLocations = (val && typeof val === "object") ? val : {};
+    renderTripMonitor();
+    renderCustomerOrderHistory();
+  });
+
   onValue(appDataRef, (snap) => {
     state.cloudLoaded = true;
     refreshLiveStatusIndicator();
@@ -3566,6 +3946,10 @@
       saveCachedDriversLocal(parsedDrivers);
     } else if (state.drivers.length === 0) {
       state.drivers = loadCachedDriversLocal();
+    }
+
+    if (v.driverLocations && typeof v.driverLocations === "object") {
+      state.driverLocations = v.driverLocations;
     }
 
     state.menus = Array.isArray(v.menus) && v.menus.length > 0
@@ -3612,6 +3996,7 @@
     renderDrivers();
     updateOjekEstimate();
     renderTripMonitor();
+    renderCustomerOrderHistory();
     if (state.isAdmin) renderAdminDriverList();
   }, 30000);
 
