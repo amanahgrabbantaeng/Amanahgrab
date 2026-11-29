@@ -1031,6 +1031,7 @@
     fareDirty: false
   };
 
+  let lastOrderByDriver = {};
   let monitorMap = null;
   let monitorPickMarker = null;
   let monitorDropMarker = null;
@@ -2059,7 +2060,8 @@
     }
   };
 
-  function recordOrderToHistory(orderRecord) {
+  function recordOrderToHistory(orderRecord, options = {}) {
+    const { silent = false } = options;
     const cleanOrder = {
       id: String(orderRecord.id || ("ord_" + Date.now())),
       type: String(orderRecord.type || "Order"),
@@ -2071,12 +2073,22 @@
       dropoff: String(orderRecord.dropoff || ""),
       total: Number(orderRecord.total) || 0,
       estimatedMinutes: Number(orderRecord.estimatedMinutes) || DELIVERY_DURATION_MINUTES,
+      status: String(orderRecord.status || "Diproses"),
       createdAt: Number(orderRecord.createdAt) || Date.now()
     };
 
+    if (cleanOrder.driverId) {
+      lastOrderByDriver[cleanOrder.driverId] = { ...cleanOrder };
+    }
+
     push(ref(db, "amanah_grab_data/orders"), cleanOrder).catch((err) => {
       console.warn("Gagal menyimpan riwayat ke Firebase:", err?.message || err);
+      if (!silent) {
+        alert("⚠️ Riwayat gagal tersimpan ke Firebase: " + (err?.message || "Cek tab Rules di Firebase Realtime Database."));
+      }
     });
+
+    return cleanOrder;
   }
 
   window.orderOjek = function() {
@@ -2108,8 +2120,9 @@
       dropoff,
       total: Number(est.fare) || 0,
       estimatedMinutes: DELIVERY_DURATION_MINUTES,
+      status: "Sedang Diantar",
       createdAt: Date.now()
-    });
+    }, { silent: false });
     markDriverBusyFor30Minutes(driver.id);
     state.lastTripDriverName = driver.name;
     state.lastTripService = service;
@@ -2452,17 +2465,52 @@
     if (idx === -1) return;
     const drv = state.drivers[idx];
     if (!verifyDriverIdentity(drv)) return;
+
+    const prevStatus = getDriverDeliveryStatus(drv);
+    const activeDraft = lastOrderByDriver[drv.id];
+
+    if (prevStatus.isDelivering) {
+      if (activeDraft) {
+        recordOrderToHistory({
+          ...activeDraft,
+          id: "ord_done_" + Date.now(),
+          status: "Selesai",
+          finishedAt: Date.now()
+        }, { silent: false });
+        delete lastOrderByDriver[drv.id];
+      } else {
+        recordOrderToHistory({
+          id: "ord_done_" + Date.now(),
+          type: "Pengantaran Selesai",
+          city: drv.city || state.activeCity || "Bantaeng",
+          driverId: drv.id,
+          driverName: drv.name,
+          customerName: "Pelanggan",
+          pickup: `Wilayah ${drv.city || state.activeCity || "Bantaeng"}`,
+          dropoff: "Selesai diantar oleh driver",
+          total: 0,
+          estimatedMinutes: DELIVERY_DURATION_MINUTES,
+          status: "Selesai",
+          createdAt: Date.now()
+        }, { silent: false });
+      }
+    }
+
     drv.online = true;
     drv.busy = false;
     drv.busyUntil = 0;
     state.selectedDriverId = drv.id;
+    state.tripStage = 3;
+
     Promise.all([
       set(ref(db, `amanah_grab_data/drivers/${idx}/online`), true),
       set(ref(db, `amanah_grab_data/drivers/${idx}/busy`), false),
       set(ref(db, `amanah_grab_data/drivers/${idx}/busyUntil`), 0)
     ]).catch(() => {});
+
     renderAll();
-    alert(`✅ Status ${drv.name} sekarang SIAP ANTAR LAGI!`);
+    renderTripMonitor();
+    alert(`✅ Status ${drv.name} sekarang SIAP ANTAR LAGI & riwayat pengantaran sudah dicatat!`);
   };
 
   window.driverSelfSetDelivering = function(driverId) {
@@ -2681,8 +2729,9 @@
       dropoff: addr,
       total,
       estimatedMinutes: DELIVERY_DURATION_MINUTES,
+      status: "Sedang Diantar",
       createdAt: Date.now()
-    });
+    }, { silent: false });
     markDriverBusyFor30Minutes(driver.id);
     renderAll();
 
@@ -2878,6 +2927,9 @@
       const deleteBtnHtml = state.isAdmin
         ? `<button type="button" class="btn-danger" onclick="deleteOrderHistoryItem('${safeOrderId}')">Hapus</button>`
         : "";
+      const statusBadge = o.status
+        ? `<span class="badge badge-online">${escapeHtml(o.status)}</span>`
+        : "";
 
       const row = document.createElement("div");
       row.className = "admin-row";
@@ -2888,6 +2940,7 @@
           <div style="font-size:10px; color:#344054; margin-top:2px; word-break:break-word;">${routeLine}</div>
         </div>
         <div class="admin-actions">
+          ${statusBadge}
           <span class="badge badge-online">Rp ${Number(o.total || 0).toLocaleString("id-ID")}</span>
           ${deleteBtnHtml}
         </div>
