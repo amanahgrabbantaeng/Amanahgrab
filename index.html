@@ -827,13 +827,13 @@
         <button type="button" class="btn btn-primary btn-sm" onclick="savePaymentSettings()">Simpan Info Pembayaran</button>
       </div>
 
-      <!-- Pengaturan Google Maps API Key -->
+      <!-- Pengaturan Google Maps API Key (Opsional) -->
       <div class="card">
-        <div class="card-title">🗺️ Pengaturan Google Maps API Key</div>
+        <div class="card-title">🗺️ Pengaturan Google Maps API Key (Opsional)</div>
         <div class="form-group" style="margin-bottom:6px;">
-          <input type="text" id="googleMapsApiKeyInput" placeholder="AIzaSy..." />
+          <input type="text" id="googleMapsApiKeyInput" placeholder="AIzaSy... (Kosongkan untuk peta gratis)" />
         </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="saveGoogleMapsApiKey()">Simpan & Aktifkan Google Maps</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveGoogleMapsApiKey()">Simpan Pengaturan Peta</button>
         <p id="gmapsKeyStatusText" style="font-size:10px; color:#047857; font-weight:700; margin-top:4px;"></p>
       </div>
 
@@ -1027,6 +1027,8 @@
     tripStage: 0,
     lastTripDriverName: "",
     lastTripService: "",
+    lastComputedOjek: null,
+    lastComputedFood: null,
     isAdmin: false,
     fareDirty: false
   };
@@ -1037,6 +1039,9 @@
   let monitorDropMarker = null;
   let monitorLine = null;
   let routePolylineCache = {};
+  let routeDistanceCache = {};
+  let geocodeCache = {};
+  let locationDebounceTimers = {};
 
   const TRIP_STAGE_LABELS = [
     { text: "1. Pesan", badge: "Menunggu Driver", cls: "badge-warn" },
@@ -1053,30 +1058,41 @@
 
   async function fetchRouteGeometryAndKm(coordA, coordB) {
     if (!coordA || !coordB) return null;
-    const key = `${coordA.lat.toFixed(5)},${coordA.lng.toFixed(5)}->${coordB.lat.toFixed(5)},${coordB.lng.toFixed(5)}`;
+    const latA = Number(coordA.lat);
+    const lngA = Number(coordA.lng);
+    const latB = Number(coordB.lat);
+    const lngB = Number(coordB.lng);
+    if (![latA, lngA, latB, lngB].every(Number.isFinite)) return null;
+
+    const key = `${latA.toFixed(6)},${lngA.toFixed(6)}->${latB.toFixed(6)},${lngB.toFixed(6)}`;
     if (routePolylineCache[key]) return routePolylineCache[key];
 
     try {
-      const url = `https://router.project-osrm.org/route/v1/driving/${coordA.lng},${coordA.lat};${coordB.lng},${coordB.lat}?overview=full&geometries=geojson`;
+      const url = `https://router.project-osrm.org/route/v1/driving/${lngA},${latA};${lngB},${latB}?overview=full&geometries=geojson&alternatives=false`;
       const res = await fetch(url);
       const data = await res.json();
       if (data && data.code === "Ok" && Array.isArray(data.routes) && data.routes.length > 0) {
         const r = data.routes[0];
-        const km = Math.max(0.5, Number((r.distance / 1000).toFixed(1)));
+        const meters = Number(r.distance || 0);
+        const km = meters > 0
+          ? Math.max(1.0, Number((meters / 1000).toFixed(1)))
+          : Math.max(1.0, Number((calcStraightKm({ lat: latA, lng: lngA }, { lat: latB, lng: lngB }) * 1.35).toFixed(1)));
         const mins = Math.max(2, Math.round((r.duration || (km * 2.5 * 60)) / 60));
         const coords = Array.isArray(r.geometry?.coordinates)
           ? r.geometry.coordinates.map(pt => [pt[1], pt[0]])
-          : [[coordA.lat, coordA.lng], [coordB.lat, coordB.lng]];
+          : [[latA, lngA], [latB, lngB]];
         const packed = { km, mins, coords };
         routePolylineCache[key] = packed;
+        routeDistanceCache[key] = km;
         return packed;
       }
     } catch (e) {}
 
-    const km = Math.max(1, Number((calcStraightKm(coordA, coordB) * 1.25).toFixed(1)));
+    const km = Math.max(1.0, Number((calcStraightKm({ lat: latA, lng: lngA }, { lat: latB, lng: lngB }) * 1.35).toFixed(1)));
     const mins = Math.max(3, Math.round(km * 3));
-    const packed = { km, mins, coords: [[coordA.lat, coordA.lng], [coordB.lat, coordB.lng]] };
+    const packed = { km, mins, coords: [[latA, lngA], [latB, lngB]] };
     routePolylineCache[key] = packed;
+    routeDistanceCache[key] = km;
     return packed;
   }
 
@@ -1409,6 +1425,8 @@
   function setActiveCity(cityName) {
     state.activeCity = cityName;
     state.selectedShop = "ALL";
+    state.lastComputedOjek = null;
+    state.lastComputedFood = null;
     const label = document.getElementById("activeCityLabel");
     if (label) label.textContent = cityName;
     const select = document.getElementById("userCitySelect");
@@ -1539,6 +1557,7 @@
           interactiveMap.flyTo([lat, lng], 17, { duration: 0.8 });
         }
         updateMapLinksOnly(lat, lng);
+        refreshSecondaryRoutePreview();
         reverseGeocodeFree(lat, lng);
       },
       () => {
@@ -1560,12 +1579,13 @@
             labelInput.value = shortAddr;
           }
           updateMapLinksOnly(lat, lng, shortAddr);
+          refreshSecondaryRoutePreview();
         }
       })
       .catch(() => {});
   }
 
-  function refreshSecondaryRoutePreview() {
+  async function refreshSecondaryRoutePreview() {
     if (!interactiveMap || typeof L === "undefined") return;
     if (interactiveOtherMarker) {
       interactiveMap.removeLayer(interactiveOtherMarker);
@@ -1584,17 +1604,30 @@
     const isOtherDropoff = otherId === "dropoffLoc";
     interactiveOtherMarker = L.marker([otherCoord.lat, otherCoord.lng], {
       icon: buildRealisticPinIcon(isOtherDropoff),
-      opacity: 0.82
+      opacity: 0.9
     }).addTo(interactiveMap);
 
-    const p1 = [mapPickerState.lat, mapPickerState.lng];
-    const p2 = [otherCoord.lat, otherCoord.lng];
-    interactiveRouteLine = L.polyline([p1, p2], {
-      color: "#00aa13",
-      weight: 4,
-      opacity: 0.85,
-      dashArray: "8, 8"
+    const activePt = { lat: mapPickerState.lat, lng: mapPickerState.lng };
+    const originPt = isOtherDropoff ? activePt : otherCoord;
+    const destPt = isOtherDropoff ? otherCoord : activePt;
+
+    const routeData = await fetchRouteGeometryAndKm(originPt, destPt);
+    if (!routeData || !interactiveMap) return;
+
+    interactiveRouteLine = L.polyline(routeData.coords, {
+      color: "#00880f",
+      weight: 4.5,
+      opacity: 0.92
     }).addTo(interactiveMap);
+
+    const statusEl = document.getElementById("mapPreviewStatus");
+    if (statusEl) {
+      const lbl = (document.getElementById("mapLabelInput")?.value || "").trim();
+      const baseText = lbl
+        ? `${lbl} (${mapPickerState.lat.toFixed(5)}, ${mapPickerState.lng.toFixed(5)})`
+        : `${mapPickerState.lat.toFixed(5)}, ${mapPickerState.lng.toFixed(5)}`;
+      statusEl.textContent = `${baseText} • Rute ${routeData.km} km (±${routeData.mins} mnt)`;
+    }
   }
 
   function ensureInteractiveMap(lat, lng, customQueryText = "") {
@@ -1662,6 +1695,7 @@
           applyPickedPoint(pos.lat, pos.lng, true);
         });
       } else {
+        switchRealisticMapLayer("street");
         interactiveMarker.setIcon(buildRealisticPinIcon(isDropoff));
         interactiveMap.setView([lat, lng], 16);
         interactiveMarker.setLatLng([lat, lng]);
@@ -1718,7 +1752,7 @@
     const startLat = existingCoord ? Number(existingCoord.lat) : cityCoord.lat;
     const startLng = existingCoord ? Number(existingCoord.lng) : cityCoord.lng;
 
-    mapPickerState = { inputId, mode, lat: startLat, lng: startLng };
+    mapPickerState = { inputId, mode, lat: startLat, lng: startLng, layer: "street" };
 
     const titleEl = document.getElementById("mapModalTitle");
     if (titleEl) {
@@ -1758,6 +1792,7 @@
       interactiveMap.panTo([latVal, lngVal]);
     }
     updateMapLinksOnly(latVal, lngVal);
+    refreshSecondaryRoutePreview();
   };
 
   window.searchPlaceOnMap = async function() {
@@ -1878,50 +1913,32 @@
     );
   };
 
-  let locationDebounceTimers = {};
-  let geocodeCache = {};
-  let routeDistanceCache = {};
-
   async function fetchRoadRouteKm(coordA, coordB) {
     if (!coordA || !coordB) return null;
-    const key = `${coordA.lat.toFixed(5)},${coordA.lng.toFixed(5)}->${coordB.lat.toFixed(5)},${coordB.lng.toFixed(5)}`;
+    const latA = Number(coordA.lat);
+    const lngA = Number(coordA.lng);
+    const latB = Number(coordB.lat);
+    const lngB = Number(coordB.lng);
+    if (![latA, lngA, latB, lngB].every(Number.isFinite)) return null;
+
+    const key = `${latA.toFixed(6)},${lngA.toFixed(6)}->${latB.toFixed(6)},${lngB.toFixed(6)}`;
     if (routeDistanceCache[key]) return routeDistanceCache[key];
 
-    if (typeof loadGoogleMapsSdk === "function") await loadGoogleMapsSdk();
-    if (typeof googleDirectionsService !== "undefined" && googleDirectionsService && window.google && window.google.maps) {
-      const gKm = await new Promise((resolve) => {
-        googleDirectionsService.route(
-          {
-            origin: { lat: coordA.lat, lng: coordA.lng },
-            destination: { lat: coordB.lat, lng: coordB.lng },
-            travelMode: window.google.maps.TravelMode.DRIVING
-          },
-          (result, status) => {
-            if (status === "OK" && result?.routes?.[0]?.legs?.[0]?.distance?.value) {
-              resolve(Math.max(0.5, Number((result.routes[0].legs[0].distance.value / 1000).toFixed(1))));
-            } else {
-              resolve(null);
-            }
-          }
-        );
-      });
-      if (gKm !== null) {
-        routeDistanceCache[key] = gKm;
-        return gKm;
-      }
-    }
-
     try {
-      const url = `https://router.project-osrm.org/route/v1/driving/${coordA.lng},${coordA.lat};${coordB.lng},${coordB.lat}?overview=false`;
+      const url = `https://router.project-osrm.org/route/v1/driving/${lngA},${latA};${lngB},${latB}?overview=false&alternatives=false`;
       const res = await fetch(url);
       const data = await res.json();
       if (data && data.code === "Ok" && Array.isArray(data.routes) && data.routes.length > 0) {
-        const roadKm = Math.max(0.5, Number((data.routes[0].distance / 1000).toFixed(1)));
-        routeDistanceCache[key] = roadKm;
-        return roadKm;
+        const meters = Number(data.routes[0].distance || 0);
+        if (meters > 0) {
+          const roadKm = Math.max(1.0, Number((meters / 1000).toFixed(1)));
+          routeDistanceCache[key] = roadKm;
+          return roadKm;
+        }
       }
     } catch (e) {}
-    const fallbackKm = Math.max(1, Number((calcStraightKm(coordA, coordB) * 1.25).toFixed(1)));
+
+    const fallbackKm = Math.max(1.0, Number((calcStraightKm({ lat: latA, lng: lngA }, { lat: latB, lng: lngB }) * 1.35).toFixed(1)));
     routeDistanceCache[key] = fallbackKm;
     return fallbackKm;
   }
@@ -1934,25 +1951,6 @@
 
     const cacheKey = `${state.activeCity.toLowerCase()}::${clean.toLowerCase()}`;
     if (geocodeCache[cacheKey]) return geocodeCache[cacheKey];
-
-    if (typeof loadGoogleMapsSdk === "function") await loadGoogleMapsSdk();
-    if (typeof googleGeocoder !== "undefined" && googleGeocoder) {
-      const qGoogle = clean.toLowerCase().includes(state.activeCity.toLowerCase()) ? clean : `${clean}, ${state.activeCity}`;
-      const gCoords = await new Promise((resolve) => {
-        googleGeocoder.geocode({ address: qGoogle, region: "ID" }, (results, status) => {
-          if (status === "OK" && Array.isArray(results) && results[0]) {
-            const loc = results[0].geometry.location;
-            resolve({ lat: loc.lat(), lng: loc.lng() });
-          } else {
-            resolve(null);
-          }
-        });
-      });
-      if (gCoords) {
-        geocodeCache[cacheKey] = gCoords;
-        return gCoords;
-      }
-    }
 
     try {
       const q = clean.toLowerCase().includes(state.activeCity.toLowerCase()) ? clean : `${clean}, ${state.activeCity}, Indonesia`;
@@ -2014,30 +2012,49 @@
     const cDrop = state.gpsCoords.dropoffLoc;
     const cfg = getCityFareConfig(state.activeCity);
 
+    const applyVehicleMultiplier = (baseAmount, svcName) => {
+      let amt = Number(baseAmount) || 0;
+      if (svcName.includes("Minibus")) amt = Math.round(amt * 2.5);
+      if (svcName.includes("Pick Up")) amt = Math.round(amt * 3);
+      return amt;
+    };
+
     if (!cPick || !cDrop) {
-      let baseFare = Number(cfg.cityFare) || 8000;
-      if (service.includes("Minibus")) baseFare = Math.round(baseFare * 2.5);
-      if (service.includes("Pick Up")) baseFare = Math.round(baseFare * 3);
-      return { km: Number(cfg.cityRadiusKm) || 3, fare: baseFare, hasExactMaps: false };
+      const defaultKm = Number(cfg.cityRadiusKm) || 3;
+      const baseFare = applyVehicleMultiplier(cfg.cityFare || 8000, service);
+      return { km: defaultKm, fare: baseFare, hasExactMaps: false };
     }
 
-    const straightEstKm = Math.max(1, Number((calcStraightKm(cPick, cDrop) * 1.25).toFixed(1)));
-    let immediateFare = calculateFareByDistance(straightEstKm, state.activeCity);
-    if (service.includes("Minibus")) immediateFare = Math.round(immediateFare * 2.5);
-    if (service.includes("Pick Up")) immediateFare = Math.round(immediateFare * 3);
+    const pairKey = `${Number(cPick.lat).toFixed(6)},${Number(cPick.lng).toFixed(6)}->${Number(cDrop.lat).toFixed(6)},${Number(cDrop.lng).toFixed(6)}`;
+    if (routeDistanceCache[pairKey]) {
+      const cachedKm = routeDistanceCache[pairKey];
+      const cachedFare = applyVehicleMultiplier(calculateFareByDistance(cachedKm, state.activeCity), service);
+      state.lastComputedOjek = { key: pairKey, km: cachedKm, fare: cachedFare };
+      return { km: cachedKm, fare: cachedFare, hasExactMaps: true };
+    }
+
+    const straightEstKm = Math.max(1.0, Number((calcStraightKm(cPick, cDrop) * 1.35).toFixed(1)));
+    const immediateFare = applyVehicleMultiplier(calculateFareByDistance(straightEstKm, state.activeCity), service);
 
     fetchRoadRouteKm(cPick, cDrop).then((roadKm) => {
       if (!roadKm) return;
-      if (state.gpsCoords.pickupLoc !== cPick || state.gpsCoords.dropoffLoc !== cDrop) return;
+      const curPick = state.gpsCoords.pickupLoc;
+      const curDrop = state.gpsCoords.dropoffLoc;
+      if (!curPick || !curDrop) return;
+      const curKey = `${Number(curPick.lat).toFixed(6)},${Number(curPick.lng).toFixed(6)}->${Number(curDrop.lat).toFixed(6)},${Number(curDrop.lng).toFixed(6)}`;
+      if (curKey !== pairKey) return;
+
       const curService = document.getElementById("serviceType")?.value || "Ojek Motor";
-      let roadFare = calculateFareByDistance(roadKm, state.activeCity);
-      if (curService.includes("Minibus")) roadFare = Math.round(roadFare * 2.5);
-      if (curService.includes("Pick Up")) roadFare = Math.round(roadFare * 3);
-      state.lastComputedOjek = { km: roadKm, fare: roadFare };
+      const roadFare = applyVehicleMultiplier(calculateFareByDistance(roadKm, state.activeCity), curService);
+      state.lastComputedOjek = { key: pairKey, km: roadKm, fare: roadFare };
+      renderTripMonitor();
     });
 
-    const best = (state.lastComputedOjek && state.lastComputedOjek.km) ? state.lastComputedOjek : { km: straightEstKm, fare: immediateFare };
-    return { km: best.km, fare: best.fare, hasExactMaps: true };
+    if (state.lastComputedOjek && state.lastComputedOjek.key === pairKey) {
+      return { km: state.lastComputedOjek.km, fare: state.lastComputedOjek.fare, hasExactMaps: true };
+    }
+
+    return { km: straightEstKm, fare: immediateFare, hasExactMaps: false };
   };
 
   window.renderPaymentInfo = function(selectId, boxId) {
@@ -2435,13 +2452,6 @@
     } catch (e) {}
   }
 
-  window.logoutDriverSession = function(driverId) {
-    try {
-      localStorage.removeItem("amanah_driver_perm_pin_" + driverId);
-    } catch (e) {}
-    renderAll();
-  };
-
   function verifyDriverIdentity(drv) {
     if (state.isAdmin) return true;
     const expectedPin = getDriverExpectedPin(drv);
@@ -2651,7 +2661,7 @@
     let km = Number(cfg.cityRadiusKm) || 3;
     let distText = `Area ${state.activeCity}`;
     if (cDrop) {
-      km = Math.max(1, Number((calcStraightKm(cOrigin, cDrop) * 1.25).toFixed(1)));
+      km = Math.max(1.0, Number((calcStraightKm(cOrigin, cDrop) * 1.35).toFixed(1)));
       distText = `±${km} km`;
     }
 
@@ -3001,7 +3011,7 @@
     if (!state.isAdmin) return alert("Silakan login sebagai Admin terlebih dahulu.");
     const keyVal = (document.getElementById("googleMapsApiKeyInput")?.value || "").trim();
     if (keyVal && !keyVal.startsWith("AIza")) {
-      return alert("Format Google Maps API Key umumnya diawali dengan 'AIza...'. Periksa kembali kunci Anda.");
+      return alert("Format Google Maps API Key umumnya diawali dengan 'AIza...'. Kosongkan jika memakai peta gratis.");
     }
     state.googleMapsApiKey = keyVal;
     try {
@@ -3012,10 +3022,9 @@
     const stText = document.getElementById("gmapsKeyStatusText");
     if (stText) {
       stText.textContent = keyVal
-        ? "✅ Google Maps API Key tersimpan & aktif untuk semua pengguna!"
-        : "ℹ️ API Key dikosongkan.";
+        ? "✅ Google Maps API Key tersimpan!"
+        : "✅ Mode peta gratis aktif (tanpa API Key berbayar).";
     }
-    if (typeof loadGoogleMapsSdk === "function") loadGoogleMapsSdk();
   };
 
   window.savePaymentSettings = function() {
