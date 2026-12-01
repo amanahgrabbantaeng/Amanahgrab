@@ -169,10 +169,56 @@
     }
 
     .fleet-chips {
-      display: flex; gap: 4px; overflow-x: auto; padding-bottom: 1px; margin-bottom: 5px;
+      display: flex; gap: 4px; overflow-x: auto; padding-bottom: 1px; margin-bottom: 6px;
       scrollbar-width: none;
     }
     .fleet-chips::-webkit-scrollbar { display: none; }
+
+    /* Pengelompokan Terpisah per Armada Driver */
+    .fleet-group-box {
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 7px;
+      margin-bottom: 7px;
+      background: #fcfcfd;
+    }
+    .fleet-group-box:last-child { margin-bottom: 0; }
+    .fleet-group-box.fleet-bike { border-color: #bbf7d0; background: #f8fdf9; }
+    .fleet-group-box.fleet-car { border-color: #bfdbfe; background: #f8fbff; }
+    .fleet-group-box.fleet-pickup { border-color: #fde68a; background: #fffdf7; }
+
+    .fleet-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 5px;
+      margin-bottom: 5px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .fleet-group-title {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .fleet-group-sub {
+      font-size: 9px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .fleet-group-badge {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .fleet-group-badge.bike { background: #dcfce7; color: #15803d; }
+    .fleet-group-badge.car { background: #dbeafe; color: #1d4ed8; }
+    .fleet-group-badge.pickup { background: #fef3c7; color: #b45309; }
 
     .form-group { margin-bottom: 5px; }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 5px; }
@@ -567,7 +613,7 @@
   <section id="tab-ojek" class="section active">
     <div class="card">
       <div class="card-title">
-        <span>1. Layanan & Driver</span>
+        <span>1. Layanan & Driver per Armada</span>
         <span style="font-size:10px; color:var(--muted); font-weight:700;" id="cityDriverCountLabel">0</span>
       </div>
 
@@ -581,13 +627,48 @@
       </div>
 
       <div class="fleet-chips" id="fleetFilterChips">
-        <button type="button" class="chip active" data-fleet="ALL" onclick="setFleetFilter('ALL', this)">Semua</button>
+        <button type="button" class="chip active" data-fleet="ALL" onclick="setFleetFilter('ALL', this)">Semua Armada</button>
         <button type="button" class="chip" data-fleet="READY" onclick="setFleetFilter('READY', this)">🟢 Siap</button>
-        <button type="button" class="chip" data-fleet="BIKE" onclick="setFleetFilter('BIKE', this)">🛵 Motor</button>
+        <button type="button" class="chip" data-fleet="BIKE" onclick="setFleetFilter('BIKE', this)">🛵 Ojek / Motor</button>
         <button type="button" class="chip" data-fleet="CAR" onclick="setFleetFilter('CAR', this)">🚗 Minibus</button>
         <button type="button" class="chip" data-fleet="PICKUP" onclick="setFleetFilter('PICKUP', this)">🛻 Pick Up</button>
       </div>
-      <div id="driverListOjek"></div>
+
+      <!-- Kontainer Terpisah untuk Ojek/Motor, Minibus, dan Pick Up -->
+      <div id="driverListOjek">
+        <div class="fleet-group-box fleet-bike" id="fleetSectionBike">
+          <div class="fleet-group-header">
+            <div>
+              <div class="fleet-group-title">🛵 Driver Ojek Motor & Kurir</div>
+              <div class="fleet-group-sub">Penumpang, titip beli & paket cepat</div>
+            </div>
+            <span class="fleet-group-badge bike" id="countBikeDrivers">0 siap</span>
+          </div>
+          <div id="driverListBike"></div>
+        </div>
+
+        <div class="fleet-group-box fleet-car" id="fleetSectionCar">
+          <div class="fleet-group-header">
+            <div>
+              <div class="fleet-group-title">🚗 Driver Mobil Minibus / Carter</div>
+              <div class="fleet-group-sub">Perjalanan keluarga, rombongan & antar kota</div>
+            </div>
+            <span class="fleet-group-badge car" id="countCarDrivers">0 siap</span>
+          </div>
+          <div id="driverListCar"></div>
+        </div>
+
+        <div class="fleet-group-box fleet-pickup" id="fleetSectionPickup">
+          <div class="fleet-group-header">
+            <div>
+              <div class="fleet-group-title">🛻 Driver Mobil Pick Up Angkut</div>
+              <div class="fleet-group-sub">Angkut barang besar, pindahan & hasil bumi</div>
+            </div>
+            <span class="fleet-group-badge pickup" id="countPickupDrivers">0 siap</span>
+          </div>
+          <div id="driverListPickup"></div>
+        </div>
+      </div>
     </div>
 
     <div class="card">
@@ -714,7 +795,7 @@
       <div id="cartItems" style="font-size:11px; margin-bottom:5px;"></div>
 
       <div class="form-group">
-        <label>Driver (<span id="cityFoodCountLabel">0</span> siap)</label>
+        <label>Driver Pengantar (<span id="cityFoodCountLabel">0</span> siap)</label>
         <select id="foodDriverSelect"></select>
       </div>
 
@@ -930,7 +1011,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title">🛡️ Kelola Mitra Driver</div>
+        <div class="card-title">🛡️ Kelola Mitra Driver (Ojek, Minibus & Pick Up)</div>
         <div class="form-group">
           <input type="text" id="newDriverName" placeholder="Nama Lengkap / Panggilan Driver" style="margin-bottom:6px;" />
           <input type="tel" id="newDriverWa" placeholder="Nomor WA (Contoh: 6281234567890)" style="margin-bottom:6px;" />
@@ -1734,6 +1815,29 @@
     return { category: "BIKE", icon: "🛵", label: "Motor", avatarClass: "veh-bike", simLabel: "SIM C" };
   }
 
+  function getFleetCategoryFromService(serviceVal) {
+    const s = String(serviceVal || "");
+    if (s.includes("Pick Up")) return "PICKUP";
+    if (s.includes("Minibus")) return "CAR";
+    return "BIKE";
+  }
+
+  function syncServiceDropdownToFleet(fleetCategory) {
+    const sel = document.getElementById("serviceType");
+    if (!sel) return;
+    const curVal = sel.value || "";
+    const curFleet = getFleetCategoryFromService(curVal);
+    if (curFleet === fleetCategory) return;
+
+    if (fleetCategory === "PICKUP") {
+      sel.value = "Mobil Pick Up Angkut";
+    } else if (fleetCategory === "CAR") {
+      sel.value = "Mobil Minibus / Carter";
+    } else {
+      sel.value = "Ojek Motor";
+    }
+  }
+
   function renderDriverAvatarHtml(drv, veh, sizePx = 32) {
     const photoUrl = String(drv.photoUrl || "").trim();
     if (photoUrl && /^https?:\/\//i.test(photoUrl)) {
@@ -1876,8 +1980,14 @@
     const select = document.getElementById("userCitySelect");
     if (select) select.value = cityName;
 
-    const readyDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === cityName && isDriverAvailable(d));
-    state.selectedDriverId = readyDrivers.length > 0 ? readyDrivers[0].id : null;
+    const activeServiceFleet = getFleetCategoryFromService(document.getElementById("serviceType")?.value || "Ojek Motor");
+    const readySameFleet = state.drivers.filter(
+      d => (d.city || "Bantaeng") === cityName && isDriverAvailable(d) && getVehicleVisual(d.bike).category === activeServiceFleet
+    );
+    const readyAny = state.drivers.filter(d => (d.city || "Bantaeng") === cityName && isDriverAvailable(d));
+    state.selectedDriverId = readySameFleet.length > 0
+      ? readySameFleet[0].id
+      : (readyAny.length > 0 ? readyAny[0].id : null);
 
     syncCityFareStrip(cityName);
     renderAll();
@@ -2579,10 +2689,20 @@
 
   window.orderOjek = function() {
     if (!checkServiceOpenStatus().isOpen) return alert("Layanan sedang tutup sementara.");
-    const readyDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity && isDriverAvailable(d));
-    const driver = readyDrivers.find(d => d.id === state.selectedDriverId) || readyDrivers[0];
-    if (!driver) {
-      return alert(`Semua driver di ${state.activeCity} sedang mengantar atau offline. Silakan tunggu hingga ada driver yang siap mengantar lagi.`);
+    const service = document.getElementById("serviceType").value;
+    const requiredFleet = getFleetCategoryFromService(service);
+    const fleetNameMap = {
+      BIKE: "Ojek Motor / Kurir",
+      CAR: "Mobil Minibus",
+      PICKUP: "Mobil Pick Up"
+    };
+
+    const cityDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity && isDriverAvailable(d));
+    const matchingFleetDrivers = cityDrivers.filter(d => getVehicleVisual(d.bike).category === requiredFleet);
+
+    const pickedDriver = matchingFleetDrivers.find(d => d.id === state.selectedDriverId) || matchingFleetDrivers[0];
+    if (!pickedDriver) {
+      return alert(`Tidak ada driver armada ${fleetNameMap[requiredFleet] || service} yang siap di ${state.activeCity}. Silakan pilih jenis layanan lain atau tunggu driver siap.`);
     }
 
     const name = document.getElementById("ojekName").value.trim() || "Pelanggan";
@@ -2590,7 +2710,6 @@
     const dropoff = document.getElementById("dropoffLoc").value.trim();
     if (!pickup || !dropoff) return alert("Mohon isi lokasi jemput dan tujuan terlebih dahulu.");
 
-    const service = document.getElementById("serviceType").value;
     const payMethod = document.getElementById("ojekPaymentMethod").value;
     const note = document.getElementById("ojekNote").value.trim();
     const est = updateOjekEstimate();
@@ -2600,8 +2719,8 @@
     recordOrderToHistory({
       type: service,
       city: state.activeCity,
-      driverId: driver.id,
-      driverName: driver.name,
+      driverId: pickedDriver.id,
+      driverName: pickedDriver.name,
       customerName: name,
       pickup,
       dropoff,
@@ -2614,14 +2733,14 @@
       status: "Masih Diantar",
       createdAt: Date.now()
     }, { silent: false });
-    markDriverBusyFor30Minutes(driver.id);
-    state.lastTripDriverName = driver.name;
-    state.lastTripDriverId = driver.id;
+    markDriverBusyFor30Minutes(pickedDriver.id);
+    state.lastTripDriverName = pickedDriver.name;
+    state.lastTripDriverId = pickedDriver.id;
     state.lastTripService = service;
     state.tripStage = 2;
     renderAll();
 
-    const text = `Halo *${driver.name}*, saya mau pesan *${service}* (Amanah Grab - ${state.activeCity}):\n\n`
+    const text = `Halo *${pickedDriver.name}*, saya mau pesan *${service}* (Amanah Grab - ${state.activeCity}):\n\n`
       + `👤 Nama: ${name}\n`
       + `📍 Jemput: ${pickup}\n`
       + `🏁 Tujuan: ${dropoff}\n`
@@ -2632,7 +2751,7 @@
       + (note ? `📝 Catatan: ${note}\n` : "")
       + `\nMohon konfirmasinya ya, terima kasih!`;
 
-    window.open(`https://wa.me/${normalizeWaNumber(driver.wa)}?text=${encodeURIComponent(text)}`, "_blank");
+    window.open(`https://wa.me/${normalizeWaNumber(pickedDriver.wa)}?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   window.loadGoogleSheetsData = async function() {
@@ -2726,11 +2845,19 @@
   window.onServiceDropdownChange = function(val) {
     const sel = document.getElementById("serviceType");
     const opt = sel ? sel.options[sel.selectedIndex] : null;
-    const fleetCategory = opt?.dataset?.fleet || "ALL";
-    state.selectedFleetFilter = fleetCategory;
-    document.querySelectorAll("#fleetFilterChips .chip").forEach(c => {
-      c.classList.toggle("active", c.dataset.fleet === fleetCategory);
-    });
+    const fleetCategory = opt?.dataset?.fleet || getFleetCategoryFromService(val);
+
+    // Otomatis pilih driver siap dari armada yang sesuai jika driver terpilih saat ini berbeda armada
+    const currentDrv = state.drivers.find(d => d.id === state.selectedDriverId);
+    if (!currentDrv || getVehicleVisual(currentDrv.bike).category !== fleetCategory || !isDriverAvailable(currentDrv)) {
+      const nextSameFleet = state.drivers.find(
+        d => (d.city || "Bantaeng").toLowerCase() === String(state.activeCity || "Bantaeng").toLowerCase()
+          && isDriverAvailable(d)
+          && getVehicleVisual(d.bike).category === fleetCategory
+      );
+      if (nextSameFleet) state.selectedDriverId = nextSameFleet.id;
+    }
+
     if (state.lastComputedOjek && state.lastComputedOjek.km) {
       let updatedFare = calculateFareByDistance(state.lastComputedOjek.km, state.activeCity);
       if (val.includes("Minibus")) updatedFare = Math.round(updatedFare * 2.5);
@@ -2746,7 +2873,12 @@
     state.selectedFleetFilter = fleetCode;
     document.querySelectorAll("#fleetFilterChips .chip").forEach(c => c.classList.remove("active"));
     if (chipEl) chipEl.classList.add("active");
+    if (fleetCode === "BIKE" || fleetCode === "CAR" || fleetCode === "PICKUP") {
+      syncServiceDropdownToFleet(fleetCode);
+    }
     renderDrivers();
+    updateOjekEstimate();
+    renderTripMonitor();
   };
 
   window.scrollToCheckout = function() {
@@ -2754,15 +2886,72 @@
     if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  function buildDriverCardElement(drv, veh) {
+    const st = getDriverDeliveryStatus(drv);
+    const canCustomerPick = st.isReadyNow;
+    const isSelected = drv.id === state.selectedDriverId && canCustomerPick;
+    const isVerified = drv.verified !== false;
+    const div = document.createElement("div");
+    div.className = `driver-item ${isSelected ? "selected" : ""} ${!st.isOnline ? "offline" : ""} ${st.isDelivering ? "busy locked-busy" : ""}`;
+    div.onclick = () => {
+      if (!canCustomerPick) return;
+      state.selectedDriverId = drv.id;
+      syncServiceDropdownToFleet(veh.category);
+      renderDrivers();
+      updateOjekEstimate();
+      renderTripMonitor();
+    };
+
+    const verifyBadgeHtml = isVerified
+      ? `<span class="verified-badge">✅ Terverifikasi</span>`
+      : `<span class="unverified-badge">⏳ Verifikasi</span>`;
+
+    let actionBtnHtml = "";
+    let statusBadgeHtml = `<span class="badge badge-offline">Offline</span>`;
+    if (st.isReadyNow) {
+      statusBadgeHtml = `<span class="badge badge-online">🟢 Siap</span>`;
+      actionBtnHtml = `<button type="button" class="btn-driver-busy" onclick="event.stopPropagation(); driverSelfSetDelivering('${escapeHtml(drv.id)}')">🛵 Antar</button>`;
+    } else if (st.isDelivering) {
+      statusBadgeHtml = `<span class="badge badge-warn">🟡 Mengantar</span>`;
+      actionBtnHtml = `<button type="button" class="btn-driver-ready" onclick="event.stopPropagation(); driverSelfSetReady('${escapeHtml(drv.id)}')">✅ Siap</button>`;
+    }
+
+    div.innerHTML = `
+      ${renderDriverAvatarHtml(drv, veh, 32)}
+      <div class="driver-info">
+        <div class="driver-name-row">
+          <h4>${escapeHtml(drv.name)}</h4>
+          ${verifyBadgeHtml}
+        </div>
+        <p>${escapeHtml(drv.bike)} • ${escapeHtml(drv.city || "Bantaeng")}</p>
+      </div>
+      <div class="driver-right-col">
+        ${actionBtnHtml}
+        ${statusBadgeHtml}
+      </div>
+    `;
+    return div;
+  }
+
   function renderDrivers() {
-    const listEl = document.getElementById("driverListOjek");
+    const listBikeEl = document.getElementById("driverListBike");
+    const listCarEl = document.getElementById("driverListCar");
+    const listPickupEl = document.getElementById("driverListPickup");
+    const secBikeEl = document.getElementById("fleetSectionBike");
+    const secCarEl = document.getElementById("fleetSectionCar");
+    const secPickupEl = document.getElementById("fleetSectionPickup");
     const selectEl = document.getElementById("foodDriverSelect");
     const foodCountEl = document.getElementById("cityFoodCountLabel");
     const prevFoodDriver = selectEl ? selectEl.value : "";
-    listEl.innerHTML = "";
-    selectEl.innerHTML = "";
 
-    const cityDrivers = state.drivers.filter(d => (d.city || "Bantaeng").toLowerCase() === String(state.activeCity || "Bantaeng").toLowerCase());
+    if (listBikeEl) listBikeEl.innerHTML = "";
+    if (listCarEl) listCarEl.innerHTML = "";
+    if (listPickupEl) listPickupEl.innerHTML = "";
+    if (selectEl) selectEl.innerHTML = "";
+
+    const cityDrivers = state.drivers.filter(
+      d => (d.city || "Bantaeng").toLowerCase() === String(state.activeCity || "Bantaeng").toLowerCase()
+    );
     const readyDrivers = cityDrivers.filter(d => isDriverAvailable(d));
     const readyCount = readyDrivers.length;
     document.getElementById("cityDriverCountLabel").textContent = `${readyCount}/${cityDrivers.length} siap`;
@@ -2784,118 +2973,137 @@
       return sa.remainingMinutes - sb.remainingMinutes;
     });
 
-    const filtered = sortedCityDrivers.filter(drv => {
-      if (state.selectedFleetFilter === "ALL") return true;
-      if (state.selectedFleetFilter === "READY") return isDriverAvailable(drv);
-      return getVehicleVisual(drv.bike).category === state.selectedFleetFilter;
-    });
+    const groups = {
+      BIKE: { listEl: listBikeEl, secEl: secBikeEl, countEl: document.getElementById("countBikeDrivers"), all: [], ready: 0, emptyLabel: "ojek motor / kurir" },
+      CAR: { listEl: listCarEl, secEl: secCarEl, countEl: document.getElementById("countCarDrivers"), all: [], ready: 0, emptyLabel: "mobil minibus / carter" },
+      PICKUP: { listEl: listPickupEl, secEl: secPickupEl, countEl: document.getElementById("countPickupDrivers"), all: [], ready: 0, emptyLabel: "mobil pick up angkut" }
+    };
 
-    if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="info-note">Tidak ada driver aktif di <strong>${escapeHtml(state.activeCity)}</strong> untuk filter ini.</div>`;
-    }
-
-    filtered.forEach(drv => {
+    sortedCityDrivers.forEach(drv => {
       const veh = getVehicleVisual(drv.bike);
-      const st = getDriverDeliveryStatus(drv);
-      const canCustomerPick = st.isReadyNow;
-      const isSelected = drv.id === state.selectedDriverId && canCustomerPick;
-      const isVerified = drv.verified !== false;
-      const div = document.createElement("div");
-      div.className = `driver-item ${isSelected ? "selected" : ""} ${!st.isOnline ? "offline" : ""} ${st.isDelivering ? "busy locked-busy" : ""}`;
-      div.onclick = () => {
-        if (!canCustomerPick) return;
-        state.selectedDriverId = drv.id;
-        renderDrivers();
-        updateOjekEstimate();
-        renderTripMonitor();
-      };
-
-      const verifyBadgeHtml = isVerified
-        ? `<span class="verified-badge">✅ Terverifikasi</span>`
-        : `<span class="unverified-badge">⏳ Verifikasi</span>`;
-
-      let actionBtnHtml = "";
-      let statusBadgeHtml = `<span class="badge badge-offline">Offline</span>`;
-      if (st.isReadyNow) {
-        statusBadgeHtml = `<span class="badge badge-online">🟢 Siap</span>`;
-        actionBtnHtml = `<button type="button" class="btn-driver-busy" onclick="event.stopPropagation(); driverSelfSetDelivering('${escapeHtml(drv.id)}')">🛵 Antar</button>`;
-      } else if (st.isDelivering) {
-        statusBadgeHtml = `<span class="badge badge-warn">🟡 Mengantar</span>`;
-        actionBtnHtml = `<button type="button" class="btn-driver-ready" onclick="event.stopPropagation(); driverSelfSetReady('${escapeHtml(drv.id)}')">✅ Siap</button>`;
-      }
-
-      div.innerHTML = `
-        ${renderDriverAvatarHtml(drv, veh, 32)}
-        <div class="driver-info">
-          <div class="driver-name-row">
-            <h4>${escapeHtml(drv.name)}</h4>
-            ${verifyBadgeHtml}
-          </div>
-          <p>${escapeHtml(drv.bike)} • ${escapeHtml(drv.city || "Bantaeng")}</p>
-        </div>
-        <div class="driver-right-col">
-          ${actionBtnHtml}
-          ${statusBadgeHtml}
-        </div>
-      `;
-      listEl.appendChild(div);
+      const cat = groups[veh.category] ? veh.category : "BIKE";
+      groups[cat].all.push({ drv, veh });
+      if (isDriverAvailable(drv)) groups[cat].ready += 1;
     });
 
-    readyDrivers.forEach(drv => {
+    Object.entries(groups).forEach(([catKey, grp]) => {
+      if (grp.countEl) {
+        grp.countEl.textContent = `${grp.ready}/${grp.all.length} siap`;
+      }
+      if (grp.secEl) {
+        const showSec = state.selectedFleetFilter === "ALL"
+          || state.selectedFleetFilter === "READY"
+          || state.selectedFleetFilter === catKey;
+        grp.secEl.style.display = showSec ? "block" : "none";
+      }
+      if (!grp.listEl) return;
+
+      const visibleItems = grp.all.filter(item => {
+        if (state.selectedFleetFilter === "READY") return isDriverAvailable(item.drv);
+        return true;
+      });
+
+      if (visibleItems.length === 0) {
+        grp.listEl.innerHTML = `<div class="info-note" style="margin-bottom:0;">Belum ada driver ${grp.emptyLabel} ${state.selectedFleetFilter === "READY" ? "yang siap" : "terdaftar"} di <strong>${escapeHtml(state.activeCity)}</strong>.</div>`;
+      } else {
+        visibleItems.forEach(({ drv, veh }) => {
+          grp.listEl.appendChild(buildDriverCardElement(drv, veh));
+        });
+      }
+    });
+
+    // Untuk Kuliner, utamakan driver Ojek Motor terlebih dahulu, lalu armada lain bila perlu
+    const foodReadyDrivers = [
+      ...readyDrivers.filter(d => getVehicleVisual(d.bike).category === "BIKE"),
+      ...readyDrivers.filter(d => getVehicleVisual(d.bike).category !== "BIKE")
+    ];
+
+    foodReadyDrivers.forEach(drv => {
+      const veh = getVehicleVisual(drv.bike);
       const opt = document.createElement("option");
       opt.value = drv.id;
-      opt.textContent = `${drv.name} — 🟢 Siap`;
+      opt.textContent = `${veh.icon} ${drv.name} (${veh.label}) — 🟢 Siap`;
       if (prevFoodDriver && drv.id === prevFoodDriver) opt.selected = true;
       selectEl.appendChild(opt);
     });
 
-    if (readyDrivers.length === 0) {
+    if (foodReadyDrivers.length === 0) {
       const optEmpty = document.createElement("option");
       optEmpty.value = "";
       optEmpty.textContent = "Semua driver sedang mengantar";
       selectEl.appendChild(optEmpty);
     }
-    if (foodCountEl) foodCountEl.textContent = readyCount;
+    if (foodCountEl) foodCountEl.textContent = foodReadyDrivers.length;
   }
 
   function renderAdminDriverList() {
     const container = document.getElementById("adminDriverList");
     if (!container) return;
     container.innerHTML = "";
-    state.drivers.forEach((drv, idx) => {
-      const veh = getVehicleVisual(drv.bike);
-      const st = getDriverDeliveryStatus(drv);
-      const isVerified = drv.verified !== false;
-      const row = document.createElement("div");
-      row.className = "admin-row";
-      const deliveryStateLabel = !st.isOnline
-        ? `<span style="color:#667085;">⚪ Offline</span>`
-        : (st.isReadyNow
-          ? `<span style="color:#15803d; font-weight:800;">🟢 Siap Antar</span>`
-          : `<span style="color:#b45309; font-weight:800;">🟡 Mengantar (±${st.remainingMinutes} mnt)</span>`);
 
-      row.innerHTML = `
-        <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:0;">
-          ${renderDriverAvatarHtml(drv, veh, 34)}
-          <div style="flex:1; min-width:0;">
-            <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
-              <strong style="font-size:11.5px;">${escapeHtml(drv.name)}</strong>
-              <span class="${isVerified ? "verified-badge" : "unverified-badge"}">${isVerified ? "✅ Terverifikasi" : "⚠️ Belum Verif"}</span>
-            </div>
-            <div style="font-size:10px; color:var(--muted);">${escapeHtml(drv.bike)} • ${escapeHtml(drv.city || "Bantaeng")}</div>
-            <div style="font-size:10px;">${deliveryStateLabel}</div>
-          </div>
-        </div>
-        <div class="admin-actions">
-          <button type="button" class="btn-ready" onclick="toggleDriverOnline(${idx})">${drv.online ? "🟢 On" : "⚪ Off"}</button>
-          <button type="button" class="btn-edit" onclick="toggleDriverDeliveryTimer(${idx})">${st.isDelivering ? "✅ Siap" : "⏱️ 30m"}</button>
-          <button type="button" class="btn-edit" onclick="editDriverPin(${idx})">🔑 ${escapeHtml(getDriverExpectedPin(drv) || "-")}</button>
-          <button type="button" class="btn-edit" onclick="editDriverPhotoAndDocs(${idx})">🪪 Foto/Surat</button>
-          <button type="button" class="btn-ready" onclick="toggleDriverVerify(${idx})">${isVerified ? "Cabut" : "Verif"}</button>
-          <button type="button" class="btn-danger" onclick="deleteDriver(${idx})">Hapus</button>
+    const fleetBuckets = [
+      { key: "BIKE", title: "🛵 Armada Ojek Motor & Kurir", boxClass: "fleet-bike", badgeClass: "bike" },
+      { key: "CAR", title: "🚗 Armada Mobil Minibus / Carter", boxClass: "fleet-car", badgeClass: "car" },
+      { key: "PICKUP", title: "🛻 Armada Mobil Pick Up Angkut", boxClass: "fleet-pickup", badgeClass: "pickup" }
+    ];
+
+    fleetBuckets.forEach(bucket => {
+      const members = state.drivers
+        .map((drv, idx) => ({ drv, idx, veh: getVehicleVisual(drv.bike) }))
+        .filter(item => item.veh.category === bucket.key);
+
+      const groupDiv = document.createElement("div");
+      groupDiv.className = `fleet-group-box ${bucket.boxClass}`;
+      groupDiv.innerHTML = `
+        <div class="fleet-group-header">
+          <div class="fleet-group-title">${bucket.title}</div>
+          <span class="fleet-group-badge ${bucket.badgeClass}">${members.length} driver</span>
         </div>
       `;
-      container.appendChild(row);
+
+      if (members.length === 0) {
+        const emptyP = document.createElement("p");
+        emptyP.style.cssText = "font-size:10px; color:var(--muted);";
+        emptyP.textContent = "Belum ada mitra driver pada kategori armada ini.";
+        groupDiv.appendChild(emptyP);
+      } else {
+        members.forEach(({ drv, idx, veh }) => {
+          const st = getDriverDeliveryStatus(drv);
+          const isVerified = drv.verified !== false;
+          const row = document.createElement("div");
+          row.className = "admin-row";
+          const deliveryStateLabel = !st.isOnline
+            ? `<span style="color:#667085;">⚪ Offline</span>`
+            : (st.isReadyNow
+              ? `<span style="color:#15803d; font-weight:800;">🟢 Siap Antar</span>`
+              : `<span style="color:#b45309; font-weight:800;">🟡 Mengantar (±${st.remainingMinutes} mnt)</span>`);
+
+          row.innerHTML = `
+            <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:0;">
+              ${renderDriverAvatarHtml(drv, veh, 34)}
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+                  <strong style="font-size:11.5px;">${escapeHtml(drv.name)}</strong>
+                  <span class="${isVerified ? "verified-badge" : "unverified-badge"}">${isVerified ? "✅ Terverifikasi" : "⚠️ Belum Verif"}</span>
+                </div>
+                <div style="font-size:10px; color:var(--muted);">${escapeHtml(drv.bike)} • ${escapeHtml(drv.city || "Bantaeng")}</div>
+                <div style="font-size:10px;">${deliveryStateLabel}</div>
+              </div>
+            </div>
+            <div class="admin-actions">
+              <button type="button" class="btn-ready" onclick="toggleDriverOnline(${idx})">${drv.online ? "🟢 On" : "⚪ Off"}</button>
+              <button type="button" class="btn-edit" onclick="toggleDriverDeliveryTimer(${idx})">${st.isDelivering ? "✅ Siap" : "⏱️ 30m"}</button>
+              <button type="button" class="btn-edit" onclick="editDriverPin(${idx})">🔑 ${escapeHtml(getDriverExpectedPin(drv) || "-")}</button>
+              <button type="button" class="btn-edit" onclick="editDriverPhotoAndDocs(${idx})">🪪 Foto/Surat</button>
+              <button type="button" class="btn-ready" onclick="toggleDriverVerify(${idx})">${isVerified ? "Cabut" : "Verif"}</button>
+              <button type="button" class="btn-danger" onclick="deleteDriver(${idx})">Hapus</button>
+            </div>
+          `;
+          groupDiv.appendChild(row);
+        });
+      }
+
+      container.appendChild(groupDiv);
     });
   }
 
