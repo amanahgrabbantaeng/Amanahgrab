@@ -104,20 +104,20 @@
       max-width: 540px; margin: 0 auto;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .brand-logo-wrap { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+    .brand-logo-wrap { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .brand-pill-icon {
-      width: 30px; height: 30px; border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 11px;
       background: linear-gradient(135deg, #00b815, #00880f);
       color: #fff; display: flex; align-items: center; justify-content: center;
-      font-size: 16px; box-shadow: 0 3px 8px rgba(0, 170, 19, 0.25);
+      font-size: 19px; box-shadow: 0 3px 8px rgba(0, 170, 19, 0.25);
     }
     .brand-title-text {
-      font-size: 18px; font-weight: 900; color: #009e12; letter-spacing: -0.5px; line-height: 1;
+      font-size: 19px; font-weight: 900; color: #009e12; letter-spacing: -0.5px; line-height: 1;
     }
     .topbar-right { display: flex; align-items: center; gap: 6px; }
     .city-pill-select {
       background: #f0fdf4; color: #065f46; border: 1.5px solid #bbf7d0;
-      padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 11px;
+      padding: 5px 10px; border-radius: 999px; font-weight: 800; font-size: 11.5px;
       cursor: pointer; outline: none;
     }
     .sync-badge {
@@ -170,15 +170,15 @@
     }
     .hero-banner-visual {
       position: relative; z-index: 2;
-      width: 70px; height: 70px; border-radius: 18px;
+      width: 74px; height: 74px; border-radius: 20px;
       background: rgba(255,255,255,0.16);
       border: 1.5px solid rgba(255,255,255,0.3);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      flex-shrink: 0; font-size: 32px;
+      flex-shrink: 0; font-size: 36px;
     }
-    .hero-banner-visual span { font-size: 8.5px; font-weight: 800; margin-top: 2px; }
+    .hero-banner-visual span { font-size: 9px; font-weight: 800; margin-top: 2px; }
 
-    /* Bar Info Tarif Hijau Melengkung (Hanya Informasi, Tanpa Tombol Dobel) */
+    /* Bar Info Tarif Hijau Melengkung */
     .fare-pill-bar {
       background: linear-gradient(90deg, #009914 0%, #00b318 100%);
       border-radius: 14px;
@@ -188,12 +188,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       box-shadow: 0 5px 14px rgba(0, 160, 20, 0.2);
     }
     .fare-pill-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .fare-coin-icon {
-      width: 28px; height: 28px; border-radius: 50%;
+      width: 30px; height: 30px; border-radius: 50%;
       background: #facc15; color: #713f12;
       display: flex; align-items: center; justify-content: center;
       font-size: 13px; font-weight: 900; flex-shrink: 0;
@@ -207,47 +207,70 @@
       white-space: nowrap;
     }
 
-    /* Super-App Icon Grid (7 Layanan Utama Tanpa Duplikat) */
+    /* Super-App Icon Grid Besar & Penuh (Tanpa Ruang Kosong) */
     .service-grid-wrap {
       background: #ffffff;
-      border-radius: 18px;
-      padding: 15px 10px 14px;
+      border-radius: 20px;
+      padding: 12px;
       margin-bottom: 10px;
       border: 1px solid #edf2f7;
-      box-shadow: 0 2px 10px rgba(16, 24, 40, 0.04);
+      box-shadow: 0 3px 12px rgba(16, 24, 40, 0.05);
     }
-    .service-grid-4 {
+    .service-grid-3 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
     }
     .svc-tile {
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      background: transparent; border: none; cursor: pointer; padding: 2px;
-      transition: transform 0.14s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      cursor: pointer;
+      padding: 11px 6px 10px;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .svc-tile:active { transform: scale(0.94); }
-    .svc-icon-box {
-      width: 58px; height: 58px; border-radius: 18px;
-      background: #dff6e3;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 28px; position: relative;
-      border: 2px solid transparent;
-      transition: all 0.16s ease;
-      box-shadow: 0 3px 8px rgba(0, 170, 19, 0.08);
-    }
-    .svc-tile:hover .svc-icon-box {
+    .svc-tile:active { transform: scale(0.95); }
+    .svc-tile:hover {
       border-color: #00aa13;
-      transform: translateY(-1px);
+      background: #f0fdf4;
+      box-shadow: 0 4px 12px rgba(0, 170, 19, 0.12);
+    }
+    .svc-icon-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: #dff6e3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      line-height: 1;
+      position: relative;
+      border: 2px solid rgba(255,255,255,0.85);
+      box-shadow: 0 4px 10px rgba(0, 170, 19, 0.12);
     }
     .svc-tile-label {
-      margin-top: 6px; font-size: 11px; font-weight: 700; color: #344054;
-      line-height: 1.15; max-width: 76px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.15;
+      letter-spacing: -0.2px;
     }
     .svc-mini-badge {
-      position: absolute; top: -4px; right: -4px;
-      background: #00aa13; color: #fff; font-size: 8.5px; font-weight: 800;
-      padding: 1px 5.5px; border-radius: 999px; border: 1.5px solid #fff;
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #00aa13;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.16);
     }
 
     /* Header Halaman Pemesanan Rute (Langkah ke-2) */
@@ -465,8 +488,8 @@
     .driver-item.busy { border-color: #fcd34d; background: #fffbeb; }
     .driver-item.locked-busy { opacity: 0.72; cursor: not-allowed; }
     .driver-avatar {
-      width: 34px; height: 34px; border-radius: 9px; background: #eef2f6;
-      display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 10px; background: #eef2f6;
+      display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
       overflow: hidden; position: relative; border: 1px solid var(--border);
     }
     .driver-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -655,7 +678,7 @@
   </div>
 
   <!-- =========================================================
-       BERANDA UTAMA BERSIH (HANYA IKON LAYANAN BERLOGO BESAR)
+       BERANDA UTAMA (IKON LAYANAN BESAR & PENUH TANPA RUANG KOSONG)
        ========================================================= -->
   <section id="tab-home" class="section active">
     <!-- Banner Utama Super-App -->
@@ -671,7 +694,7 @@
       </div>
     </div>
 
-    <!-- Bar Info Tarif Hijau Melengkung (Tanpa Tombol Dobel) -->
+    <!-- Bar Info Tarif Hijau Melengkung -->
     <div class="fare-pill-bar" id="headerFareStrip">
       <div class="fare-pill-left">
         <div class="fare-coin-icon">Rp</div>
@@ -683,11 +706,11 @@
       <span class="fare-pill-status" id="cityDriverCountLabel">0 siap</span>
     </div>
 
-    <!-- Grid Ikon Layanan Berlogo Besar (Tanpa Duplikat di Bawah) -->
+    <!-- Grid Ikon Layanan Berlogo Besar (3 Kolom Penuh & Pas) -->
     <div class="service-grid-wrap">
-      <div class="service-grid-4">
+      <div class="service-grid-3">
         <button type="button" class="svc-tile" data-tile="BIKE_OJEK" onclick="selectSuperAppTile('BIKE_OJEK')">
-          <div class="svc-icon-box">
+          <div class="svc-icon-box" style="background:#dcfce7;">
             🛵
             <span class="svc-mini-badge" id="tileBadgeBike">0</span>
           </div>
@@ -752,10 +775,8 @@
 
   <!-- =========================================================
        HALAMAN PEMESANAN OJEK/MOBIL + PETA LANGSUNG
-       (Muncul otomatis saat ikon berlogo besar diklik)
        ========================================================= -->
   <section id="tab-ojek" class="section">
-    <!-- Bar Kembali ke Menu Utama -->
     <div class="booking-page-header">
       <button type="button" class="btn-back-home" onclick="goToSuperAppHome()">← Menu Utama</button>
       <div>
@@ -764,7 +785,6 @@
       </div>
     </div>
 
-    <!-- Peta Interaktif Langsung untuk Jemput & Tujuan -->
     <div class="live-route-map-card">
       <div class="live-route-map-canvas">
         <div class="map-layer-bar" role="group" aria-label="Tampilan Peta Rute">
@@ -783,7 +803,6 @@
       </div>
     </div>
 
-    <!-- Form Titik Jemput & Arah Tujuan -->
     <div class="card" id="ojekBookingCard">
       <div class="card-title">
         <span>1. Tujuan & Arah Jemput</span>
@@ -837,7 +856,6 @@
       <button type="button" id="btnOrderOjek" class="btn btn-primary" onclick="orderOjek()">💬 Pesan Sekarang via WhatsApp</button>
     </div>
 
-    <!-- Pilihan Driver Siap -->
     <div class="card">
       <div class="card-title">
         <span>2. Pilih Mitra Driver Siap</span>
@@ -888,7 +906,6 @@
       </div>
     </div>
 
-    <!-- Monitor Posisi Driver Saat Perjalanan Aktif -->
     <div class="trip-monitor-card" id="tripMonitorCard">
       <div class="card-title">
         <span>🧭 Status & Posisi Driver Saat Ini</span>
@@ -942,7 +959,6 @@
 
   <!-- =========================================================
        HALAMAN KULINER LOKAL (amanahFood)
-       (Muncul otomatis saat ikon amanahFood diklik)
        ========================================================= -->
   <section id="tab-kuliner" class="section">
     <div class="booking-page-header">
@@ -1240,7 +1256,7 @@
   <button type="button" class="fc-btn" onclick="scrollToCheckout()">Lanjut Pesan ↓</button>
 </div>
 
-<!-- Bilah Navigasi Bawah Bersih (Hanya Beranda & Kelola, Tanpa Duplikat Ikon Atas) -->
+<!-- Bilah Navigasi Bawah Bersih -->
 <nav class="bottom-nav">
   <button class="nav-btn active" data-nav="home" onclick="switchTab('home', this)">
     <span class="icon">🏠</span>
@@ -2254,7 +2270,7 @@
     }
   }
 
-  function renderDriverAvatarHtml(drv, veh, sizePx = 34) {
+  function renderDriverAvatarHtml(drv, veh, sizePx = 36) {
     const photoUrl = String(drv.photoUrl || "").trim();
     if (photoUrl && /^https?:\/\//i.test(photoUrl)) {
       return `<div class="driver-avatar ${veh.avatarClass}" style="width:${sizePx}px; height:${sizePx}px;">
@@ -3355,7 +3371,7 @@
     }
 
     div.innerHTML = `
-      ${renderDriverAvatarHtml(drv, veh, 34)}
+      ${renderDriverAvatarHtml(drv, veh, 36)}
       <div class="driver-info">
         <div class="driver-name-row">
           <h4>${escapeHtml(drv.name)}</h4>
@@ -3528,7 +3544,7 @@
 
           row.innerHTML = `
             <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:0;">
-              ${renderDriverAvatarHtml(drv, veh, 34)}
+              ${renderDriverAvatarHtml(drv, veh, 36)}
               <div style="flex:1; min-width:0;">
                 <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
                   <strong style="font-size:11.5px;">${escapeHtml(drv.name)}</strong>
@@ -4760,68 +4776,88 @@
         update(ref(db, `amanah_grab_data/drivers/${idx}`), { busy: false, busyUntil: 0 }).catch(() => {});
       }
     });
-    if (anyExpired) saveCachedDriversLocal(state.drivers);
-    renderDrivers();
-    if (state.isAdmin) renderAdminDriverList();
-    applyOperatingHoursUI();
+    if (anyExpired) {
+      saveCachedDriversLocal(state.drivers);
+    }
+    renderAll({ preserveFareInputs: true });
   }, 15000);
 
-  recordSiteVisitOncePerSession();
-  renderAll();
-  window.loadGoogleSheetsData();
-  detectUserCityAutomatically();
+  document.addEventListener("DOMContentLoaded", () => {
+    const emailInput = document.getElementById("adminEmailInput");
+    const passInput = document.getElementById("adminPassInput");
+    [emailInput, passInput].forEach(el => {
+      if (!el) return;
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          window.loginAdmin();
+        }
+      });
+    });
+
+    const myIds = loadMyCustomerOrderIds();
+    if (myIds.length > 0) {
+      state.trackedOrderId = myIds[0];
+    }
+
+    renderAll();
+    recordSiteVisitOncePerSession();
+    detectUserCityAutomatically();
+    window.loadGoogleSheetsData();
+  });
 </script>
 
-<!-- Modal Pencarian Lokasi Maps -->
+<!-- Modal Tandai Titik Peta -->
 <div class="map-picker-modal" id="mapPinModal" onclick="if(event.target===this) closeMapPinModal()">
   <div class="map-picker-box">
     <div class="map-picker-header">
-      <h3 id="mapModalTitle">🗺️ Cari & Tandai Lokasi</h3>
+      <h3 id="mapModalTitle">🗺️ Tandai Lokasi di Peta</h3>
       <button type="button" class="map-close-btn" onclick="closeMapPinModal()">✕ Tutup</button>
     </div>
 
     <div class="map-search-row">
-      <input type="text" id="mapSearchQuery" placeholder="Cari jalan, desa, toko, atau paste koordinat..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
+      <input type="text" id="mapSearchQuery" placeholder="Cari jalan, masjid, kampus, toko..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
       <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">🔍 Cari</button>
     </div>
 
     <div class="map-canvas-wrap">
-      <div class="map-layer-bar" role="group" aria-label="Mode Tampilan Peta">
+      <div class="map-layer-bar" role="group" aria-label="Pilih Tampilan Peta">
         <button type="button" class="map-layer-btn active" data-layer="street" onclick="switchRealisticMapLayer('street')">🗺️ Jalan</button>
         <button type="button" class="map-layer-btn" data-layer="satellite" onclick="switchRealisticMapLayer('satellite')">🛰️ Satelit</button>
         <button type="button" class="map-layer-btn" data-layer="terrain" onclick="switchRealisticMapLayer('terrain')">⛰️ Medan</button>
       </div>
-      <button type="button" class="map-locate-btn" title="Lokasi GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
-      <div id="googlePickerMap" style="width:100%; height:100%;"></div>
+      <button type="button" class="map-locate-btn" title="Pusatkan ke GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
+      <div id="googlePickerMap" style="width:100%; height:100%; z-index:1;"></div>
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:7px;">
-      <span id="mapPreviewStatus" style="font-size:10px; color:var(--muted); font-weight:700;">Ketuk peta atau geser pin untuk menandai lokasi.</span>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:7px; flex-wrap:wrap;">
+      <span id="mapPreviewStatus" style="font-size:10px; color:var(--muted); font-weight:700;">Ketuk atau geser pin di peta untuk menentukan titik</span>
       <a id="mapExternalLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="gmaps-app-link-btn">
-        🧭 Google Maps ↗
+        ↗ Buka Google Maps
       </a>
     </div>
 
     <div class="coord-grid">
       <div>
-        <label>Latitude</label>
+        <label style="font-size:9.5px;">Latitude</label>
         <input type="text" id="mapLatInput" placeholder="-5.546900" oninput="previewMapFromInputs()" />
       </div>
       <div>
-        <label>Longitude</label>
+        <label style="font-size:9.5px;">Longitude</label>
         <input type="text" id="mapLngInput" placeholder="119.949800" oninput="previewMapFromInputs()" />
       </div>
     </div>
 
     <div class="form-group" style="margin-top:6px; margin-bottom:0;">
-      <label>Patokan / Nama Tempat (Opsional)</label>
-      <input type="text" id="mapLabelInput" placeholder="Contoh: Depan Masjid / Rumah Cat Hijau..." />
+      <label style="font-size:9.5px;">Patokan / Nama Tempat (Opsional)</label>
+      <input type="text" id="mapLabelInput" placeholder="Contoh: Depan Masjid Raya / Rumah Pagar Hijau" />
     </div>
 
     <div class="map-actions-row">
-      <button type="button" class="btn btn-primary" onclick="confirmMapPinLocation()">✅ Gunakan Lokasi Ini</button>
+      <button type="button" class="btn btn-primary" onclick="confirmMapPinLocation()">✅ Gunakan Titik Lokasi Ini</button>
     </div>
   </div>
 </div>
+
 </body>
-    </html>
+  </html>
