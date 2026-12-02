@@ -79,37 +79,26 @@
       --primary-dark: #00880f;
       --primary-soft: #e6f7e8;
       --accent: #facc15;
-      --bg-overlay: rgba(246, 248, 250, 0.78);
-      --card: rgba(255, 255, 255, 0.88);
+      --bg: #f6f8fa;
+      --card: #ffffff;
       --text: #101828;
-      --muted: #475467;
-      --border: rgba(0, 0, 0, 0.08);
+      --muted: #667085;
+      --border: #e4e7ec;
       --danger: #d92d20;
       --info-bg: #eef4ff;
       --info-text: #1d4ed8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    
-    body { 
-      background: 
-        linear-gradient(180deg, rgba(16, 24, 40, 0.3) 0%, rgba(246, 248, 250, 0.82) 80%),
-        url('https://images.unsplash.com/photo-1591604129939-f1edd4d9f7fa?q=80&w=1200&auto=format&fit=crop') no-repeat center center fixed; 
-      background-size: cover;
-      color: var(--text); 
-      padding-bottom: 72px; 
-      -webkit-tap-highlight-color: transparent; 
-    }
+    body { background: var(--bg); color: var(--text); padding-bottom: 72px; -webkit-tap-highlight-color: transparent; }
 
     /* Top App Bar ala Super-App */
     header.app-topbar {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: #ffffff;
       padding: 10px 12px 8px;
       position: sticky;
       top: 0;
       z-index: 990;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid #f1f5f9;
     }
     .topbar-inner {
       max-width: 540px; margin: 0 auto;
@@ -127,35 +116,39 @@
     }
     .topbar-right { display: flex; align-items: center; gap: 6px; }
     .city-pill-select {
-      background: rgba(240, 253, 244, 0.9); color: #065f46; border: 1.5px solid #bbf7d0;
+      background: #f0fdf4; color: #065f46; border: 1.5px solid #bbf7d0;
       padding: 5px 10px; border-radius: 999px; font-weight: 800; font-size: 11.5px;
       cursor: pointer; outline: none;
     }
     .sync-badge {
-      font-size: 10px; font-weight: 800; background: rgba(248, 250, 252, 0.9); color: #065f46;
-      border: 1px solid rgba(0, 0, 0, 0.08); padding: 4px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 800; background: #f8fafc; color: #065f46;
+      border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 999px;
       display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
     .dot-live.connected { background: #16a34a; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25); }
     .dot-live.fallback { background: #16a34a; }
 
-    /* Hero Banner ala Super-App */
+    /* Hero Banner dengan Latar Belakang Ka'bah */
     .hero-super-banner {
-      background: linear-gradient(125deg, rgba(0, 177, 64, 0.93) 0%, rgba(0, 143, 45, 0.93) 62%, rgba(0, 117, 34, 0.93) 100%);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background-color: #064e1b;
+      background-image:
+        linear-gradient(115deg, rgba(4, 47, 20, 0.86) 0%, rgba(6, 78, 35, 0.72) 55%, rgba(15, 23, 42, 0.62) 100%),
+        url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=80');
+      background-size: cover;
+      background-position: center 35%;
       border-radius: 18px;
-      padding: 15px 15px;
+      padding: 16px 15px;
       color: #fff;
       position: relative;
       overflow: hidden;
       margin-bottom: 10px;
-      box-shadow: 0 8px 20px rgba(0, 158, 18, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 110, 18, 0.25);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
     }
     .hero-super-banner::after {
       content: "";
@@ -165,35 +158,41 @@
       width: 135px;
       height: 135px;
       border-radius: 50%;
-      background: rgba(250, 204, 21, 0.24);
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.22) 0%, transparent 70%);
       pointer-events: none;
     }
     .hero-banner-copy { position: relative; z-index: 2; flex: 1; }
     .hero-banner-copy h2 {
       font-size: 17px; font-weight: 900; line-height: 1.15; letter-spacing: -0.2px;
       text-transform: uppercase;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
     .hero-banner-copy p {
-      font-size: 11px; opacity: 0.94; margin-top: 4px; line-height: 1.3;
+      font-size: 11px; opacity: 0.96; margin-top: 4px; line-height: 1.3;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     }
     .hero-banner-tag {
       display: inline-block; margin-top: 8px;
       font-size: 10px; font-weight: 800; color: #fef08a;
-      background: rgba(0,0,0,0.18); padding: 3px 9px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(254, 240, 138, 0.3);
+      padding: 3px 9px; border-radius: 999px;
+      backdrop-filter: blur(4px);
     }
     .hero-banner-visual {
       position: relative; z-index: 2;
       width: 74px; height: 74px; border-radius: 20px;
-      background: rgba(255,255,255,0.16);
-      border: 1.5px solid rgba(255,255,255,0.3);
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(4px);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      flex-shrink: 0; font-size: 36px;
+      flex-shrink: 0; font-size: 34px;
     }
-    .hero-banner-visual span { font-size: 9px; font-weight: 800; margin-top: 2px; }
+    .hero-banner-visual span { font-size: 9px; font-weight: 800; margin-top: 2px; color: #fef08a; }
 
     /* Bar Info Tarif Hijau Melengkung */
     .fare-pill-bar {
-      background: linear-gradient(90deg, rgba(0, 153, 20, 0.94) 0%, rgba(0, 179, 24, 0.94) 100%);
+      background: linear-gradient(90deg, #009914 0%, #00b318 100%);
       border-radius: 14px;
       padding: 9px 12px;
       color: #fff;
@@ -220,16 +219,14 @@
       white-space: nowrap;
     }
 
-    /* Super-App Icon Grid Besar & Penuh dengan Transparansi Efek Kaca */
+    /* Super-App Icon Grid Besar & Penuh (Tanpa Ruang Kosong) */
     .service-grid-wrap {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: #ffffff;
       border-radius: 20px;
       padding: 12px;
       margin-bottom: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      border: 1px solid #edf2f7;
+      box-shadow: 0 3px 12px rgba(16, 24, 40, 0.05);
     }
     .service-grid-3 {
       display: grid;
@@ -239,8 +236,8 @@
     .svc-tile {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center;
-      background: rgba(248, 250, 252, 0.9);
-      border: 1.5px solid rgba(226, 232, 240, 0.8);
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
       border-radius: 18px;
       cursor: pointer;
       padding: 11px 6px 10px;
@@ -249,8 +246,8 @@
     .svc-tile:active { transform: scale(0.95); }
     .svc-tile:hover {
       border-color: #00aa13;
-      background: rgba(240, 253, 244, 0.95);
-      box-shadow: 0 4px 12px rgba(0, 170, 19, 0.15);
+      background: #f0fdf4;
+      box-shadow: 0 4px 12px rgba(0, 170, 19, 0.12);
     }
     .svc-icon-box {
       width: 78px;
@@ -288,11 +285,10 @@
       box-shadow: 0 2px 5px rgba(0,0,0,0.16);
     }
 
-    /* Header Halaman Pemesanan Rute */
+    /* Header Halaman Pemesanan Rute (Langkah ke-2) */
     .booking-page-header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 14px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
       padding: 8px 11px; margin-bottom: 8px;
       box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
     }
@@ -312,8 +308,7 @@
 
     /* Peta Rute Utama di Halaman Pemesanan */
     .live-route-map-card {
-      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid #bbf7d0; border-radius: 15px;
+      background: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 15px;
       padding: 8px; margin-bottom: 8px;
       box-shadow: 0 3px 10px rgba(0, 170, 19, 0.08);
     }
@@ -356,10 +351,9 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
-      background: var(--card); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      border-radius: 15px; padding: 10px 11px;
-      margin-bottom: 8px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: var(--card); border-radius: 15px; padding: 10px 11px;
+      margin-bottom: 8px; box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+      border: 1px solid var(--border);
     }
     .card-title {
       font-size: 12.5px; font-weight: 800; margin-bottom: 7px;
@@ -377,12 +371,12 @@
       border-radius: 12px;
       padding: 7px 8px;
       margin-bottom: 7px;
-      background: rgba(252, 252, 253, 0.85);
+      background: #fcfcfd;
     }
     .fleet-group-box:last-child { margin-bottom: 0; }
-    .fleet-group-box.fleet-bike { border-color: #bbf7d0; background: rgba(248, 253, 249, 0.88); }
-    .fleet-group-box.fleet-car { border-color: #bfdbfe; background: rgba(248, 251, 255, 0.88); }
-    .fleet-group-box.fleet-pickup { border-color: #fde68a; background: rgba(255, 253, 247, 0.88); }
+    .fleet-group-box.fleet-bike { border-color: #bbf7d0; background: #f8fdf9; }
+    .fleet-group-box.fleet-car { border-color: #bfdbfe; background: #f8fbff; }
+    .fleet-group-box.fleet-pickup { border-color: #fde68a; background: #fffdf7; }
 
     .fleet-group-header {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
@@ -405,8 +399,8 @@
     .form-row-2 .form-group { margin-bottom: 0; }
     label { display: block; font-size: 10px; font-weight: 700; color: #344054; margin-bottom: 2px; }
     input, select, textarea {
-      width: 100%; padding: 7px 9px; border: 1.5px solid rgba(0, 0, 0, 0.1);
-      border-radius: 9px; font-size: 11.5px; background: rgba(255, 255, 255, 0.9); color: var(--text);
+      width: 100%; padding: 7px 9px; border: 1.5px solid var(--border);
+      border-radius: 9px; font-size: 11.5px; background: #fff; color: var(--text);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     input:focus, select:focus, textarea:focus {
@@ -456,8 +450,7 @@
     .btn-sm { width: auto; padding: 6px 10px; font-size: 11px; border-radius: 8px; }
 
     .trip-monitor-card {
-      display: none; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid #bbf7d0; border-radius: 14px;
+      display: none; background: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 14px;
       padding: 9px 10px; margin-bottom: 8px; box-shadow: 0 2px 8px rgba(0, 170, 19, 0.08);
     }
     .trip-monitor-card.show { display: block; }
@@ -490,21 +483,21 @@
     }
 
     .customer-history-item {
-      border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 11px; padding: 7px 9px;
-      margin-bottom: 6px; background: rgba(250, 250, 250, 0.9); font-size: 10.5px;
+      border: 1px solid var(--border); border-radius: 11px; padding: 7px 9px;
+      margin-bottom: 6px; background: #fafafa; font-size: 10.5px;
     }
     .customer-history-item:last-child { margin-bottom: 0; }
-    .customer-history-item.active-order { background: rgba(240, 253, 244, 0.9); border-color: #86efac; }
+    .customer-history-item.active-order { background: #f0fdf4; border-color: #86efac; }
 
     .driver-item {
       display: flex; align-items: center; justify-content: space-between; gap: 7px;
       padding: 6px 8px; border: 1.5px solid var(--border); border-radius: 11px;
-      margin-bottom: 5px; cursor: pointer; transition: all 0.14s; background: rgba(255, 255, 255, 0.9);
+      margin-bottom: 5px; cursor: pointer; transition: all 0.14s; background: #fff;
     }
     .driver-item:last-child { margin-bottom: 0; }
     .driver-item.selected { border-color: var(--primary); background: var(--primary-soft); }
-    .driver-item.offline { opacity: 0.62; background: rgba(249, 250, 251, 0.8); cursor: not-allowed; }
-    .driver-item.busy { border-color: #fcd34d; background: rgba(255, 251, 235, 0.85); }
+    .driver-item.offline { opacity: 0.62; background: #f9fafb; cursor: not-allowed; }
+    .driver-item.busy { border-color: #fcd34d; background: #fffbeb; }
     .driver-item.locked-busy { opacity: 0.72; cursor: not-allowed; }
     .driver-avatar {
       width: 36px; height: 36px; border-radius: 10px; background: #eef2f6;
@@ -556,8 +549,7 @@
     }
     .map-picker-modal.show { display: flex; }
     .map-picker-box {
-      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
-      border-radius: 18px; width: 100%; max-width: 500px;
+      background: #fff; border-radius: 18px; width: 100%; max-width: 500px;
       padding: 13px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 92vh; overflow-y: auto;
     }
     .map-picker-header {
@@ -597,7 +589,7 @@
     .menu-grid { display: grid; grid-template-columns: 1fr; gap: 5px; }
     .menu-item {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      padding: 6.5px 9px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255, 255, 255, 0.9);
+      padding: 6.5px 9px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
     }
     .menu-meta { min-width: 0; flex: 1; }
     .menu-meta h4 { font-size: 11.5px; font-weight: 800; line-height: 1.15; }
@@ -616,7 +608,7 @@
 
     .floating-cart {
       position: fixed; bottom: 60px; left: 8px; right: 8px; max-width: 520px;
-      margin: 0 auto; background: rgba(16, 24, 40, 0.95); color: #fff; border-radius: 12px;
+      margin: 0 auto; background: #101828; color: #fff; border-radius: 12px;
       padding: 7px 10px; display: none; justify-content: space-between; align-items: center;
       gap: 8px; z-index: 9998; box-shadow: 0 6px 16px rgba(16, 24, 40, 0.25);
     }
@@ -630,11 +622,10 @@
 
     nav.bottom-nav {
       position: fixed; bottom: 6px; left: 8px; right: 8px; max-width: 520px;
-      margin: 0 auto; height: 48px; background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 14px;
+      margin: 0 auto; height: 48px; background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: 14px;
       display: flex; justify-content: space-around; align-items: center; z-index: 9999;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 5px 15px rgba(16, 24, 40, 0.12);
     }
     .nav-btn {
       flex: 1; height: 100%; border: none; background: none;
@@ -651,12 +642,12 @@
     .admin-row:last-child { border-bottom: none; }
     .admin-actions { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     .info-note {
-      font-size: 10px; color: #344054; background: rgba(248, 250, 252, 0.9);
+      font-size: 10px; color: #344054; background: #f8fafc;
       border: 1px solid var(--border); border-radius: 9px; padding: 6.5px 8.5px; margin-bottom: 5px;
       font-weight: 600; line-height: 1.3;
     }
     .payment-box {
-      font-size: 10px; color: #065f46; background: rgba(236, 253, 245, 0.9);
+      font-size: 10px; color: #065f46; background: #ecfdf5;
       border: 1px solid #a7f3d0; border-radius: 9px; padding: 6px 8.5px; margin-bottom: 6px; line-height: 1.3;
     }
     .stats-grid { display: grid; grid-template-columns: 1fr; gap: 5px; margin-bottom: 6px; }
@@ -675,7 +666,7 @@
       <div class="brand-pill-icon">🛵</div>
       <div>
         <div class="brand-title-text">amanah<span style="color:#101828; font-weight:800;">grab</span></div>
-        <div style="font-size:9px; color:#475467; font-weight:700;">Ojek • Mobil • Kuliner • Kurir</div>
+        <div style="font-size:9px; color:#667085; font-weight:700;">Ojek • Mobil • Kuliner • Kurir</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -702,7 +693,7 @@
        BERANDA UTAMA (IKON LAYANAN BESAR & PENUH TANPA RUANG KOSONG)
        ========================================================= -->
   <section id="tab-home" class="section active">
-    <!-- Banner Utama Super-App -->
+    <!-- Banner Utama Super-App dengan Latar Ka'bah -->
     <div class="hero-super-banner">
       <div class="hero-banner-copy">
         <h2>BELI MAKAN<br>ANTAR JEMPUT</h2>
@@ -710,8 +701,8 @@
         <span class="hero-banner-tag">🕒 <span id="stripHoursLabel">06.00 – 24.00</span> • 👁️ <span id="headerVisitorCount">0 lihat</span></span>
       </div>
       <div class="hero-banner-visual">
-        🛵
-        <span>Mitra Lokal</span>
+        🕋
+        <span>Amanah Lokal</span>
       </div>
     </div>
 
@@ -1126,11 +1117,11 @@
           <span class="badge badge-online" id="adminTodayVisitsBadge">Hari ini: 0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
-          <div style="background:rgba(248, 250, 252, 0.9); border:1px solid var(--border); border-radius:10px; padding:8px;">
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px;">
             <div style="font-size:10px; color:var(--muted); font-weight:700;">Total Kunjungan</div>
             <div id="adminTotalVisitsValue" style="font-size:16px; font-weight:800; color:var(--primary-dark);">0</div>
           </div>
-          <div style="background:rgba(248, 250, 252, 0.9); border:1px solid var(--border); border-radius:10px; padding:8px;">
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px;">
             <div style="font-size:10px; color:var(--muted); font-weight:700;">Kunjungan Hari Ini</div>
             <div id="adminTodayVisitsValue" style="font-size:16px; font-weight:800; color:#1d4ed8;">0</div>
           </div>
@@ -3238,7 +3229,7 @@
       const rowsDriver = await fetchTab("Driver");
       state.sheetDrivers = rowsDriver.map((r, idx) => {
         const c = r.c || [];
-        return { sheetRow: idx + 2, name: c[1]?.v ? String(c[1].v).trim() : "", vehicle: c[2]?.v ? String(c[2].v).trim() : "Motor", plate: c[3]?.v ? String(c[3].v).trim().toUpperCase() : "", wa: normalizeWaNumber(c[4]?.v), waRaw: c[4]?.v ? String(c[4]?.v).trim() : "", status: c[5]?.v ? String(c[5].v).trim() : "", city: "Bantaeng" };
+        return { sheetRow: idx + 2, name: c[1]?.v ? String(c[1].v).trim() : "", vehicle: c[2]?.v ? String(c[2].v).trim() : "Motor", plate: c[3]?.v ? String(c[3].v).trim().toUpperCase() : "", wa: normalizeWaNumber(c[4]?.v), waRaw: c[4]?.v ? String(c[4].v).trim() : "", status: c[5]?.v ? String(c[5].v).trim() : "", city: "Bantaeng" };
       }).filter(d => d.name && d.name.toLowerCase() !== "nama lenkap / panggilan");
 
       renderShopChips();
@@ -4196,7 +4187,7 @@
     if (!canViewHistory) {
       filterSel.parentElement.style.display = "none";
       statsEl.innerHTML = `
-        <div class="info-note" style="background:rgba(255, 251, 235, 0.95); border-color:#fde68a; color:#78350f;">
+        <div class="info-note" style="background:#fffbeb; border-color:#fde68a; color:#78350f;">
           🔒 <strong>Riwayat Pengantaran Terbatas:</strong> Hanya dapat dilihat oleh <strong>Mitra Driver</strong> dan <strong>Admin</strong>.
         </div>
         <div style="display:flex; gap:6px; margin-bottom:6px;">
@@ -4232,7 +4223,7 @@
 
     statsEl.innerHTML = state.isAdmin
       ? `<div class="info-note">Total Riwayat Pengantaran Tercatat: <strong>${orders.length} order</strong> (Semua data tersimpan: ${allOrders.length} order)</div>`
-      : `<div class="info-note" style="background:rgba(236, 253, 245, 0.9); border-color:#a7f3d0; color:#065f46;">
+      : `<div class="info-note" style="background:#ecfdf5; border-color:#a7f3d0; color:#065f46;">
            🔓 Riwayat khusus Driver: <strong>${escapeHtml(activeDriverObj?.name || "Mitra")}</strong> — Total: <strong>${orders.length} order</strong>
          </div>`;
 
@@ -4779,13 +4770,97 @@
     document.getElementById("bankAccountInput").value = state.paymentConfig.bankAccount || "";
     document.getElementById("bankHolderInput").value = state.paymentConfig.bankHolder || "";
 
+    const myIds = loadMyCustomerOrderIds();
+    const myActiveOrd = state.orders.slice().reverse().find(o => myIds.includes(String(o.id || "")) && String(o.status || "").toLowerCase() !== "selesai");
+    if (myActiveOrd && !state.trackedOrderId) {
+      state.trackedOrderId = myActiveOrd.id;
+      state.lastTripDriverName = myActiveOrd.driverName || "";
+      state.lastTripDriverId = myActiveOrd.driverId || "";
+      state.lastTripService = myActiveOrd.type || "Pengantaran";
+      state.tripStage = typeof myActiveOrd.trackingStage === "number" ? myActiveOrd.trackingStage : 2;
+      if (myActiveOrd.pickupCoords) state.gpsCoords.pickupLoc = myActiveOrd.pickupCoords;
+      if (myActiveOrd.dropoffCoords) state.gpsCoords.dropoffLoc = myActiveOrd.dropoffCoords;
+    }
+
     renderAll({ preserveFareInputs: state.fareDirty });
   }, (err) => {
-    console.warn("Firebase read fallback:", err?.message || err);
-    if (state.drivers.length === 0) state.drivers = loadCachedDriversLocal();
-    renderAll({ preserveFareInputs: state.fareDirty });
+    refreshLiveStatusIndicator();
+    console.warn("Firebase listener warning:", err?.message || err);
   });
 
   setInterval(() => {
-    let anyExpired = false;
-    const now = Date.
+    const now = Date.now();
+    let changed = false;
+    state.drivers.forEach((drv, idx) => {
+      if (drv.busy && Number(drv.busyUntil || 0) > 0 && Number(drv.busyUntil) <= now) {
+        drv.busy = false;
+        drv.busyUntil = 0;
+        changed = true;
+        update(ref(db, `amanah_grab_data/drivers/${idx}`), { busy: false, busyUntil: 0 }).catch(() => {});
+      }
+    });
+    if (changed) {
+      saveCachedDriversLocal(state.drivers);
+      renderDrivers();
+      if (state.isAdmin) renderAdminDriverList();
+    }
+  }, 15000);
+
+  renderAll();
+  recordSiteVisitOncePerSession();
+  window.loadGoogleSheetsData();
+  detectUserCityAutomatically();
+  setInterval(applyOperatingHoursUI, 60000);
+</script>
+
+<div class="map-picker-modal" id="mapPinModal" onclick="if(event.target===this) closeMapPinModal()">
+  <div class="map-picker-box">
+    <div class="map-picker-header">
+      <h3 id="mapModalTitle">🗺️ Tandai Lokasi di Peta</h3>
+      <button type="button" class="map-close-btn" onclick="closeMapPinModal()">✕ Tutup</button>
+    </div>
+
+    <div class="map-search-row">
+      <input type="text" id="mapSearchQuery" placeholder="Cari tempat / pasar / jalan..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
+      <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">🔍 Cari</button>
+    </div>
+
+    <div class="map-canvas-wrap">
+      <div class="map-layer-bar" role="group" aria-label="Pilih Tampilan Peta">
+        <button type="button" class="map-layer-btn active" data-layer="street" onclick="switchRealisticMapLayer('street')">🗺️ Jalan</button>
+        <button type="button" class="map-layer-btn" data-layer="satellite" onclick="switchRealisticMapLayer('satellite')">🛰️ Satelit</button>
+        <button type="button" class="map-layer-btn" data-layer="terrain" onclick="switchRealisticMapLayer('terrain')">⛰️ Medan</button>
+      </div>
+      <button type="button" class="map-locate-btn" title="Lokasi GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
+      <div id="googlePickerMap" style="width:100%; height:100%; z-index:1;"></div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:7px; flex-wrap:wrap;">
+      <p id="mapPreviewStatus" style="font-size:10.5px; color:#047857; font-weight:700; margin:0; flex:1;">Ketuk atau geser pin pada peta untuk menandai titik lokasi</p>
+      <a id="mapExternalLink" class="gmaps-app-link-btn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Buka Maps ↗</a>
+    </div>
+
+    <div class="coord-grid">
+      <div>
+        <label style="margin-bottom:2px;">Latitude</label>
+        <input type="text" id="mapLatInput" placeholder="-5.546900" oninput="previewMapFromInputs()" />
+      </div>
+      <div>
+        <label style="margin-bottom:2px;">Longitude</label>
+        <input type="text" id="mapLngInput" placeholder="119.949800" oninput="previewMapFromInputs()" />
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top:6px; margin-bottom:0;">
+      <label>Patokan / Nama Tempat (Opsional)</label>
+      <input type="text" id="mapLabelInput" placeholder="Contoh: Depan Masjid Raya / Toko..." />
+    </div>
+
+    <div class="map-actions-row">
+      <button type="button" class="btn btn-primary" onclick="confirmMapPinLocation()">✅ Gunakan Lokasi Ini</button>
+    </div>
+  </div>
+</div>
+
+</body>
+            </html>
