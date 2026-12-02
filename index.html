@@ -79,26 +79,37 @@
       --primary-dark: #00880f;
       --primary-soft: #e6f7e8;
       --accent: #facc15;
-      --bg: #f6f8fa;
-      --card: #ffffff;
+      --bg-overlay: rgba(246, 248, 250, 0.78);
+      --card: rgba(255, 255, 255, 0.88);
       --text: #101828;
-      --muted: #667085;
-      --border: #e4e7ec;
+      --muted: #475467;
+      --border: rgba(0, 0, 0, 0.08);
       --danger: #d92d20;
       --info-bg: #eef4ff;
       --info-text: #1d4ed8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 72px; -webkit-tap-highlight-color: transparent; }
+    
+    body { 
+      background: 
+        linear-gradient(180deg, rgba(16, 24, 40, 0.3) 0%, rgba(246, 248, 250, 0.82) 80%),
+        url('https://images.unsplash.com/photo-1591604129939-f1edd4d9f7fa?q=80&w=1200&auto=format&fit=crop') no-repeat center center fixed; 
+      background-size: cover;
+      color: var(--text); 
+      padding-bottom: 72px; 
+      -webkit-tap-highlight-color: transparent; 
+    }
 
     /* Top App Bar ala Super-App */
     header.app-topbar {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       padding: 10px 12px 8px;
       position: sticky;
       top: 0;
       z-index: 990;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
     .topbar-inner {
       max-width: 540px; margin: 0 auto;
@@ -116,13 +127,13 @@
     }
     .topbar-right { display: flex; align-items: center; gap: 6px; }
     .city-pill-select {
-      background: #f0fdf4; color: #065f46; border: 1.5px solid #bbf7d0;
+      background: rgba(240, 253, 244, 0.9); color: #065f46; border: 1.5px solid #bbf7d0;
       padding: 5px 10px; border-radius: 999px; font-weight: 800; font-size: 11.5px;
       cursor: pointer; outline: none;
     }
     .sync-badge {
-      font-size: 10px; font-weight: 800; background: #f8fafc; color: #065f46;
-      border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 800; background: rgba(248, 250, 252, 0.9); color: #065f46;
+      border: 1px solid rgba(0, 0, 0, 0.08); padding: 4px 8px; border-radius: 999px;
       display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
@@ -131,7 +142,9 @@
 
     /* Hero Banner ala Super-App */
     .hero-super-banner {
-      background: linear-gradient(125deg, #00b140 0%, #008f2d 62%, #007522 100%);
+      background: linear-gradient(125deg, rgba(0, 177, 64, 0.93) 0%, rgba(0, 143, 45, 0.93) 62%, rgba(0, 117, 34, 0.93) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       border-radius: 18px;
       padding: 15px 15px;
       color: #fff;
@@ -180,7 +193,7 @@
 
     /* Bar Info Tarif Hijau Melengkung */
     .fare-pill-bar {
-      background: linear-gradient(90deg, #009914 0%, #00b318 100%);
+      background: linear-gradient(90deg, rgba(0, 153, 20, 0.94) 0%, rgba(0, 179, 24, 0.94) 100%);
       border-radius: 14px;
       padding: 9px 12px;
       color: #fff;
@@ -207,14 +220,16 @@
       white-space: nowrap;
     }
 
-    /* Super-App Icon Grid Besar & Penuh (Tanpa Ruang Kosong) */
+    /* Super-App Icon Grid Besar & Penuh dengan Transparansi Efek Kaca */
     .service-grid-wrap {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-radius: 20px;
       padding: 12px;
       margin-bottom: 10px;
-      border: 1px solid #edf2f7;
-      box-shadow: 0 3px 12px rgba(16, 24, 40, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
     }
     .service-grid-3 {
       display: grid;
@@ -224,8 +239,8 @@
     .svc-tile {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center;
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
+      background: rgba(248, 250, 252, 0.9);
+      border: 1.5px solid rgba(226, 232, 240, 0.8);
       border-radius: 18px;
       cursor: pointer;
       padding: 11px 6px 10px;
@@ -234,8 +249,8 @@
     .svc-tile:active { transform: scale(0.95); }
     .svc-tile:hover {
       border-color: #00aa13;
-      background: #f0fdf4;
-      box-shadow: 0 4px 12px rgba(0, 170, 19, 0.12);
+      background: rgba(240, 253, 244, 0.95);
+      box-shadow: 0 4px 12px rgba(0, 170, 19, 0.15);
     }
     .svc-icon-box {
       width: 78px;
@@ -273,10 +288,11 @@
       box-shadow: 0 2px 5px rgba(0,0,0,0.16);
     }
 
-    /* Header Halaman Pemesanan Rute (Langkah ke-2) */
+    /* Header Halaman Pemesanan Rute */
     .booking-page-header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 14px;
       padding: 8px 11px; margin-bottom: 8px;
       box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
     }
@@ -296,7 +312,8 @@
 
     /* Peta Rute Utama di Halaman Pemesanan */
     .live-route-map-card {
-      background: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 15px;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid #bbf7d0; border-radius: 15px;
       padding: 8px; margin-bottom: 8px;
       box-shadow: 0 3px 10px rgba(0, 170, 19, 0.08);
     }
@@ -339,9 +356,10 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
-      background: var(--card); border-radius: 15px; padding: 10px 11px;
-      margin-bottom: 8px; box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
-      border: 1px solid var(--border);
+      background: var(--card); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-radius: 15px; padding: 10px 11px;
+      margin-bottom: 8px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.4);
     }
     .card-title {
       font-size: 12.5px; font-weight: 800; margin-bottom: 7px;
@@ -359,12 +377,12 @@
       border-radius: 12px;
       padding: 7px 8px;
       margin-bottom: 7px;
-      background: #fcfcfd;
+      background: rgba(252, 252, 253, 0.85);
     }
     .fleet-group-box:last-child { margin-bottom: 0; }
-    .fleet-group-box.fleet-bike { border-color: #bbf7d0; background: #f8fdf9; }
-    .fleet-group-box.fleet-car { border-color: #bfdbfe; background: #f8fbff; }
-    .fleet-group-box.fleet-pickup { border-color: #fde68a; background: #fffdf7; }
+    .fleet-group-box.fleet-bike { border-color: #bbf7d0; background: rgba(248, 253, 249, 0.88); }
+    .fleet-group-box.fleet-car { border-color: #bfdbfe; background: rgba(248, 251, 255, 0.88); }
+    .fleet-group-box.fleet-pickup { border-color: #fde68a; background: rgba(255, 253, 247, 0.88); }
 
     .fleet-group-header {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
@@ -387,8 +405,8 @@
     .form-row-2 .form-group { margin-bottom: 0; }
     label { display: block; font-size: 10px; font-weight: 700; color: #344054; margin-bottom: 2px; }
     input, select, textarea {
-      width: 100%; padding: 7px 9px; border: 1.5px solid var(--border);
-      border-radius: 9px; font-size: 11.5px; background: #fff; color: var(--text);
+      width: 100%; padding: 7px 9px; border: 1.5px solid rgba(0, 0, 0, 0.1);
+      border-radius: 9px; font-size: 11.5px; background: rgba(255, 255, 255, 0.9); color: var(--text);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     input:focus, select:focus, textarea:focus {
@@ -438,7 +456,8 @@
     .btn-sm { width: auto; padding: 6px 10px; font-size: 11px; border-radius: 8px; }
 
     .trip-monitor-card {
-      display: none; background: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 14px;
+      display: none; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid #bbf7d0; border-radius: 14px;
       padding: 9px 10px; margin-bottom: 8px; box-shadow: 0 2px 8px rgba(0, 170, 19, 0.08);
     }
     .trip-monitor-card.show { display: block; }
@@ -471,21 +490,21 @@
     }
 
     .customer-history-item {
-      border: 1px solid var(--border); border-radius: 11px; padding: 7px 9px;
-      margin-bottom: 6px; background: #fafafa; font-size: 10.5px;
+      border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 11px; padding: 7px 9px;
+      margin-bottom: 6px; background: rgba(250, 250, 250, 0.9); font-size: 10.5px;
     }
     .customer-history-item:last-child { margin-bottom: 0; }
-    .customer-history-item.active-order { background: #f0fdf4; border-color: #86efac; }
+    .customer-history-item.active-order { background: rgba(240, 253, 244, 0.9); border-color: #86efac; }
 
     .driver-item {
       display: flex; align-items: center; justify-content: space-between; gap: 7px;
       padding: 6px 8px; border: 1.5px solid var(--border); border-radius: 11px;
-      margin-bottom: 5px; cursor: pointer; transition: all 0.14s; background: #fff;
+      margin-bottom: 5px; cursor: pointer; transition: all 0.14s; background: rgba(255, 255, 255, 0.9);
     }
     .driver-item:last-child { margin-bottom: 0; }
     .driver-item.selected { border-color: var(--primary); background: var(--primary-soft); }
-    .driver-item.offline { opacity: 0.62; background: #f9fafb; cursor: not-allowed; }
-    .driver-item.busy { border-color: #fcd34d; background: #fffbeb; }
+    .driver-item.offline { opacity: 0.62; background: rgba(249, 250, 251, 0.8); cursor: not-allowed; }
+    .driver-item.busy { border-color: #fcd34d; background: rgba(255, 251, 235, 0.85); }
     .driver-item.locked-busy { opacity: 0.72; cursor: not-allowed; }
     .driver-avatar {
       width: 36px; height: 36px; border-radius: 10px; background: #eef2f6;
@@ -537,7 +556,8 @@
     }
     .map-picker-modal.show { display: flex; }
     .map-picker-box {
-      background: #fff; border-radius: 18px; width: 100%; max-width: 500px;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+      border-radius: 18px; width: 100%; max-width: 500px;
       padding: 13px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 92vh; overflow-y: auto;
     }
     .map-picker-header {
@@ -577,7 +597,7 @@
     .menu-grid { display: grid; grid-template-columns: 1fr; gap: 5px; }
     .menu-item {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      padding: 6.5px 9px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+      padding: 6.5px 9px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255, 255, 255, 0.9);
     }
     .menu-meta { min-width: 0; flex: 1; }
     .menu-meta h4 { font-size: 11.5px; font-weight: 800; line-height: 1.15; }
@@ -596,7 +616,7 @@
 
     .floating-cart {
       position: fixed; bottom: 60px; left: 8px; right: 8px; max-width: 520px;
-      margin: 0 auto; background: #101828; color: #fff; border-radius: 12px;
+      margin: 0 auto; background: rgba(16, 24, 40, 0.95); color: #fff; border-radius: 12px;
       padding: 7px 10px; display: none; justify-content: space-between; align-items: center;
       gap: 8px; z-index: 9998; box-shadow: 0 6px 16px rgba(16, 24, 40, 0.25);
     }
@@ -610,10 +630,11 @@
 
     nav.bottom-nav {
       position: fixed; bottom: 6px; left: 8px; right: 8px; max-width: 520px;
-      margin: 0 auto; height: 48px; background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: 14px;
+      margin: 0 auto; height: 48px; background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 14px;
       display: flex; justify-content: space-around; align-items: center; z-index: 9999;
-      box-shadow: 0 5px 15px rgba(16, 24, 40, 0.12);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
     }
     .nav-btn {
       flex: 1; height: 100%; border: none; background: none;
@@ -630,12 +651,12 @@
     .admin-row:last-child { border-bottom: none; }
     .admin-actions { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     .info-note {
-      font-size: 10px; color: #344054; background: #f8fafc;
+      font-size: 10px; color: #344054; background: rgba(248, 250, 252, 0.9);
       border: 1px solid var(--border); border-radius: 9px; padding: 6.5px 8.5px; margin-bottom: 5px;
       font-weight: 600; line-height: 1.3;
     }
     .payment-box {
-      font-size: 10px; color: #065f46; background: #ecfdf5;
+      font-size: 10px; color: #065f46; background: rgba(236, 253, 245, 0.9);
       border: 1px solid #a7f3d0; border-radius: 9px; padding: 6px 8.5px; margin-bottom: 6px; line-height: 1.3;
     }
     .stats-grid { display: grid; grid-template-columns: 1fr; gap: 5px; margin-bottom: 6px; }
@@ -654,7 +675,7 @@
       <div class="brand-pill-icon">🛵</div>
       <div>
         <div class="brand-title-text">amanah<span style="color:#101828; font-weight:800;">grab</span></div>
-        <div style="font-size:9px; color:#667085; font-weight:700;">Ojek • Mobil • Kuliner • Kurir</div>
+        <div style="font-size:9px; color:#475467; font-weight:700;">Ojek • Mobil • Kuliner • Kurir</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -1105,11 +1126,11 @@
           <span class="badge badge-online" id="adminTodayVisitsBadge">Hari ini: 0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
-          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px;">
+          <div style="background:rgba(248, 250, 252, 0.9); border:1px solid var(--border); border-radius:10px; padding:8px;">
             <div style="font-size:10px; color:var(--muted); font-weight:700;">Total Kunjungan</div>
             <div id="adminTotalVisitsValue" style="font-size:16px; font-weight:800; color:var(--primary-dark);">0</div>
           </div>
-          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px;">
+          <div style="background:rgba(248, 250, 252, 0.9); border:1px solid var(--border); border-radius:10px; padding:8px;">
             <div style="font-size:10px; color:var(--muted); font-weight:700;">Kunjungan Hari Ini</div>
             <div id="adminTodayVisitsValue" style="font-size:16px; font-weight:800; color:#1d4ed8;">0</div>
           </div>
@@ -4175,7 +4196,7 @@
     if (!canViewHistory) {
       filterSel.parentElement.style.display = "none";
       statsEl.innerHTML = `
-        <div class="info-note" style="background:#fffbeb; border-color:#fde68a; color:#78350f;">
+        <div class="info-note" style="background:rgba(255, 251, 235, 0.95); border-color:#fde68a; color:#78350f;">
           🔒 <strong>Riwayat Pengantaran Terbatas:</strong> Hanya dapat dilihat oleh <strong>Mitra Driver</strong> dan <strong>Admin</strong>.
         </div>
         <div style="display:flex; gap:6px; margin-bottom:6px;">
@@ -4211,7 +4232,7 @@
 
     statsEl.innerHTML = state.isAdmin
       ? `<div class="info-note">Total Riwayat Pengantaran Tercatat: <strong>${orders.length} order</strong> (Semua data tersimpan: ${allOrders.length} order)</div>`
-      : `<div class="info-note" style="background:#ecfdf5; border-color:#a7f3d0; color:#065f46;">
+      : `<div class="info-note" style="background:rgba(236, 253, 245, 0.9); border-color:#a7f3d0; color:#065f46;">
            🔓 Riwayat khusus Driver: <strong>${escapeHtml(activeDriverObj?.name || "Mitra")}</strong> — Total: <strong>${orders.length} order</strong>
          </div>`;
 
@@ -4767,97 +4788,4 @@
 
   setInterval(() => {
     let anyExpired = false;
-    const now = Date.now();
-    state.drivers.forEach((d, idx) => {
-      if (d.busy && Number(d.busyUntil || 0) > 0 && Number(d.busyUntil) <= now) {
-        d.busy = false;
-        d.busyUntil = 0;
-        anyExpired = true;
-        update(ref(db, `amanah_grab_data/drivers/${idx}`), { busy: false, busyUntil: 0 }).catch(() => {});
-      }
-    });
-    if (anyExpired) {
-      saveCachedDriversLocal(state.drivers);
-    }
-    renderAll({ preserveFareInputs: true });
-  }, 15000);
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const emailInput = document.getElementById("adminEmailInput");
-    const passInput = document.getElementById("adminPassInput");
-    [emailInput, passInput].forEach(el => {
-      if (!el) return;
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          window.loginAdmin();
-        }
-      });
-    });
-
-    const myIds = loadMyCustomerOrderIds();
-    if (myIds.length > 0) {
-      state.trackedOrderId = myIds[0];
-    }
-
-    renderAll();
-    recordSiteVisitOncePerSession();
-    detectUserCityAutomatically();
-    window.loadGoogleSheetsData();
-  });
-</script>
-
-<!-- Modal Tandai Titik Peta -->
-<div class="map-picker-modal" id="mapPinModal" onclick="if(event.target===this) closeMapPinModal()">
-  <div class="map-picker-box">
-    <div class="map-picker-header">
-      <h3 id="mapModalTitle">🗺️ Tandai Lokasi di Peta</h3>
-      <button type="button" class="map-close-btn" onclick="closeMapPinModal()">✕ Tutup</button>
-    </div>
-
-    <div class="map-search-row">
-      <input type="text" id="mapSearchQuery" placeholder="Cari jalan, masjid, kampus, toko..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
-      <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">🔍 Cari</button>
-    </div>
-
-    <div class="map-canvas-wrap">
-      <div class="map-layer-bar" role="group" aria-label="Pilih Tampilan Peta">
-        <button type="button" class="map-layer-btn active" data-layer="street" onclick="switchRealisticMapLayer('street')">🗺️ Jalan</button>
-        <button type="button" class="map-layer-btn" data-layer="satellite" onclick="switchRealisticMapLayer('satellite')">🛰️ Satelit</button>
-        <button type="button" class="map-layer-btn" data-layer="terrain" onclick="switchRealisticMapLayer('terrain')">⛰️ Medan</button>
-      </div>
-      <button type="button" class="map-locate-btn" title="Pusatkan ke GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
-      <div id="googlePickerMap" style="width:100%; height:100%; z-index:1;"></div>
-    </div>
-
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:7px; flex-wrap:wrap;">
-      <span id="mapPreviewStatus" style="font-size:10px; color:var(--muted); font-weight:700;">Ketuk atau geser pin di peta untuk menentukan titik</span>
-      <a id="mapExternalLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="gmaps-app-link-btn">
-        ↗ Buka Google Maps
-      </a>
-    </div>
-
-    <div class="coord-grid">
-      <div>
-        <label style="font-size:9.5px;">Latitude</label>
-        <input type="text" id="mapLatInput" placeholder="-5.546900" oninput="previewMapFromInputs()" />
-      </div>
-      <div>
-        <label style="font-size:9.5px;">Longitude</label>
-        <input type="text" id="mapLngInput" placeholder="119.949800" oninput="previewMapFromInputs()" />
-      </div>
-    </div>
-
-    <div class="form-group" style="margin-top:6px; margin-bottom:0;">
-      <label style="font-size:9.5px;">Patokan / Nama Tempat (Opsional)</label>
-      <input type="text" id="mapLabelInput" placeholder="Contoh: Depan Masjid Raya / Rumah Pagar Hijau" />
-    </div>
-
-    <div class="map-actions-row">
-      <button type="button" class="btn btn-primary" onclick="confirmMapPinLocation()">✅ Gunakan Titik Lokasi Ini</button>
-    </div>
-  </div>
-</div>
-
-</body>
-  </html>
+    const now = Date.
