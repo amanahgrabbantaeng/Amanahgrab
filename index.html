@@ -89,7 +89,7 @@
       --info-text: #1d4ed8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 92px; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 72px; -webkit-tap-highlight-color: transparent; }
 
     /* Top App Bar ala Super-App */
     header.app-topbar {
@@ -104,7 +104,7 @@
       max-width: 540px; margin: 0 auto;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .brand-logo-wrap { display: flex; align-items: center; gap: 7px; }
+    .brand-logo-wrap { display: flex; align-items: center; gap: 7px; cursor: pointer; }
     .brand-pill-icon {
       width: 30px; height: 30px; border-radius: 10px;
       background: linear-gradient(135deg, #00b815, #00880f);
@@ -129,11 +129,11 @@
     .dot-live.connected { background: #16a34a; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25); }
     .dot-live.fallback { background: #16a34a; }
 
-    /* Hero Banner ala Super-App (seperti banner draiv) */
+    /* Hero Banner ala Super-App */
     .hero-super-banner {
       background: linear-gradient(125deg, #00b140 0%, #008f2d 62%, #007522 100%);
       border-radius: 18px;
-      padding: 14px 15px;
+      padding: 15px 15px;
       color: #fff;
       position: relative;
       overflow: hidden;
@@ -157,32 +157,32 @@
     }
     .hero-banner-copy { position: relative; z-index: 2; flex: 1; }
     .hero-banner-copy h2 {
-      font-size: 16.5px; font-weight: 900; line-height: 1.15; letter-spacing: -0.2px;
+      font-size: 17px; font-weight: 900; line-height: 1.15; letter-spacing: -0.2px;
       text-transform: uppercase;
     }
     .hero-banner-copy p {
-      font-size: 10.5px; opacity: 0.94; margin-top: 4px; line-height: 1.3;
+      font-size: 11px; opacity: 0.94; margin-top: 4px; line-height: 1.3;
     }
     .hero-banner-tag {
-      display: inline-block; margin-top: 7px;
+      display: inline-block; margin-top: 8px;
       font-size: 10px; font-weight: 800; color: #fef08a;
-      background: rgba(0,0,0,0.18); padding: 3px 8px; border-radius: 999px;
+      background: rgba(0,0,0,0.18); padding: 3px 9px; border-radius: 999px;
     }
     .hero-banner-visual {
       position: relative; z-index: 2;
-      width: 68px; height: 68px; border-radius: 18px;
+      width: 70px; height: 70px; border-radius: 18px;
       background: rgba(255,255,255,0.16);
       border: 1.5px solid rgba(255,255,255,0.3);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      flex-shrink: 0; font-size: 30px;
+      flex-shrink: 0; font-size: 32px;
     }
     .hero-banner-visual span { font-size: 8.5px; font-weight: 800; margin-top: 2px; }
 
-    /* Bar Info Tarif & Jam (seperti bar hijau melengkung 0 coin / Aktifkan Saldo) */
+    /* Bar Info Tarif Hijau Melengkung (Hanya Informasi, Tanpa Tombol Dobel) */
     .fare-pill-bar {
       background: linear-gradient(90deg, #009914 0%, #00b318 100%);
       border-radius: 14px;
-      padding: 8px 11px;
+      padding: 9px 12px;
       color: #fff;
       display: flex;
       justify-content: space-between;
@@ -191,27 +191,27 @@
       margin-bottom: 12px;
       box-shadow: 0 5px 14px rgba(0, 160, 20, 0.2);
     }
-    .fare-pill-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .fare-pill-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .fare-coin-icon {
-      width: 26px; height: 26px; border-radius: 50%;
+      width: 28px; height: 28px; border-radius: 50%;
       background: #facc15; color: #713f12;
       display: flex; align-items: center; justify-content: center;
       font-size: 13px; font-weight: 900; flex-shrink: 0;
       box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     }
-    .fare-pill-text { font-size: 11px; font-weight: 800; line-height: 1.2; }
-    .fare-pill-sub { font-size: 9.5px; opacity: 0.9; font-weight: 600; }
-    .fare-pill-action {
-      background: #ffffff; color: #00880f; border: none;
-      padding: 6px 11px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
-      white-space: nowrap; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    .fare-pill-text { font-size: 11.5px; font-weight: 800; line-height: 1.2; }
+    .fare-pill-sub { font-size: 9.5px; opacity: 0.92; font-weight: 600; }
+    .fare-pill-status {
+      background: rgba(255,255,255,0.18); color: #fff;
+      padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      white-space: nowrap;
     }
 
-    /* Super-App 4x2 Icon Grid (seperti draivBike, draivCar, draivFood, draivSend, dll.) */
+    /* Super-App Icon Grid (7 Layanan Utama Tanpa Duplikat) */
     .service-grid-wrap {
       background: #ffffff;
       border-radius: 18px;
-      padding: 12px 10px 10px;
+      padding: 15px 10px 14px;
       margin-bottom: 10px;
       border: 1px solid #edf2f7;
       box-shadow: 0 2px 10px rgba(16, 24, 40, 0.04);
@@ -219,7 +219,7 @@
     .service-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 11px 6px;
+      gap: 14px 6px;
     }
     .svc-tile {
       display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -228,31 +228,76 @@
     }
     .svc-tile:active { transform: scale(0.94); }
     .svc-icon-box {
-      width: 54px; height: 54px; border-radius: 16px;
+      width: 58px; height: 58px; border-radius: 18px;
       background: #dff6e3;
       display: flex; align-items: center; justify-content: center;
-      font-size: 26px; position: relative;
+      font-size: 28px; position: relative;
       border: 2px solid transparent;
       transition: all 0.16s ease;
       box-shadow: 0 3px 8px rgba(0, 170, 19, 0.08);
     }
-    .svc-tile.active .svc-icon-box {
-      background: #bbf7d0;
+    .svc-tile:hover .svc-icon-box {
       border-color: #00aa13;
-      box-shadow: 0 4px 12px rgba(0, 170, 19, 0.24);
       transform: translateY(-1px);
     }
     .svc-tile-label {
-      margin-top: 5px; font-size: 10.5px; font-weight: 700; color: #344054;
-      line-height: 1.15; max-width: 72px;
-    }
-    .svc-tile.active .svc-tile-label {
-      color: #00880f; font-weight: 800;
+      margin-top: 6px; font-size: 11px; font-weight: 700; color: #344054;
+      line-height: 1.15; max-width: 76px;
     }
     .svc-mini-badge {
       position: absolute; top: -4px; right: -4px;
-      background: #00aa13; color: #fff; font-size: 8px; font-weight: 800;
-      padding: 1px 5px; border-radius: 999px; border: 1.5px solid #fff;
+      background: #00aa13; color: #fff; font-size: 8.5px; font-weight: 800;
+      padding: 1px 5.5px; border-radius: 999px; border: 1.5px solid #fff;
+    }
+
+    /* Header Halaman Pemesanan Rute (Langkah ke-2) */
+    .booking-page-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 8px 11px; margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+    }
+    .btn-back-home {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #f0fdf4; color: #00880f; border: 1.5px solid #bbf7d0;
+      padding: 6px 11px; border-radius: 10px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-back-home:active { transform: scale(0.96); }
+    .booking-header-title {
+      font-size: 13px; font-weight: 900; color: var(--text); text-align: right;
+    }
+    .booking-header-sub {
+      font-size: 10px; color: var(--muted); font-weight: 600; text-align: right;
+    }
+
+    /* Peta Rute Utama di Halaman Pemesanan */
+    .live-route-map-card {
+      background: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 15px;
+      padding: 8px; margin-bottom: 8px;
+      box-shadow: 0 3px 10px rgba(0, 170, 19, 0.08);
+    }
+    .live-route-map-canvas {
+      position: relative; width: 100%; height: 220px; border-radius: 12px;
+      overflow: hidden; border: 1px solid var(--border); background: #e5e7eb;
+    }
+    .route-map-toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      margin-top: 6px; font-size: 10.5px; flex-wrap: wrap;
+    }
+    .pin-mode-pills {
+      display: flex; gap: 4px;
+    }
+    .pin-mode-btn {
+      border: 1px solid var(--border); background: #f8fafc; color: #344054;
+      padding: 4px 8px; border-radius: 8px; font-size: 10px; font-weight: 800;
+      cursor: pointer;
+    }
+    .pin-mode-btn.active-pick {
+      background: #dcfce7; color: #15803d; border-color: #86efac;
+    }
+    .pin-mode-btn.active-drop {
+      background: #fee2e2; color: #b91c1c; border-color: #fca5a5;
     }
 
     .closed-banner {
@@ -286,7 +331,6 @@
     }
     .fleet-chips::-webkit-scrollbar { display: none; }
 
-    /* Pengelompokan Terpisah per Armada Driver */
     .fleet-group-box {
       border: 1.5px solid var(--border);
       border-radius: 12px;
@@ -551,10 +595,10 @@
     .nav-btn {
       flex: 1; height: 100%; border: none; background: none;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 1px; color: var(--muted); font-size: 9.5px; font-weight: 800; cursor: pointer;
+      gap: 1px; color: var(--muted); font-size: 10px; font-weight: 800; cursor: pointer;
     }
     .nav-btn.active { color: var(--primary); }
-    .nav-btn span.icon { font-size: 15px; line-height: 1.05; }
+    .nav-btn span.icon { font-size: 16px; line-height: 1.05; }
 
     .admin-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -580,10 +624,10 @@
 </head>
 <body>
 
-<!-- Top Header Bersih ala Super-App -->
+<!-- Top Header Bersih -->
 <header class="app-topbar">
   <div class="topbar-inner">
-    <div class="brand-logo-wrap">
+    <div class="brand-logo-wrap" onclick="goToSuperAppHome()">
       <div class="brand-pill-icon">🛵</div>
       <div>
         <div class="brand-title-text">amanah<span style="color:#101828; font-weight:800;">grab</span></div>
@@ -602,95 +646,6 @@
 
 <div class="container">
 
-  <!-- Banner Utama Super-App -->
-  <div class="hero-super-banner">
-    <div class="hero-banner-copy">
-      <h2>BELI MAKAN<br>ANTAR JEMPUT</h2>
-      <p>Sekarang lebih mudah & amanah di <strong id="activeCityLabel">Bantaeng</strong> dan sekitarnya.</p>
-      <span class="hero-banner-tag">🕒 <span id="stripHoursLabel">06.00 – 24.00</span> • 👁️ <span id="headerVisitorCount">0 lihat</span></span>
-    </div>
-    <div class="hero-banner-visual">
-      🛵
-      <span>Mitra Lokal</span>
-    </div>
-  </div>
-
-  <!-- Bar Info Tarif Hijau Melengkung -->
-  <div class="fare-pill-bar" id="headerFareStrip">
-    <div class="fare-pill-left">
-      <div class="fare-coin-icon">Rp</div>
-      <div>
-        <div class="fare-pill-text">Tarif: <span id="stripCityFare">Rp 8.000 / 3 km</span></div>
-        <div class="fare-pill-sub">Selanjutnya <span id="stripExtraFare">+Rp 2.000/km</span> • <span id="cityDriverCountLabel">0 siap</span></div>
-      </div>
-    </div>
-    <button type="button" class="fare-pill-action" onclick="quickScrollToBooking()">Pesan Cepat</button>
-  </div>
-
-  <!-- Grid Ikon Layanan 4x2 (Gaya Super-App) -->
-  <div class="service-grid-wrap">
-    <div class="service-grid-4">
-      <button type="button" class="svc-tile active" data-tile="BIKE_OJEK" onclick="selectSuperAppTile('BIKE_OJEK')">
-        <div class="svc-icon-box">
-          🛵
-          <span class="svc-mini-badge" id="tileBadgeBike">0</span>
-        </div>
-        <span class="svc-tile-label">amanahBike</span>
-      </button>
-
-      <button type="button" class="svc-tile" data-tile="CAR_MINIBUS" onclick="selectSuperAppTile('CAR_MINIBUS')">
-        <div class="svc-icon-box" style="background:#dbeafe;">
-          🚗
-          <span class="svc-mini-badge" style="background:#1d4ed8;" id="tileBadgeCar">0</span>
-        </div>
-        <span class="svc-tile-label">amanahCar</span>
-      </button>
-
-      <button type="button" class="svc-tile" data-tile="FOOD_KULINER" onclick="selectSuperAppTile('FOOD_KULINER')">
-        <div class="svc-icon-box" style="background:#fef3c7;">
-          🍜
-        </div>
-        <span class="svc-tile-label">amanahFood</span>
-      </button>
-
-      <button type="button" class="svc-tile" data-tile="SEND_KURIR" onclick="selectSuperAppTile('SEND_KURIR')">
-        <div class="svc-icon-box" style="background:#ffedd5;">
-          📦
-        </div>
-        <span class="svc-tile-label">amanahSend</span>
-      </button>
-
-      <button type="button" class="svc-tile" data-tile="SHOP_TITIP" onclick="selectSuperAppTile('SHOP_TITIP')">
-        <div class="svc-icon-box" style="background:#fce7f3;">
-          🛍️
-        </div>
-        <span class="svc-tile-label">Titip Beli</span>
-      </button>
-
-      <button type="button" class="svc-tile" data-tile="PICKUP_ANGKUT" onclick="selectSuperAppTile('PICKUP_ANGKUT')">
-        <div class="svc-icon-box" style="background:#fef9c3;">
-          🛻
-          <span class="svc-mini-badge" style="background:#b45309;" id="tileBadgePickup">0</span>
-        </div>
-        <span class="svc-tile-label">amanahPickup</span>
-      </button>
-
-      <button type="button" class="svc-tile" data-tile="PANTAU_PETA" onclick="selectSuperAppTile('PANTAU_PETA')">
-        <div class="svc-icon-box" style="background:#e0f2fe;">
-          🗺️
-        </div>
-        <span class="svc-tile-label">Pantau Rute</span>
-      </button>
-
-      <button type="button" class="svc-tile" data-tile="MITRA_DAFTAR" onclick="selectSuperAppTile('MITRA_DAFTAR')">
-        <div class="svc-icon-box" style="background:#dcfce7;">
-          🤝
-        </div>
-        <span class="svc-tile-label">Daftar Mitra</span>
-      </button>
-    </div>
-  </div>
-
   <div class="closed-banner" id="closedServiceBanner">
     <div class="cb-icon">🌙</div>
     <div>
@@ -699,32 +654,204 @@
     </div>
   </div>
 
-  <!-- TAB 1: OJEK, KURIR, MINIBUS & PICK UP -->
-  <section id="tab-ojek" class="section active">
-    <div class="card">
-      <div class="card-title">
-        <span>1. Pilih Armada & Driver Siap</span>
-        <span style="font-size:10px; color:var(--primary-dark); font-weight:800;" id="activeServiceBannerLabel">🛵 Ojek Motor</span>
+  <!-- =========================================================
+       BERANDA UTAMA BERSIH (HANYA IKON LAYANAN BERLOGO BESAR)
+       ========================================================= -->
+  <section id="tab-home" class="section active">
+    <!-- Banner Utama Super-App -->
+    <div class="hero-super-banner">
+      <div class="hero-banner-copy">
+        <h2>BELI MAKAN<br>ANTAR JEMPUT</h2>
+        <p>Sekarang lebih mudah & amanah di <strong id="activeCityLabel">Bantaeng</strong> dan sekitarnya.</p>
+        <span class="hero-banner-tag">🕒 <span id="stripHoursLabel">06.00 – 24.00</span> • 👁️ <span id="headerVisitorCount">0 lihat</span></span>
       </div>
+      <div class="hero-banner-visual">
+        🛵
+        <span>Mitra Lokal</span>
+      </div>
+    </div>
 
-      <div class="form-group">
-        <select id="serviceType" aria-label="Jenis Layanan Armada" onchange="onServiceDropdownChange(this.value)">
-          <option value="Ojek Motor" data-fleet="BIKE">🛵 Ojek Motor (amanahBike)</option>
-          <option value="Kurir / Titip Beli" data-fleet="BIKE">📦 Kurir / Titip Beli (amanahSend)</option>
-          <option value="Mobil Minibus / Carter" data-fleet="CAR">🚗 Mobil Minibus (amanahCar)</option>
-          <option value="Mobil Pick Up Angkut" data-fleet="PICKUP">🛻 Mobil Pick Up (amanahPickup)</option>
+    <!-- Bar Info Tarif Hijau Melengkung (Tanpa Tombol Dobel) -->
+    <div class="fare-pill-bar" id="headerFareStrip">
+      <div class="fare-pill-left">
+        <div class="fare-coin-icon">Rp</div>
+        <div>
+          <div class="fare-pill-text">Tarif: <span id="stripCityFare">Rp 8.000 / 3 km</span></div>
+          <div class="fare-pill-sub">Selanjutnya <span id="stripExtraFare">+Rp 2.000/km</span></div>
+        </div>
+      </div>
+      <span class="fare-pill-status" id="cityDriverCountLabel">0 siap</span>
+    </div>
+
+    <!-- Grid Ikon Layanan Berlogo Besar (Tanpa Duplikat di Bawah) -->
+    <div class="service-grid-wrap">
+      <div class="service-grid-4">
+        <button type="button" class="svc-tile" data-tile="BIKE_OJEK" onclick="selectSuperAppTile('BIKE_OJEK')">
+          <div class="svc-icon-box">
+            🛵
+            <span class="svc-mini-badge" id="tileBadgeBike">0</span>
+          </div>
+          <span class="svc-tile-label">amanahBike</span>
+        </button>
+
+        <button type="button" class="svc-tile" data-tile="CAR_MINIBUS" onclick="selectSuperAppTile('CAR_MINIBUS')">
+          <div class="svc-icon-box" style="background:#dbeafe;">
+            🚗
+            <span class="svc-mini-badge" style="background:#1d4ed8;" id="tileBadgeCar">0</span>
+          </div>
+          <span class="svc-tile-label">amanahCar</span>
+        </button>
+
+        <button type="button" class="svc-tile" data-tile="FOOD_KULINER" onclick="selectSuperAppTile('FOOD_KULINER')">
+          <div class="svc-icon-box" style="background:#fef3c7;">
+            🍜
+          </div>
+          <span class="svc-tile-label">amanahFood</span>
+        </button>
+
+        <button type="button" class="svc-tile" data-tile="SEND_KURIR" onclick="selectSuperAppTile('SEND_KURIR')">
+          <div class="svc-icon-box" style="background:#ffedd5;">
+            📦
+          </div>
+          <span class="svc-tile-label">amanahSend</span>
+        </button>
+
+        <button type="button" class="svc-tile" data-tile="SHOP_TITIP" onclick="selectSuperAppTile('SHOP_TITIP')">
+          <div class="svc-icon-box" style="background:#fce7f3;">
+            🛍️
+          </div>
+          <span class="svc-tile-label">Titip Beli</span>
+        </button>
+
+        <button type="button" class="svc-tile" data-tile="PICKUP_ANGKUT" onclick="selectSuperAppTile('PICKUP_ANGKUT')">
+          <div class="svc-icon-box" style="background:#fef9c3;">
+            🛻
+            <span class="svc-mini-badge" style="background:#b45309;" id="tileBadgePickup">0</span>
+          </div>
+          <span class="svc-tile-label">amanahPickup</span>
+        </button>
+
+        <button type="button" class="svc-tile" data-tile="MITRA_DAFTAR" onclick="selectSuperAppTile('MITRA_DAFTAR')">
+          <div class="svc-icon-box" style="background:#dcfce7;">
+            🤝
+          </div>
+          <span class="svc-tile-label">Daftar Mitra</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Riwayat Pengantaran Aktif di Perangkat Ini (Muncul hanya jika pernah pesan) -->
+    <div class="card" id="myCustomerOrdersCardHome" style="display:none;">
+      <div class="card-title">
+        <span>🧾 Pesanan Aktif & Riwayat Saya</span>
+        <span class="badge badge-online" id="myCustomerOrderCountHome">0 Pesanan</span>
+      </div>
+      <div id="myCustomerOrdersListHome"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN PEMESANAN OJEK/MOBIL + PETA LANGSUNG
+       (Muncul otomatis saat ikon berlogo besar diklik)
+       ========================================================= -->
+  <section id="tab-ojek" class="section">
+    <!-- Bar Kembali ke Menu Utama -->
+    <div class="booking-page-header">
+      <button type="button" class="btn-back-home" onclick="goToSuperAppHome()">← Menu Utama</button>
+      <div>
+        <div class="booking-header-title" id="activeServiceBannerLabel">🛵 Ojek Motor (amanahBike)</div>
+        <div class="booking-header-sub">Tentukan titik jemput & tujuan di peta</div>
+      </div>
+    </div>
+
+    <!-- Peta Interaktif Langsung untuk Jemput & Tujuan -->
+    <div class="live-route-map-card">
+      <div class="live-route-map-canvas">
+        <div class="map-layer-bar" role="group" aria-label="Tampilan Peta Rute">
+          <button type="button" class="map-layer-btn active" data-routelayer="street" onclick="switchBookingMapLayer('street')">🗺️ Jalan</button>
+          <button type="button" class="map-layer-btn" data-routelayer="satellite" onclick="switchBookingMapLayer('satellite')">🛰️ Satelit</button>
+        </div>
+        <button type="button" class="map-locate-btn" title="Gunakan GPS Saya" onclick="getGPS('pickupLoc', 'ojek')">🎯</button>
+        <div id="directBookingMap" style="width:100%; height:100%; z-index:1;"></div>
+      </div>
+      <div class="route-map-toolbar">
+        <div class="pin-mode-pills">
+          <button type="button" class="pin-mode-btn active-pick" id="btnPinModePick" onclick="setDirectMapClickMode('pickupLoc')">🟢 Ketuk Peta: Jemput</button>
+          <button type="button" class="pin-mode-btn" id="btnPinModeDrop" onclick="setDirectMapClickMode('dropoffLoc')">🔴 Ketuk Peta: Tujuan</button>
+        </div>
+        <div style="font-weight:800; color:#00880f;" id="directMapEstSummary">±3 km • Rp 8.000</div>
+      </div>
+    </div>
+
+    <!-- Form Titik Jemput & Arah Tujuan -->
+    <div class="card" id="ojekBookingCard">
+      <div class="card-title">
+        <span>1. Tujuan & Arah Jemput</span>
+        <select id="serviceType" aria-label="Jenis Layanan Armada" onchange="onServiceDropdownChange(this.value)" style="width:auto; padding:4px 8px; font-size:10.5px; font-weight:800;">
+          <option value="Ojek Motor" data-fleet="BIKE">🛵 amanahBike</option>
+          <option value="Kurir / Titip Beli" data-fleet="BIKE">📦 amanahSend / Titip</option>
+          <option value="Mobil Minibus / Carter" data-fleet="CAR">🚗 amanahCar</option>
+          <option value="Mobil Pick Up Angkut" data-fleet="PICKUP">🛻 amanahPickup</option>
         </select>
       </div>
 
+      <div class="form-group">
+        <label>🟢 Lokasi Jemput</label>
+        <input type="text" id="pickupLoc" placeholder="Ketik alamat atau ketuk peta di atas..." oninput="handleLocationTextInput('pickupLoc', 'ojek')" />
+        <div class="gps-btn-row">
+          <button type="button" class="btn btn-gps" onclick="getGPS('pickupLoc', 'ojek')">📍 GPS Saya</button>
+          <button type="button" class="btn-map-pin" onclick="openMapPinModal('pickupLoc', 'ojek')">🔍 Cari di Peta</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>🔴 Tujuan Antar</label>
+        <input type="text" id="dropoffLoc" placeholder="Ketik tujuan atau ketuk peta di atas..." oninput="handleLocationTextInput('dropoffLoc', 'ojek')" />
+        <div class="gps-btn-row">
+          <button type="button" class="btn btn-gps" onclick="getGPS('dropoffLoc', 'ojek')">📍 GPS Tujuan</button>
+          <button type="button" class="btn-map-pin" onclick="openMapPinModal('dropoffLoc', 'ojek')">🔍 Cari di Peta</button>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>Nama Pemesan</label>
+          <input type="text" id="ojekName" placeholder="Nama Anda..." />
+        </div>
+        <div class="form-group">
+          <label>Pembayaran</label>
+          <select id="ojekPaymentMethod" onchange="renderPaymentInfo('ojekPaymentMethod', 'ojekPaymentDetails')">
+            <option value="Tunai (Cash)">💵 Tunai</option>
+            <option value="DANA">💙 DANA</option>
+            <option value="Transfer Bank">🏦 Bank</option>
+          </select>
+        </div>
+      </div>
+      <div class="payment-box" id="ojekPaymentDetails" style="display:none;"></div>
+
+      <div class="form-group">
+        <label id="ojekNoteLabel">Catatan untuk Driver (Opsional)</label>
+        <input type="text" id="ojekNote" placeholder="Contoh: Pakai jaket hitam / tunggu depan gerbang..." />
+      </div>
+
+      <button type="button" id="btnOrderOjek" class="btn btn-primary" onclick="orderOjek()">💬 Pesan Sekarang via WhatsApp</button>
+    </div>
+
+    <!-- Pilihan Driver Siap -->
+    <div class="card">
+      <div class="card-title">
+        <span>2. Pilih Mitra Driver Siap</span>
+        <span style="font-size:10px; color:var(--muted); font-weight:700;" id="selectedDriverSummaryLabel">Otomatis driver siap</span>
+      </div>
+
       <div class="fleet-chips" id="fleetFilterChips">
-        <button type="button" class="chip active" data-fleet="ALL" onclick="setFleetFilter('ALL', this)">Semua Armada</button>
+        <button type="button" class="chip active" data-fleet="ALL" onclick="setFleetFilter('ALL', this)">Semua</button>
         <button type="button" class="chip" data-fleet="READY" onclick="setFleetFilter('READY', this)">🟢 Siap</button>
         <button type="button" class="chip" data-fleet="BIKE" onclick="setFleetFilter('BIKE', this)">🛵 Motor</button>
         <button type="button" class="chip" data-fleet="CAR" onclick="setFleetFilter('CAR', this)">🚗 Minibus</button>
         <button type="button" class="chip" data-fleet="PICKUP" onclick="setFleetFilter('PICKUP', this)">🛻 Pick Up</button>
       </div>
 
-      <!-- Kontainer Terpisah untuk Ojek/Motor, Minibus, dan Pick Up -->
       <div id="driverListOjek">
         <div class="fleet-group-box fleet-bike" id="fleetSectionBike">
           <div class="fleet-group-header">
@@ -761,53 +888,10 @@
       </div>
     </div>
 
-    <div class="card" id="ojekBookingCard">
-      <div class="card-title">2. Rute & Pemesanan</div>
-
-      <div class="form-row-2">
-        <div class="form-group">
-          <label>Nama Pemesan</label>
-          <input type="text" id="ojekName" placeholder="Nama Anda..." />
-        </div>
-        <div class="form-group">
-          <label>Pembayaran</label>
-          <select id="ojekPaymentMethod" onchange="renderPaymentInfo('ojekPaymentMethod', 'ojekPaymentDetails')">
-            <option value="Tunai (Cash)">💵 Tunai</option>
-            <option value="DANA">💙 DANA</option>
-            <option value="Transfer Bank">🏦 Bank</option>
-          </select>
-        </div>
-      </div>
-      <div class="payment-box" id="ojekPaymentDetails" style="display:none;"></div>
-
-      <div class="form-group">
-        <label>Lokasi Jemput</label>
-        <input type="text" id="pickupLoc" placeholder="Alamat / Patokan jemput..." oninput="handleLocationTextInput('pickupLoc', 'ojek')" />
-        <div class="gps-btn-row">
-          <button type="button" class="btn btn-gps" onclick="getGPS('pickupLoc', 'ojek')">📍 GPS</button>
-          <button type="button" class="btn-map-pin" onclick="openMapPinModal('pickupLoc', 'ojek')">🗺️ Maps</button>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Tujuan Antar</label>
-        <input type="text" id="dropoffLoc" placeholder="Alamat tujuan..." oninput="handleLocationTextInput('dropoffLoc', 'ojek')" />
-        <div class="gps-btn-row">
-          <button type="button" class="btn btn-gps" onclick="getGPS('dropoffLoc', 'ojek')">📍 GPS</button>
-          <button type="button" class="btn-map-pin" onclick="openMapPinModal('dropoffLoc', 'ojek')">🗺️ Maps</button>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label id="ojekNoteLabel">Catatan (Opsional)</label>
-        <input type="text" id="ojekNote" placeholder="Contoh: Pakai jaket hitam / titip beli..." />
-      </div>
-      <button type="button" id="btnOrderOjek" class="btn btn-primary" onclick="orderOjek()">💬 Pesan via WhatsApp</button>
-    </div>
-
+    <!-- Monitor Posisi Driver Saat Perjalanan Aktif -->
     <div class="trip-monitor-card" id="tripMonitorCard">
       <div class="card-title">
-        <span>🧭 Peta Posisi & Status Pengantaran</span>
+        <span>🧭 Status & Posisi Driver Saat Ini</span>
         <span class="badge badge-online" id="tripStatusBadge">Masih Diantar</span>
       </div>
 
@@ -854,21 +938,24 @@
         <p style="font-size:10px; color:var(--muted);">Belum ada riwayat pesanan di perangkat ini.</p>
       </div>
     </div>
-
-    <div style="text-align:center; padding:2px 4px 4px;">
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLScgf7Wf9-lNiLXAx0IJaL8YE_VdDiZW4eLTL9i_5z-rmSjP7w/viewform?usp=header"
-         target="_blank" rel="noopener noreferrer"
-         style="font-size:10.5px; font-weight:800; color:#b45309; text-decoration:none;">
-        ➕ Daftar Mitra Driver Resmi ↗
-      </a>
-    </div>
   </section>
 
-  <!-- TAB 2: KULINER LOKAL -->
+  <!-- =========================================================
+       HALAMAN KULINER LOKAL (amanahFood)
+       (Muncul otomatis saat ikon amanahFood diklik)
+       ========================================================= -->
   <section id="tab-kuliner" class="section">
+    <div class="booking-page-header">
+      <button type="button" class="btn-back-home" onclick="goToSuperAppHome()">← Menu Utama</button>
+      <div>
+        <div class="booking-header-title">🍜 Kuliner Lokal (amanahFood)</div>
+        <div class="booking-header-sub">Pesan makanan & minuman di <span id="foodCitySubtitle">Bantaeng</span></div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-title">
-        <span>🍽️ Kuliner Lokal (amanahFood)</span>
+        <span>Daftar Menu & Warung</span>
         <span class="badge badge-online" id="kulinerStatusBadge">Live</span>
       </div>
       <div class="food-filter-row">
@@ -944,7 +1031,9 @@
     </div>
   </section>
 
-  <!-- TAB 3: RIWAYAT DRIVER & PANEL ADMIN -->
+  <!-- =========================================================
+       HALAMAN KELOLA (RIWAYAT DRIVER & PANEL ADMIN)
+       ========================================================= -->
   <section id="tab-admin" class="section">
     <div class="card" id="driverHistoryCard">
       <div class="card-title">
@@ -1151,16 +1240,13 @@
   <button type="button" class="fc-btn" onclick="scrollToCheckout()">Lanjut Pesan ↓</button>
 </div>
 
+<!-- Bilah Navigasi Bawah Bersih (Hanya Beranda & Kelola, Tanpa Duplikat Ikon Atas) -->
 <nav class="bottom-nav">
-  <button class="nav-btn active" onclick="switchTab('ojek', this)">
-    <span class="icon">🛵</span>
-    <span>Ojek & Mobil</span>
+  <button class="nav-btn active" data-nav="home" onclick="switchTab('home', this)">
+    <span class="icon">🏠</span>
+    <span>Beranda</span>
   </button>
-  <button class="nav-btn" onclick="switchTab('kuliner', this)">
-    <span class="icon">🍔</span>
-    <span>Kuliner</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('admin', this)">
+  <button class="nav-btn" data-nav="admin" onclick="switchTab('admin', this)">
     <span class="icon">⚙️</span>
     <span>Kelola</span>
   </button>
@@ -1347,7 +1433,8 @@
     selectedDriverId: null,
     selectedFleetFilter: "ALL",
     selectedShop: "ALL",
-    activeTab: "ojek",
+    activeTab: "home",
+    directMapClickTarget: "pickupLoc",
     cart: {},
     gpsCoords: { pickupLoc: null, dropoffLoc: null, foodAddress: null },
     trackedOrderId: null,
@@ -1364,6 +1451,12 @@
   };
 
   let lastOrderByDriver = {};
+  let directBookingMap = null;
+  let directPickMarker = null;
+  let directDropMarker = null;
+  let directRouteLine = null;
+  let directMapLayers = {};
+
   let monitorMap = null;
   let monitorPickMarker = null;
   let monitorDropMarker = null;
@@ -1374,29 +1467,170 @@
   let geocodeCache = {};
   let locationDebounceTimers = {};
 
-  function setActiveSuperTile(tileCode) {
-    document.querySelectorAll(".svc-tile").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.tile === tileCode);
-    });
-  }
-
-  window.quickScrollToBooking = function() {
-    const ojekBtn = document.querySelector(`.nav-btn[onclick*="'ojek'"]`);
-    if (ojekBtn) window.switchTab("ojek", ojekBtn);
-    const card = document.getElementById("ojekBookingCard");
-    if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  window.goToSuperAppHome = function() {
+    const homeNav = document.querySelector(`.nav-btn[data-nav="home"]`);
+    window.switchTab("home", homeNav);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  window.setDirectMapClickMode = function(targetInputId) {
+    state.directMapClickTarget = targetInputId;
+    const btnPick = document.getElementById("btnPinModePick");
+    const btnDrop = document.getElementById("btnPinModeDrop");
+    if (btnPick) btnPick.className = `pin-mode-btn ${targetInputId === "pickupLoc" ? "active-pick" : ""}`;
+    if (btnDrop) btnDrop.className = `pin-mode-btn ${targetInputId === "dropoffLoc" ? "active-drop" : ""}`;
+  };
+
+  window.switchBookingMapLayer = function(layerType) {
+    document.querySelectorAll(".map-layer-btn[data-routelayer]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.routelayer === layerType);
+    });
+    if (!directBookingMap || !directMapLayers.street) return;
+    if (directBookingMap.hasLayer(directMapLayers.street)) directBookingMap.removeLayer(directMapLayers.street);
+    if (directBookingMap.hasLayer(directMapLayers.satellite)) directBookingMap.removeLayer(directMapLayers.satellite);
+    if (directMapLayers.labels && directBookingMap.hasLayer(directMapLayers.labels)) directBookingMap.removeLayer(directMapLayers.labels);
+
+    if (layerType === "satellite") {
+      directMapLayers.satellite.addTo(directBookingMap);
+      if (directMapLayers.labels) directMapLayers.labels.addTo(directBookingMap);
+    } else {
+      directMapLayers.street.addTo(directBookingMap);
+    }
+  };
+
+  function initOrRefreshDirectBookingMap() {
+    const mapContainer = document.getElementById("directBookingMap");
+    if (!mapContainer || typeof L === "undefined") return;
+
+    const cityCenter = CITY_COORDS[state.activeCity] || { lat: -5.5469, lng: 119.9498 };
+    const cPick = state.gpsCoords.pickupLoc;
+    const cDrop = state.gpsCoords.dropoffLoc;
+    const startPt = cPick || cDrop || cityCenter;
+
+    if (!directBookingMap) {
+      directBookingMap = L.map(mapContainer, { zoomControl: true, attributionControl: false }).setView([startPt.lat, startPt.lng], 15);
+      directMapLayers.street = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        maxZoom: 20,
+        subdomains: "abcd"
+      });
+      directMapLayers.satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19
+      });
+      directMapLayers.labels = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png", {
+        maxZoom: 20,
+        subdomains: "abcd"
+      });
+      directMapLayers.street.addTo(directBookingMap);
+
+      directBookingMap.on("click", (e) => {
+        const targetId = state.directMapClickTarget || "pickupLoc";
+        const lat = Number(e.latlng.lat.toFixed(6));
+        const lng = Number(e.latlng.lng.toFixed(6));
+        state.gpsCoords[targetId] = { lat, lng };
+        state.lastComputedOjek = null;
+
+        const inp = document.getElementById(targetId);
+        if (inp) {
+          inp.value = `https://maps.google.com/?q=${lat},${lng}`;
+        }
+
+        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {
+          headers: { "Accept": "application/json" }
+        })
+          .then(r => r.json())
+          .then(data => {
+            if (data && data.display_name && inp) {
+              const shortAddr = data.display_name.split(",").slice(0, 3).join(",").trim();
+              inp.value = `${shortAddr} (https://maps.google.com/?q=${lat},${lng})`;
+            }
+          })
+          .catch(() => {});
+
+        if (targetId === "pickupLoc" && !state.gpsCoords.dropoffLoc) {
+          window.setDirectMapClickMode("dropoffLoc");
+        }
+
+        window.updateOjekEstimate();
+        initOrRefreshDirectBookingMap();
+      });
+    }
+
+    if (directPickMarker) { directBookingMap.removeLayer(directPickMarker); directPickMarker = null; }
+    if (directDropMarker) { directBookingMap.removeLayer(directDropMarker); directDropMarker = null; }
+    if (directRouteLine) { directBookingMap.removeLayer(directRouteLine); directRouteLine = null; }
+
+    const bounds = [];
+    if (cPick) {
+      directPickMarker = L.marker([cPick.lat, cPick.lng], {
+        draggable: true,
+        icon: buildRealisticPinIcon(false)
+      }).addTo(directBookingMap);
+      directPickMarker.on("dragend", () => {
+        const pos = directPickMarker.getLatLng();
+        const lat = Number(pos.lat.toFixed(6));
+        const lng = Number(pos.lng.toFixed(6));
+        state.gpsCoords.pickupLoc = { lat, lng };
+        state.lastComputedOjek = null;
+        const inp = document.getElementById("pickupLoc");
+        if (inp) inp.value = `https://maps.google.com/?q=${lat},${lng}`;
+        window.updateOjekEstimate();
+        initOrRefreshDirectBookingMap();
+      });
+      bounds.push([cPick.lat, cPick.lng]);
+    }
+
+    if (cDrop) {
+      directDropMarker = L.marker([cDrop.lat, cDrop.lng], {
+        draggable: true,
+        icon: buildRealisticPinIcon(true)
+      }).addTo(directBookingMap);
+      directDropMarker.on("dragend", () => {
+        const pos = directDropMarker.getLatLng();
+        const lat = Number(pos.lat.toFixed(6));
+        const lng = Number(pos.lng.toFixed(6));
+        state.gpsCoords.dropoffLoc = { lat, lng };
+        state.lastComputedOjek = null;
+        const inp = document.getElementById("dropoffLoc");
+        if (inp) inp.value = `https://maps.google.com/?q=${lat},${lng}`;
+        window.updateOjekEstimate();
+        initOrRefreshDirectBookingMap();
+      });
+      bounds.push([cDrop.lat, cDrop.lng]);
+    }
+
+    if (cPick && cDrop) {
+      fetchRouteGeometryAndKm(cPick, cDrop).then((routeData) => {
+        if (!routeData || !directBookingMap) return;
+        if (directRouteLine) directBookingMap.removeLayer(directRouteLine);
+        directRouteLine = L.polyline(routeData.coords, {
+          color: "#00880f",
+          weight: 4.5,
+          opacity: 0.92
+        }).addTo(directBookingMap);
+      });
+    }
+
+    if (bounds.length >= 2) {
+      directBookingMap.fitBounds(bounds, { padding: [26, 26] });
+    } else if (bounds.length === 1) {
+      directBookingMap.setView(bounds[0], 16);
+    } else {
+      directBookingMap.setView([cityCenter.lat, cityCenter.lng], 14);
+    }
+
+    setTimeout(() => {
+      if (directBookingMap) directBookingMap.invalidateSize();
+    }, 120);
+  }
+
   window.selectSuperAppTile = function(tileCode) {
-    setActiveSuperTile(tileCode);
-    const ojekBtn = document.querySelector(`.nav-btn[onclick*="'ojek'"]`);
-    const kulinerBtn = document.querySelector(`.nav-btn[onclick*="'kuliner'"]`);
     const svcSelect = document.getElementById("serviceType");
     const bannerLabel = document.getElementById("activeServiceBannerLabel");
     const noteInp = document.getElementById("ojekNote");
 
     if (tileCode === "FOOD_KULINER") {
-      if (kulinerBtn) window.switchTab("kuliner", kulinerBtn);
+      window.switchTab("kuliner");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
@@ -1405,49 +1639,59 @@
       return;
     }
 
-    if (tileCode === "PANTAU_PETA") {
-      if (ojekBtn) window.switchTab("ojek", ojekBtn);
-      const mapCard = document.getElementById("tripMonitorCard");
-      if (mapCard && mapCard.classList.contains("show")) {
-        mapCard.scrollIntoView({ behavior: "smooth", block: "center" });
-      } else {
-        openMapPinModal("pickupLoc", "ojek");
-      }
-      return;
-    }
-
-    if (ojekBtn) window.switchTab("ojek", ojekBtn);
+    window.switchTab("ojek");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
     if (tileCode === "BIKE_OJEK") {
       if (svcSelect) svcSelect.value = "Ojek Motor";
       if (bannerLabel) bannerLabel.textContent = "🛵 Ojek Motor (amanahBike)";
       if (noteInp) noteInp.placeholder = "Contoh: Pakai jaket hitam / tunggu depan gerbang...";
-      setFleetFilter("BIKE", document.querySelector('#fleetFilterChips .chip[data-fleet="BIKE"]'));
-      onServiceDropdownChange("Ojek Motor");
+      window.setFleetFilter("BIKE", document.querySelector('#fleetFilterChips .chip[data-fleet="BIKE"]'));
+      window.onServiceDropdownChange("Ojek Motor");
     } else if (tileCode === "SEND_KURIR" || tileCode === "SHOP_TITIP") {
       if (svcSelect) svcSelect.value = "Kurir / Titip Beli";
       if (bannerLabel) bannerLabel.textContent = tileCode === "SHOP_TITIP" ? "🛍️ Titip Beli Warung/Pasar" : "📦 Kurir / Antar Paket";
       if (noteInp) noteInp.placeholder = tileCode === "SHOP_TITIP"
         ? "Contoh: Titip beli gula 1kg & minyak goreng di toko..."
         : "Contoh: Paket dokumen / kardus sedang...";
-      setFleetFilter("BIKE", document.querySelector('#fleetFilterChips .chip[data-fleet="BIKE"]'));
-      onServiceDropdownChange("Kurir / Titip Beli");
+      window.setFleetFilter("BIKE", document.querySelector('#fleetFilterChips .chip[data-fleet="BIKE"]'));
+      window.onServiceDropdownChange("Kurir / Titip Beli");
     } else if (tileCode === "CAR_MINIBUS") {
       if (svcSelect) svcSelect.value = "Mobil Minibus / Carter";
       if (bannerLabel) bannerLabel.textContent = "🚗 Mobil Minibus (amanahCar)";
       if (noteInp) noteInp.placeholder = "Contoh: 4 penumpang + 2 tas koper...";
-      setFleetFilter("CAR", document.querySelector('#fleetFilterChips .chip[data-fleet="CAR"]'));
-      onServiceDropdownChange("Mobil Minibus / Carter");
+      window.setFleetFilter("CAR", document.querySelector('#fleetFilterChips .chip[data-fleet="CAR"]'));
+      window.onServiceDropdownChange("Mobil Minibus / Carter");
     } else if (tileCode === "PICKUP_ANGKUT") {
       if (svcSelect) svcSelect.value = "Mobil Pick Up Angkut";
       if (bannerLabel) bannerLabel.textContent = "🛻 Mobil Pick Up (amanahPickup)";
       if (noteInp) noteInp.placeholder = "Contoh: Angkut lemari / hasil kebun / barang pindahan...";
-      setFleetFilter("PICKUP", document.querySelector('#fleetFilterChips .chip[data-fleet="PICKUP"]'));
-      onServiceDropdownChange("Mobil Pick Up Angkut");
+      window.setFleetFilter("PICKUP", document.querySelector('#fleetFilterChips .chip[data-fleet="PICKUP"]'));
+      window.onServiceDropdownChange("Mobil Pick Up Angkut");
     }
 
-    const bookingCard = document.getElementById("ojekBookingCard");
-    if (bookingCard) bookingCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (!state.gpsCoords.pickupLoc && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(6));
+          const lng = Number(pos.coords.longitude.toFixed(6));
+          state.gpsCoords.pickupLoc = { lat, lng };
+          const pickInp = document.getElementById("pickupLoc");
+          if (pickInp && !pickInp.value.trim()) {
+            pickInp.value = `https://maps.google.com/?q=${lat},${lng}`;
+          }
+          window.setDirectMapClickMode("dropoffLoc");
+          window.updateOjekEstimate();
+          initOrRefreshDirectBookingMap();
+        },
+        () => {
+          initOrRefreshDirectBookingMap();
+        },
+        { enableHighAccuracy: true, timeout: 6000 }
+      );
+    } else {
+      initOrRefreshDirectBookingMap();
+    }
   };
 
   function getTodayDateKey() {
@@ -1553,8 +1797,7 @@
     if (ord.pickupCoords) state.gpsCoords.pickupLoc = ord.pickupCoords;
     if (ord.dropoffCoords) state.gpsCoords.dropoffLoc = ord.dropoffCoords;
 
-    const btn = document.querySelector(`.nav-btn[onclick*="'${focusTab}'"]`);
-    if (btn) window.switchTab(focusTab, btn);
+    window.switchTab(focusTab);
     renderTripMonitor();
     const card = document.getElementById("tripMonitorCard");
     if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1671,19 +1914,18 @@
     if (!card) return;
 
     const trackedOrder = getTrackedOrder();
-    const cPick = trackedOrder?.pickupCoords || state.gpsCoords.pickupLoc;
-    const cDrop = trackedOrder?.dropoffCoords || state.gpsCoords.dropoffLoc;
     const liveDriverPt = getLiveDriverCoordForOrder(trackedOrder);
-    const hasCoords = Boolean(cPick || cDrop || liveDriverPt);
     const hasActiveOrder = Boolean(trackedOrder) || (state.tripStage > 0 && Boolean(state.lastTripDriverName));
 
-    if (!hasCoords && !hasActiveOrder) {
+    if (!hasActiveOrder) {
       card.classList.remove("show");
       return;
     }
 
     card.classList.add("show");
 
+    const cPick = trackedOrder?.pickupCoords || state.gpsCoords.pickupLoc;
+    const cDrop = trackedOrder?.dropoffCoords || state.gpsCoords.dropoffLoc;
     const cityDrivers = state.drivers.filter(d => (d.city || "Bantaeng") === state.activeCity);
     const chosenDriver = cityDrivers.find(d => d.id === state.selectedDriverId && isDriverAvailable(d))
       || cityDrivers.find(d => isDriverAvailable(d));
@@ -1711,7 +1953,7 @@
     const navLinkEl = document.getElementById("tripExternalNavLink");
     const posTextEl = document.getElementById("driverLivePosText");
 
-    const est = updateOjekEstimate();
+    const est = window.updateOjekEstimate();
     const displayFare = trackedOrder ? Number(trackedOrder.total || 0) : Number(est.fare || 0);
     const displayKm = est.km || 3;
     const estMins = Math.max(3, Math.round(displayKm * 3));
@@ -1827,23 +2069,28 @@
     const myIds = loadMyCustomerOrderIds();
     const myOrders = (state.orders || []).filter(o => myIds.includes(String(o.id || "")));
 
+    const homeCard = document.getElementById("myCustomerOrdersCardHome");
+    const countHome = document.getElementById("myCustomerOrderCountHome");
     const countOjek = document.getElementById("myCustomerOrderCountOjek");
     const countFood = document.getElementById("myCustomerOrderCountFood");
+    const listHome = document.getElementById("myCustomerOrdersListHome");
     const listOjek = document.getElementById("myCustomerOrdersListOjek");
     const listFood = document.getElementById("myCustomerOrdersListFood");
 
     const labelText = `${myOrders.length} Pesanan`;
+    if (homeCard) homeCard.style.display = myOrders.length > 0 ? "block" : "none";
+    if (countHome) countHome.textContent = labelText;
     if (countOjek) countOjek.textContent = labelText;
     if (countFood) countFood.textContent = labelText;
 
-    const renderInto = (container, focusTab) => {
+    const renderInto = (container, focusTab, limitItems = 10) => {
       if (!container) return;
       if (myOrders.length === 0) {
         container.innerHTML = `<p style="font-size:10px; color:var(--muted);">Belum ada riwayat pengantaran untuk pesanan Anda di perangkat ini.</p>`;
         return;
       }
       container.innerHTML = "";
-      myOrders.slice().reverse().slice(0, 10).forEach((ord) => {
+      myOrders.slice().reverse().slice(0, limitItems).forEach((ord) => {
         const isDone = String(ord.status || "").toLowerCase() === "selesai";
         const statusText = ord.status || "Masih Diantar";
         const isTracked = String(ord.id || "") === String(state.trackedOrderId || "");
@@ -1876,8 +2123,9 @@
       });
     };
 
-    renderInto(listOjek, "ojek");
-    renderInto(listFood, "kuliner");
+    renderInto(listHome, "ojek", 3);
+    renderInto(listOjek, "ojek", 10);
+    renderInto(listFood, "kuliner", 10);
   }
 
   function getDriverDeliveryStatus(drv) {
@@ -1924,8 +2172,10 @@
     const fCfg = getCityFareConfig(targetCity);
     const stripFare = document.getElementById("stripCityFare");
     const stripExtra = document.getElementById("stripExtraFare");
+    const foodSub = document.getElementById("foodCitySubtitle");
     if (stripFare) stripFare.textContent = `Rp ${Number(fCfg.cityFare).toLocaleString("id-ID")} / ${fCfg.cityRadiusKm} km`;
     if (stripExtra) stripExtra.textContent = `+Rp ${Number(fCfg.extraPerKm).toLocaleString("id-ID")}/km`;
+    if (foodSub) foodSub.textContent = targetCity;
   }
 
   function setLoginFeedback(msg) {
@@ -2097,7 +2347,7 @@
       if (btnFood) { btnFood.disabled = true; btnFood.textContent = "🌙 Layanan Tutup"; }
     } else {
       if (banner) banner.classList.remove("show");
-      if (btnOjek) { btnOjek.disabled = false; btnOjek.textContent = "💬 Pesan via WhatsApp"; }
+      if (btnOjek) { btnOjek.disabled = false; btnOjek.textContent = "💬 Pesan Sekarang via WhatsApp"; }
       if (btnFood) { btnFood.disabled = false; btnFood.textContent = "💬 Kirim Pesanan via WhatsApp"; }
     }
   }
@@ -2157,6 +2407,9 @@
 
     syncCityFareStrip(cityName);
     renderAll();
+    if (state.activeTab === "ojek") {
+      initOrRefreshDirectBookingMap();
+    }
   }
 
   function initCitySelector() {
@@ -2235,7 +2488,7 @@
 
   window.switchRealisticMapLayer = function(layerType) {
     mapPickerState.layer = layerType;
-    document.querySelectorAll(".map-layer-btn").forEach(btn => {
+    document.querySelectorAll(".map-layer-btn[data-layer]").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.layer === layerType);
     });
     if (!interactiveMap || !mapBaseLayers.street) return;
@@ -2415,7 +2668,7 @@
           applyPickedPoint(pos.lat, pos.lng, true);
         });
       } else {
-        switchRealisticMapLayer("street");
+        window.switchRealisticMapLayer("street");
         interactiveMarker.setIcon(buildRealisticPinIcon(isDropoff));
         interactiveMap.setView([lat, lng], 16);
         interactiveMarker.setLatLng([lat, lng]);
@@ -2476,8 +2729,8 @@
 
     const titleEl = document.getElementById("mapModalTitle");
     if (titleEl) {
-      if (inputId === "pickupLoc") titleEl.textContent = "🗺️ Tandai Lokasi Jemput di Maps";
-      else if (inputId === "dropoffLoc") titleEl.textContent = "🗺️ Tandai Lokasi Tujuan di Maps";
+      if (inputId === "pickupLoc") titleEl.textContent = "🗺️ Cari & Tandai Lokasi Jemput";
+      else if (inputId === "dropoffLoc") titleEl.textContent = "🗺️ Cari & Tandai Lokasi Tujuan";
       else titleEl.textContent = "🗺️ Tandai Lokasi Pengantaran di Maps";
     }
 
@@ -2593,12 +2846,13 @@
       targetInput.value = placeLabel ? `${placeLabel} (${mapsUrl})` : mapsUrl;
     }
 
-    closeMapPinModal();
+    window.closeMapPinModal();
     if (mapPickerState.mode === "ojek") {
-      updateOjekEstimate();
+      window.updateOjekEstimate();
+      initOrRefreshDirectBookingMap();
       renderTripMonitor();
     } else {
-      renderCart();
+      window.renderCart();
     }
   };
 
@@ -2619,10 +2873,11 @@
         else state.lastComputedFood = null;
         if (input) input.value = `https://maps.google.com/?q=${lat},${lng}`;
         if (mode === "ojek") {
-          updateOjekEstimate();
+          window.updateOjekEstimate();
+          initOrRefreshDirectBookingMap();
           renderTripMonitor();
         } else {
-          renderCart();
+          window.renderCart();
         }
       },
       () => {
@@ -2694,19 +2949,21 @@
     if (parsed) {
       state.gpsCoords[inputId] = parsed;
       if (mode === "ojek") {
-        updateOjekEstimate();
+        window.updateOjekEstimate();
+        initOrRefreshDirectBookingMap();
         renderTripMonitor();
       } else {
-        renderCart();
+        window.renderCart();
       }
       return;
     }
     state.gpsCoords[inputId] = null;
     if (mode === "ojek") {
-      updateOjekEstimate();
+      window.updateOjekEstimate();
+      initOrRefreshDirectBookingMap();
       renderTripMonitor();
     } else {
-      renderCart();
+      window.renderCart();
     }
 
     clearTimeout(locationDebounceTimers[inputId]);
@@ -2716,10 +2973,11 @@
         if (resolved && (document.getElementById(inputId)?.value || "").trim() === val.trim()) {
           state.gpsCoords[inputId] = resolved;
           if (mode === "ojek") {
-            updateOjekEstimate();
+            window.updateOjekEstimate();
+            initOrRefreshDirectBookingMap();
             renderTripMonitor();
           } else {
-            renderCart();
+            window.renderCart();
           }
         }
       }, 850);
@@ -2731,6 +2989,7 @@
     const cPick = state.gpsCoords.pickupLoc;
     const cDrop = state.gpsCoords.dropoffLoc;
     const cfg = getCityFareConfig(state.activeCity);
+    const directEstEl = document.getElementById("directMapEstSummary");
 
     const applyVehicleMultiplier = (baseAmount, svcName) => {
       let amt = Number(baseAmount) || 0;
@@ -2742,6 +3001,7 @@
     if (!cPick || !cDrop) {
       const defaultKm = Number(cfg.cityRadiusKm) || 3;
       const baseFare = applyVehicleMultiplier(cfg.cityFare || 8000, service);
+      if (directEstEl) directEstEl.textContent = `Tarif dasar ≤${defaultKm} km • Rp ${baseFare.toLocaleString("id-ID")}`;
       return { km: defaultKm, fare: baseFare, hasExactMaps: false };
     }
 
@@ -2750,11 +3010,13 @@
       const cachedKm = routeDistanceCache[pairKey];
       const cachedFare = applyVehicleMultiplier(calculateFareByDistance(cachedKm, state.activeCity), service);
       state.lastComputedOjek = { key: pairKey, km: cachedKm, fare: cachedFare };
+      if (directEstEl) directEstEl.textContent = `${cachedKm} km • Rp ${cachedFare.toLocaleString("id-ID")}`;
       return { km: cachedKm, fare: cachedFare, hasExactMaps: true };
     }
 
     const straightEstKm = Math.max(1.0, Number((calcStraightKm(cPick, cDrop) * 1.35).toFixed(1)));
     const immediateFare = applyVehicleMultiplier(calculateFareByDistance(straightEstKm, state.activeCity), service);
+    if (directEstEl) directEstEl.textContent = `±${straightEstKm} km • Rp ${immediateFare.toLocaleString("id-ID")}`;
 
     fetchRoadRouteKm(cPick, cDrop).then((roadKm) => {
       if (!roadKm) return;
@@ -2767,6 +3029,7 @@
       const curService = document.getElementById("serviceType")?.value || "Ojek Motor";
       const roadFare = applyVehicleMultiplier(calculateFareByDistance(roadKm, state.activeCity), curService);
       state.lastComputedOjek = { key: pairKey, km: roadKm, fare: roadFare };
+      if (directEstEl) directEstEl.textContent = `${roadKm} km • Rp ${roadFare.toLocaleString("id-ID")}`;
       renderTripMonitor();
     });
 
@@ -2878,7 +3141,7 @@
 
     const payMethod = document.getElementById("ojekPaymentMethod").value;
     const note = document.getElementById("ojekNote").value.trim();
-    const est = updateOjekEstimate();
+    const est = window.updateOjekEstimate();
     const cityCenter = CITY_COORDS[state.activeCity] || { lat: -5.5469, lng: 119.9498 };
     const pickPt = state.gpsCoords.pickupLoc || cityCenter;
 
@@ -2942,7 +3205,7 @@
       }).filter(d => d.name && d.name.toLowerCase() !== "nama lenkap / panggilan");
 
       renderShopChips();
-      renderMenus();
+      window.renderMenus();
       if (state.isAdmin) renderSheetApplicants();
     } catch (e) {}
   };
@@ -2996,7 +3259,7 @@
     renderAll();
     try {
       await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify({ pin: ADMIN_SHEET_PIN, row: sheetRow, status: "Siap" }) });
-      await loadGoogleSheetsData();
+      await window.loadGoogleSheetsData();
     } catch (e) {}
   };
 
@@ -3004,7 +3267,7 @@
     if (!confirm("Tolak pendaftar ini?")) return;
     try {
       await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify({ pin: ADMIN_SHEET_PIN, row: sheetRow, status: "Ditolak" }) });
-      await loadGoogleSheetsData();
+      await window.loadGoogleSheetsData();
     } catch (e) {}
   };
 
@@ -3014,7 +3277,13 @@
     const fleetCategory = opt?.dataset?.fleet || getFleetCategoryFromService(val);
     const bannerLabel = document.getElementById("activeServiceBannerLabel");
     if (bannerLabel) {
-      bannerLabel.textContent = opt ? opt.textContent : val;
+      const labelMap = {
+        "Ojek Motor": "🛵 Ojek Motor (amanahBike)",
+        "Kurir / Titip Beli": "📦 Kurir / Titip Beli (amanahSend)",
+        "Mobil Minibus / Carter": "🚗 Mobil Minibus (amanahCar)",
+        "Mobil Pick Up Angkut": "🛻 Mobil Pick Up (amanahPickup)"
+      };
+      bannerLabel.textContent = labelMap[val] || val;
     }
 
     const currentDrv = state.drivers.find(d => d.id === state.selectedDriverId);
@@ -3034,7 +3303,7 @@
       state.lastComputedOjek.fare = updatedFare;
     }
     renderDrivers();
-    updateOjekEstimate();
+    window.updateOjekEstimate();
     renderTripMonitor();
   };
 
@@ -3046,7 +3315,7 @@
       syncServiceDropdownToFleet(fleetCode);
     }
     renderDrivers();
-    updateOjekEstimate();
+    window.updateOjekEstimate();
     renderTripMonitor();
   };
 
@@ -3067,7 +3336,7 @@
       state.selectedDriverId = drv.id;
       syncServiceDropdownToFleet(veh.category);
       renderDrivers();
-      updateOjekEstimate();
+      window.updateOjekEstimate();
       renderTripMonitor();
     };
 
@@ -3111,6 +3380,7 @@
     const secPickupEl = document.getElementById("fleetSectionPickup");
     const selectEl = document.getElementById("foodDriverSelect");
     const foodCountEl = document.getElementById("cityFoodCountLabel");
+    const selSummaryEl = document.getElementById("selectedDriverSummaryLabel");
     const prevFoodDriver = selectEl ? selectEl.value : "";
 
     if (listBikeEl) listBikeEl.innerHTML = "";
@@ -3132,6 +3402,13 @@
       }
     } else if (readyDrivers.length > 0) {
       state.selectedDriverId = readyDrivers[0].id;
+    }
+
+    const activeSelectedObj = readyDrivers.find(d => d.id === state.selectedDriverId);
+    if (selSummaryEl) {
+      selSummaryEl.textContent = activeSelectedObj
+        ? `Dipilih: ${activeSelectedObj.name}`
+        : "Belum ada driver siap";
     }
 
     const sortedCityDrivers = cityDrivers.slice().sort((a, b) => {
@@ -3345,7 +3622,7 @@
       return;
     }
     setDriverSessionVerified(matched);
-    renderHistorySection();
+    window.renderHistorySection();
   };
 
   async function syncDriverStatusIfAdmin(drvIdx, payload) {
@@ -3578,8 +3855,8 @@
     const next = cur + delta;
     if (next <= 0) delete state.cart[menuId];
     else state.cart[menuId] = next;
-    renderMenus();
-    renderCart();
+    window.renderMenus();
+    window.renderCart();
   };
 
   window.renderCart = function() {
@@ -3732,7 +4009,7 @@
 
   window.onShopDropdownChange = function(shopVal) {
     state.selectedShop = shopVal || "ALL";
-    renderMenus();
+    window.renderMenus();
   };
 
   window.renderMenus = function() {
@@ -3838,7 +4115,7 @@
     state.orders = (state.orders || []).filter(o => String(o.id || "") !== String(orderId || ""));
     remove(ref(db, `amanah_grab_data/orders/${orderDbKey}`))
       .then(() => {
-        renderHistorySection();
+        window.renderHistorySection();
       })
       .catch((err) => {
         alert("Gagal menghapus riwayat di Firebase: " + (err?.message || err));
@@ -3857,7 +4134,7 @@
     state.orders = [];
     set(ref(db, "amanah_grab_data/orders"), {})
       .then(() => {
-        renderHistorySection();
+        window.renderHistorySection();
         alert("Semua riwayat pengantaran berhasil dihapus.");
       })
       .catch((err) => {
@@ -3982,12 +4259,12 @@
     renderVisitorStats();
     renderDrivers();
     renderShopChips();
-    renderMenus();
-    renderCart();
-    updateOjekEstimate();
+    window.renderMenus();
+    window.renderCart();
+    window.updateOjekEstimate();
     renderTripMonitor();
     renderCustomerOrderHistory();
-    renderHistorySection();
+    window.renderHistorySection();
     if (state.isAdmin) {
       renderAdminDriverList();
       renderAdminMenuList();
@@ -4150,7 +4427,7 @@
       optNew.textContent = "+ Tambah Kota Baru...";
       fCity.appendChild(optNew);
       if (!preserveFareInputs && !state.fareDirty) {
-        loadAdminFareInputs({ keepStatus: true });
+        window.loadAdminFareInputs({ keepStatus: true });
       }
     }
   }
@@ -4252,8 +4529,8 @@
       if (newCityBox) newCityBox.style.display = "none";
       if (city === state.activeCity) {
         syncCityFareStrip(city);
-        updateOjekEstimate();
-        renderCart();
+        window.updateOjekEstimate();
+        window.renderCart();
       }
       setTarifStatus(
         `✅ Berhasil terganti [${formatNowTime()}] — Tarif ${city}: Rp ${updated.cityFare.toLocaleString("id-ID")} / ${updated.cityRadiusKm} km (+Rp ${updated.extraPerKm.toLocaleString("id-ID")}/km).`,
@@ -4278,21 +4555,21 @@
     state.activeTab = tabName;
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-    document.getElementById("tab-" + tabName).classList.add("active");
-    if (btn) btn.classList.add("active");
-    if (tabName === "kuliner") {
-      setActiveSuperTile("FOOD_KULINER");
-    } else if (tabName === "ojek") {
-      const curSvc = document.getElementById("serviceType")?.value || "Ojek Motor";
-      if (curSvc.includes("Pick Up")) setActiveSuperTile("PICKUP_ANGKUT");
-      else if (curSvc.includes("Minibus")) setActiveSuperTile("CAR_MINIBUS");
-      else if (curSvc.includes("Kurir")) setActiveSuperTile("SEND_KURIR");
-      else setActiveSuperTile("BIKE_OJEK");
+    const targetSec = document.getElementById("tab-" + tabName);
+    if (targetSec) targetSec.classList.add("active");
+
+    const navTarget = (tabName === "ojek" || tabName === "kuliner") ? "home" : tabName;
+    const targetNav = btn || document.querySelector(`.nav-btn[data-nav="${navTarget}"]`);
+    if (targetNav) targetNav.classList.add("active");
+
+    if (tabName === "ojek") {
       setTimeout(() => {
+        initOrRefreshDirectBookingMap();
         if (monitorMap) monitorMap.invalidateSize();
         renderTripMonitor();
-      }, 150);
+      }, 120);
     }
+
     const floatingBar = document.getElementById("floatingCartBar");
     if (floatingBar) {
       if (tabName === "kuliner" && Object.keys(state.cart).length > 0) floatingBar.classList.add("show");
@@ -4350,7 +4627,7 @@
     if (emailLabel && u?.email) {
       emailLabel.textContent = `Masuk sebagai ${u.email}`;
     }
-    renderHistorySection();
+    window.renderHistorySection();
     if (state.isAdmin) {
       setLoginFeedback("");
       renderVisitorStats();
@@ -4457,86 +4734,94 @@
       state.fareConfig = { ...defaultFareByCity, ...(v.fareConfig || {}), ...localFare };
     }
 
-    if (document.getElementById("openHourInput")) document.getElementById("openHourInput").value = state.operatingHours.openHour ?? 6;
-    if (document.getElementById("closeHourInput")) document.getElementById("closeHourInput").value = state.operatingHours.closeHour ?? 24;
-    if (document.getElementById("forceCloseSelect")) document.getElementById("forceCloseSelect").value = state.operatingHours.forceClosed ? "closed" : "auto";
-    if (document.getElementById("danaNumberInput")) document.getElementById("danaNumberInput").value = state.paymentConfig.danaNumber || "";
-    if (document.getElementById("danaNameInput")) document.getElementById("danaNameInput").value = state.paymentConfig.danaName || "";
-    if (document.getElementById("bankAccountInput")) document.getElementById("bankAccountInput").value = state.paymentConfig.bankAccount || "";
-    if (document.getElementById("bankHolderInput")) document.getElementById("bankHolderInput").value = state.paymentConfig.bankHolder || "";
+    document.getElementById("openHourInput").value = state.operatingHours.openHour;
+    document.getElementById("closeHourInput").value = state.operatingHours.closeHour;
+    document.getElementById("forceCloseSelect").value = state.operatingHours.forceClosed ? "closed" : "auto";
+    document.getElementById("danaNumberInput").value = state.paymentConfig.danaNumber || "";
+    document.getElementById("danaNameInput").value = state.paymentConfig.danaName || "";
+    document.getElementById("bankAccountInput").value = state.paymentConfig.bankAccount || "";
+    document.getElementById("bankHolderInput").value = state.paymentConfig.bankHolder || "";
 
     renderAll({ preserveFareInputs: state.fareDirty });
-  }, () => {
-    refreshLiveStatusIndicator();
+  }, (err) => {
+    console.warn("Firebase read fallback:", err?.message || err);
+    if (state.drivers.length === 0) state.drivers = loadCachedDriversLocal();
+    renderAll({ preserveFareInputs: state.fareDirty });
   });
 
   setInterval(() => {
+    let anyExpired = false;
+    const now = Date.now();
+    state.drivers.forEach((d, idx) => {
+      if (d.busy && Number(d.busyUntil || 0) > 0 && Number(d.busyUntil) <= now) {
+        d.busy = false;
+        d.busyUntil = 0;
+        anyExpired = true;
+        update(ref(db, `amanah_grab_data/drivers/${idx}`), { busy: false, busyUntil: 0 }).catch(() => {});
+      }
+    });
+    if (anyExpired) saveCachedDriversLocal(state.drivers);
     renderDrivers();
-    updateOjekEstimate();
-    renderTripMonitor();
-    renderCustomerOrderHistory();
     if (state.isAdmin) renderAdminDriverList();
-  }, 30000);
+    applyOperatingHoursUI();
+  }, 15000);
 
-  refreshLiveStatusIndicator();
-  initCitySelector();
-  renderAll();
   recordSiteVisitOncePerSession();
-  loadGoogleSheetsData();
+  renderAll();
+  window.loadGoogleSheetsData();
   detectUserCityAutomatically();
 </script>
 
-<!-- Direct Google Maps Pop-up Modal -->
-<div class="map-picker-modal" id="mapPinModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+<!-- Modal Pencarian Lokasi Maps -->
+<div class="map-picker-modal" id="mapPinModal" onclick="if(event.target===this) closeMapPinModal()">
   <div class="map-picker-box">
     <div class="map-picker-header">
-      <h3 id="mapModalTitle">🗺️ Tandai & Pilih Titik di Peta</h3>
+      <h3 id="mapModalTitle">🗺️ Cari & Tandai Lokasi</h3>
       <button type="button" class="map-close-btn" onclick="closeMapPinModal()">✕ Tutup</button>
     </div>
-    <p style="font-size:11px; color:var(--muted); margin-bottom:7px; line-height:1.35;">
-      <strong>Ketuk / klik langsung pada peta</strong> untuk menandai titik, cari nama lokasi, atau salin link/koordinat dari aplikasi <strong>Google Maps</strong> lalu tempel di sini.
-    </p>
+
     <div class="map-search-row">
-      <input type="text" id="mapSearchQuery" placeholder="Cari tempat atau tempel link / koordinat Google Maps..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
-      <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">Cari</button>
+      <input type="text" id="mapSearchQuery" placeholder="Cari jalan, desa, toko, atau paste koordinat..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
+      <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">🔍 Cari</button>
     </div>
-    <div class="map-canvas-wrap" id="mapCanvasBox" style="height:230px;">
-      <div class="map-layer-bar" role="group" aria-label="Tampilan Peta">
+
+    <div class="map-canvas-wrap">
+      <div class="map-layer-bar" role="group" aria-label="Mode Tampilan Peta">
         <button type="button" class="map-layer-btn active" data-layer="street" onclick="switchRealisticMapLayer('street')">🗺️ Jalan</button>
-        <button type="button" class="map-layer-btn" data-layer="satellite" onclick="switchRealisticMapLayer('satellite')">🛰️ Satelit HD</button>
+        <button type="button" class="map-layer-btn" data-layer="satellite" onclick="switchRealisticMapLayer('satellite')">🛰️ Satelit</button>
         <button type="button" class="map-layer-btn" data-layer="terrain" onclick="switchRealisticMapLayer('terrain')">⛰️ Medan</button>
       </div>
-      <button type="button" class="map-locate-btn" title="Pusatkan ke GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
-      <div id="googlePickerMap" style="width:100%; height:100%; z-index:1;"></div>
+      <button type="button" class="map-locate-btn" title="Lokasi GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
+      <div id="googlePickerMap" style="width:100%; height:100%;"></div>
     </div>
-    <p style="font-size:10.5px; color:#047857; font-weight:700; margin-top:5px;">
-      👆 Klik / ketuk langsung pada peta atau geser pin untuk memilih titik, lalu tekan tombol hijau di bawah.
-    </p>
-    <div class="coord-grid">
-      <div class="form-group" style="margin-bottom:0;">
-        <label for="mapLatInput">Latitude (Lintang)</label>
-        <input type="text" id="mapLatInput" oninput="previewMapFromInputs()" />
-      </div>
-      <div class="form-group" style="margin-bottom:0;">
-        <label for="mapLngInput">Longitude (Bujur)</label>
-        <input type="text" id="mapLngInput" oninput="previewMapFromInputs()" />
-      </div>
-    </div>
-    <div class="form-group" style="margin-top:6px; margin-bottom:0;">
-      <label for="mapLabelInput">Nama Tempat / Patokan (Terisi otomatis / bisa diedit)</label>
-      <input type="text" id="mapLabelInput" placeholder="Contoh: Pasar Sentral / Rumah Daeng Budi" />
-    </div>
-    <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px;">
-      <a id="mapExternalLink" class="gmaps-app-link-btn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
-        Buka di Aplikasi Google Maps ↗
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:7px;">
+      <span id="mapPreviewStatus" style="font-size:10px; color:var(--muted); font-weight:700;">Ketuk peta atau geser pin untuk menandai lokasi.</span>
+      <a id="mapExternalLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="gmaps-app-link-btn">
+        🧭 Google Maps ↗
       </a>
-      <span id="mapPreviewStatus" style="color:var(--muted); font-weight:600; text-align:right;"></span>
     </div>
+
+    <div class="coord-grid">
+      <div>
+        <label>Latitude</label>
+        <input type="text" id="mapLatInput" placeholder="-5.546900" oninput="previewMapFromInputs()" />
+      </div>
+      <div>
+        <label>Longitude</label>
+        <input type="text" id="mapLngInput" placeholder="119.949800" oninput="previewMapFromInputs()" />
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top:6px; margin-bottom:0;">
+      <label>Patokan / Nama Tempat (Opsional)</label>
+      <input type="text" id="mapLabelInput" placeholder="Contoh: Depan Masjid / Rumah Cat Hijau..." />
+    </div>
+
     <div class="map-actions-row">
-      <button type="button" class="btn btn-primary" onclick="confirmMapPinLocation()">✅ Pilih Titik Ini</button>
+      <button type="button" class="btn btn-primary" onclick="confirmMapPinLocation()">✅ Gunakan Lokasi Ini</button>
     </div>
   </div>
 </div>
-
 </body>
-  </html>
+    </html>
