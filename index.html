@@ -91,113 +91,132 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 72px; -webkit-tap-highlight-color: transparent; }
 
-    /* Top App Bar ala Super-App */
+    /* Top App Bar dengan Logo Hijau-Emas Terpadu */
     header.app-topbar {
-      background: #ffffff;
-      padding: 10px 12px 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fdf9 100%);
+      padding: 10px 12px 9px;
       position: sticky;
       top: 0;
       z-index: 990;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1.5px solid #dcfce7;
+      box-shadow: 0 2px 10px rgba(0, 136, 15, 0.06);
     }
     .topbar-inner {
       max-width: 540px; margin: 0 auto;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .brand-logo-wrap { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .brand-logo-wrap { display: flex; align-items: center; gap: 9px; cursor: pointer; }
     .brand-pill-icon {
-      width: 34px; height: 34px; border-radius: 11px;
-      background: linear-gradient(135deg, #00b815, #00880f);
-      color: #fff; display: flex; align-items: center; justify-content: center;
-      font-size: 19px; box-shadow: 0 3px 8px rgba(0, 170, 19, 0.25);
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #04391c 0%, #00880f 65%, #00b815 100%);
+      color: #fef08a; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 136, 15, 0.28);
+      border: 1.5px solid #facc15;
+      flex-shrink: 0;
     }
     .brand-title-text {
-      font-size: 19px; font-weight: 900; color: #009e12; letter-spacing: -0.5px; line-height: 1;
+      font-size: 19.5px; font-weight: 900; color: #009e12; letter-spacing: -0.5px; line-height: 1.05;
+    }
+    .brand-title-text span {
+      color: #064e3b; font-weight: 900;
+    }
+    .brand-sub-text {
+      font-size: 9px; color: #047857; font-weight: 800; letter-spacing: 0.1px;
     }
     .topbar-right { display: flex; align-items: center; gap: 6px; }
     .city-pill-select {
-      background: #f0fdf4; color: #065f46; border: 1.5px solid #bbf7d0;
+      background: #f0fdf4; color: #065f46; border: 1.5px solid #86efac;
       padding: 5px 10px; border-radius: 999px; font-weight: 800; font-size: 11.5px;
       cursor: pointer; outline: none;
     }
     .sync-badge {
-      font-size: 10px; font-weight: 800; background: #f8fafc; color: #065f46;
-      border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 800; background: #f0fdf4; color: #065f46;
+      border: 1px solid #bbf7d0; padding: 4px 8px; border-radius: 999px;
       display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
     .dot-live.connected { background: #16a34a; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25); }
     .dot-live.fallback { background: #16a34a; }
 
-    /* Hero Banner dengan Latar Belakang Ka'bah Malam Hari & Lampu Menyala */
+    /* Hero Banner Utama dengan Tampilan Ka'bah Besar di Depan (Persis Video) */
     .hero-super-banner {
       background-color: #03150a;
       background-image:
-        linear-gradient(115deg, rgba(2, 24, 12, 0.85) 0%, rgba(5, 46, 22, 0.65) 55%, rgba(10, 15, 28, 0.55) 100%),
-        url('https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=80');
+        linear-gradient(125deg, rgba(2, 22, 11, 0.88) 0%, rgba(5, 46, 22, 0.62) 52%, rgba(2, 12, 6, 0.45) 100%),
+        url('https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=85');
       background-size: cover;
-      background-position: center 45%;
-      border-radius: 18px;
-      padding: 16px 15px;
+      background-position: right center;
+      border-radius: 20px;
+      padding: 15px 14px;
       color: #fff;
       position: relative;
       overflow: hidden;
       margin-bottom: 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(250, 204, 21, 0.15);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), 0 0 20px rgba(250, 204, 21, 0.18);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border: 1.5px solid rgba(250, 204, 21, 0.72);
     }
     .hero-super-banner::after {
       content: "";
       position: absolute;
-      right: -15px;
-      top: -15px;
-      width: 145px;
-      height: 145px;
+      right: -12px;
+      top: -12px;
+      width: 165px;
+      height: 165px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(253, 224, 71, 0.32) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.35) 0%, transparent 70%);
       pointer-events: none;
     }
-    .hero-banner-copy { position: relative; z-index: 2; flex: 1; }
+    .hero-banner-copy { position: relative; z-index: 2; flex: 1; min-width: 0; }
+    .hero-banner-kicker {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 9.5px; font-weight: 800; color: #fef08a;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(253, 224, 71, 0.5);
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 5px;
+    }
     .hero-banner-copy h2 {
-      font-size: 17px; font-weight: 900; line-height: 1.15; letter-spacing: -0.2px;
+      font-size: 17.5px; font-weight: 900; line-height: 1.15; letter-spacing: -0.2px;
       text-transform: uppercase;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     }
     .hero-banner-copy p {
       font-size: 11px; opacity: 0.96; margin-top: 4px; line-height: 1.3;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
     .hero-banner-tag {
       display: inline-block; margin-top: 8px;
       font-size: 10px; font-weight: 800; color: #fef08a;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.6);
       border: 1px solid rgba(253, 224, 71, 0.45);
       padding: 3px 9px; border-radius: 999px;
       backdrop-filter: blur(4px);
     }
-    .hero-banner-visual {
+    .hero-kaaba-showcase {
       position: relative; z-index: 2;
-      width: 74px; height: 74px; border-radius: 20px;
-      background: radial-gradient(circle at center, rgba(253, 224, 71, 0.28) 0%, rgba(3, 18, 10, 0.72) 75%);
-      backdrop-filter: blur(4px);
-      border: 1.5px solid rgba(253, 224, 71, 0.7);
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.42), inset 0 0 12px rgba(253, 224, 71, 0.25);
+      width: 96px; height: 96px; border-radius: 22px;
+      background: linear-gradient(145deg, rgba(6, 36, 18, 0.85), rgba(2, 16, 8, 0.95));
+      border: 2px solid #facc15;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.45), inset 0 0 14px rgba(253, 224, 71, 0.28);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      flex-shrink: 0; font-size: 34px;
-      text-shadow: 0 0 12px rgba(253, 224, 71, 0.9);
+      flex-shrink: 0; overflow: hidden; padding: 4px;
     }
-    .hero-banner-visual span {
-      font-size: 9px; font-weight: 800; margin-top: 2px; color: #fef08a;
-      text-shadow: 0 0 6px rgba(250, 204, 21, 0.7);
+    .hero-kaaba-showcase svg {
+      width: 66px; height: 66px;
+      filter: drop-shadow(0 3px 8px rgba(250, 204, 21, 0.45));
+    }
+    .hero-kaaba-showcase span {
+      font-size: 8.5px; font-weight: 900; margin-top: 2px; color: #fef08a;
+      letter-spacing: 0.3px; text-transform: uppercase;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
     }
 
     /* Bar Info Tarif Hijau Melengkung */
     .fare-pill-bar {
-      background: linear-gradient(90deg, #009914 0%, #00b318 100%);
+      background: linear-gradient(90deg, #00880f 0%, #00b318 100%);
       border-radius: 14px;
       padding: 9px 12px;
       color: #fff;
@@ -206,7 +225,8 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 10px;
-      box-shadow: 0 5px 14px rgba(0, 160, 20, 0.2);
+      box-shadow: 0 5px 14px rgba(0, 160, 20, 0.22);
+      border: 1px solid rgba(254, 240, 138, 0.4);
     }
     .fare-pill-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .fare-coin-icon {
@@ -214,77 +234,85 @@
       background: #facc15; color: #713f12;
       display: flex; align-items: center; justify-content: center;
       font-size: 13px; font-weight: 900; flex-shrink: 0;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.18);
     }
     .fare-pill-text { font-size: 11.5px; font-weight: 800; line-height: 1.2; }
-    .fare-pill-sub { font-size: 9.5px; opacity: 0.92; font-weight: 600; }
+    .fare-pill-sub { font-size: 9.5px; opacity: 0.94; font-weight: 600; }
     .fare-pill-status {
-      background: rgba(255,255,255,0.18); color: #fff;
+      background: rgba(255,255,255,0.2); color: #fff;
       padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800;
       white-space: nowrap;
     }
 
-    /* Latar Ka'bah Malam Hari di Belakang Grid Menu / Layanan */
+    /* Grid Menu Utama dengan Latar Ka'bah Malam Hari & Kartu Layanan Tegas */
     .service-grid-wrap {
       background-color: #03150a;
       background-image:
-        linear-gradient(180deg, rgba(2, 24, 12, 0.82) 0%, rgba(5, 46, 22, 0.76) 60%, rgba(10, 15, 28, 0.86) 100%),
-        url('https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=80');
+        linear-gradient(180deg, rgba(2, 24, 12, 0.84) 0%, rgba(5, 46, 22, 0.78) 60%, rgba(10, 15, 28, 0.88) 100%),
+        url('https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=85');
       background-size: cover;
       background-position: center;
       border-radius: 20px;
       padding: 12px;
       margin-bottom: 10px;
-      border: 1.5px solid rgba(250, 204, 21, 0.55);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), 0 0 16px rgba(250, 204, 21, 0.14);
+      border: 1.5px solid rgba(250, 204, 21, 0.6);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), 0 0 16px rgba(250, 204, 21, 0.16);
       position: relative;
       overflow: hidden;
     }
     .service-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 9px;
       position: relative;
       z-index: 2;
     }
     .svc-tile {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center;
-      background: rgba(255, 255, 255, 0.93);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(4px);
-      border: 1.5px solid rgba(254, 240, 138, 0.45);
-      border-radius: 18px;
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border-radius: 17px;
       cursor: pointer;
-      padding: 11px 6px 10px;
+      padding: 10px 5px 9px;
       transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     }
     .svc-tile:active { transform: scale(0.95); }
     .svc-tile:hover {
       border-color: #facc15;
-      background: rgba(240, 253, 244, 0.97);
-      box-shadow: 0 4px 12px rgba(0, 170, 19, 0.18);
+      background: #f0fdf4;
+      box-shadow: 0 6px 14px rgba(0, 170, 19, 0.25);
     }
     .svc-icon-box {
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
       background: #dff6e3;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 44px;
+      font-size: 38px;
       line-height: 1;
       position: relative;
-      border: 2px solid rgba(255,255,255,0.85);
-      box-shadow: 0 4px 10px rgba(0, 170, 19, 0.12);
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 170, 19, 0.16);
     }
     .svc-tile-label {
-      margin-top: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #1e293b;
+      margin-top: 7px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #0f172a;
       line-height: 1.15;
       letter-spacing: -0.2px;
+    }
+    .svc-tile-sub {
+      margin-top: 2px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #047857;
+      line-height: 1.1;
     }
     .svc-mini-badge {
       position: absolute;
@@ -292,12 +320,12 @@
       right: -5px;
       background: #00aa13;
       color: #fff;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6.5px;
       border-radius: 999px;
       border: 2px solid #fff;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.16);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.18);
     }
 
     /* Header Halaman Pemesanan Rute (Langkah ke-2) */
@@ -682,14 +710,22 @@
 </head>
 <body>
 
-<!-- Top Header Bersih -->
+<!-- Top Header dengan Logo Resmi Amanah Grab (Ka'bah Emas-Hijau) -->
 <header class="app-topbar">
   <div class="topbar-inner">
     <div class="brand-logo-wrap" onclick="goToSuperAppHome()">
-      <div class="brand-pill-icon">🛵</div>
+      <div class="brand-pill-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="24" height="24" fill="none">
+          <rect x="14" y="16" width="36" height="36" rx="4" fill="#090d16" stroke="#facc15" stroke-width="3"/>
+          <path d="M14 25H50" stroke="#facc15" stroke-width="3.5"/>
+          <path d="M18 31H26M30 31H38M42 31H46" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+          <rect x="33" y="36" width="7" height="12" rx="1" fill="#facc15"/>
+          <path d="M10 52H54" stroke="#86efac" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
       <div>
-        <div class="brand-title-text">amanah<span style="color:#101828; font-weight:800;">grab</span></div>
-        <div style="font-size:9px; color:#667085; font-weight:700;">Ojek • Mobil • Kuliner • Kurir</div>
+        <div class="brand-title-text">amanah<span>grab</span></div>
+        <div class="brand-sub-text">Ojek • Mobil • Kuliner • Kurir</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -713,18 +749,39 @@
   </div>
 
   <!-- =========================================================
-       BERANDA UTAMA (IKON LAYANAN BESAR & PENUH TANPA RUANG KOSONG)
+       BERANDA UTAMA (PERSIS TAMPILAN VIDEO: KA'BAH BESAR DI DEPAN & MENU LENGKAP)
        ========================================================= -->
   <section id="tab-home" class="section active">
-    <!-- Banner Utama Super-App dengan Latar Ka'bah Malam Hari & Lampu Menyala -->
+    <!-- Banner Utama Super-App dengan Tampilan Ka'bah Besar di Depan -->
     <div class="hero-super-banner">
       <div class="hero-banner-copy">
+        <div class="hero-banner-kicker">✨ Amanah & Berkah Multi-Kota</div>
         <h2>BELI MAKAN<br>ANTAR JEMPUT</h2>
-        <p>Sekarang lebih mudah & amanah di <strong id="activeCityLabel">Bantaeng</strong> dan sekitarnya.</p>
+        <p>Layanan lokal cepat & terpercaya di <strong id="activeCityLabel">Bantaeng</strong> dan sekitarnya.</p>
         <span class="hero-banner-tag">🕒 <span id="stripHoursLabel">06.00 – 24.00</span> • 👁️ <span id="headerVisitorCount">0 lihat</span></span>
       </div>
-      <div class="hero-banner-visual">
-        🕋
+      <div class="hero-kaaba-showcase" aria-label="Ikon Ka'bah Amanah Grab">
+        <svg viewBox="0 0 80 80" fill="none">
+          <defs>
+            <linearGradient id="kaabaBody" x1="15" y1="14" x2="65" y2="66" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="55%" stop-color="#090d16"/>
+              <stop offset="100%" stop-color="#020617"/>
+            </linearGradient>
+            <linearGradient id="goldBand" x1="14" y1="24" x2="66" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#facc15"/>
+              <stop offset="100%" stop-color="#eab308"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="40" cy="67" rx="28" ry="5" fill="#facc15" fill-opacity="0.25"/>
+          <rect x="16" y="14" width="48" height="48" rx="5" fill="url(#kaabaBody)" stroke="#facc15" stroke-width="2.5"/>
+          <rect x="16" y="23" width="48" height="5.5" fill="url(#goldBand)"/>
+          <path d="M21 34H31M36 34H46M51 34H59" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+          <path d="M21 40H29M34 40H42" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.85"/>
+          <rect x="44" y="42" width="10" height="16" rx="1.5" fill="url(#goldBand)" stroke="#fef08a" stroke-width="1"/>
+          <path d="M12 62H68" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
         <span>Amanah Lokal</span>
       </div>
     </div>
@@ -750,6 +807,7 @@
             <span class="svc-mini-badge" id="tileBadgeBike">0</span>
           </div>
           <span class="svc-tile-label">amanahBike</span>
+          <span class="svc-tile-sub">Ojek Motor</span>
         </button>
 
         <button type="button" class="svc-tile" data-tile="CAR_MINIBUS" onclick="selectSuperAppTile('CAR_MINIBUS')">
@@ -758,6 +816,7 @@
             <span class="svc-mini-badge" style="background:#1d4ed8;" id="tileBadgeCar">0</span>
           </div>
           <span class="svc-tile-label">amanahCar</span>
+          <span class="svc-tile-sub">Mobil Carter</span>
         </button>
 
         <button type="button" class="svc-tile" data-tile="FOOD_KULINER" onclick="selectSuperAppTile('FOOD_KULINER')">
@@ -765,6 +824,7 @@
             🍜
           </div>
           <span class="svc-tile-label">amanahFood</span>
+          <span class="svc-tile-sub">Kuliner Lokal</span>
         </button>
 
         <button type="button" class="svc-tile" data-tile="SEND_KURIR" onclick="selectSuperAppTile('SEND_KURIR')">
@@ -772,6 +832,7 @@
             📦
           </div>
           <span class="svc-tile-label">amanahSend</span>
+          <span class="svc-tile-sub">Antar Paket</span>
         </button>
 
         <button type="button" class="svc-tile" data-tile="SHOP_TITIP" onclick="selectSuperAppTile('SHOP_TITIP')">
@@ -779,6 +840,7 @@
             🛍️
           </div>
           <span class="svc-tile-label">Titip Beli</span>
+          <span class="svc-tile-sub">Pasar & Toko</span>
         </button>
 
         <button type="button" class="svc-tile" data-tile="PICKUP_ANGKUT" onclick="selectSuperAppTile('PICKUP_ANGKUT')">
@@ -787,6 +849,7 @@
             <span class="svc-mini-badge" style="background:#b45309;" id="tileBadgePickup">0</span>
           </div>
           <span class="svc-tile-label">amanahPickup</span>
+          <span class="svc-tile-sub">Angkut Barang</span>
         </button>
 
         <button type="button" class="svc-tile" data-tile="MITRA_DAFTAR" onclick="selectSuperAppTile('MITRA_DAFTAR')">
@@ -794,6 +857,7 @@
             🤝
           </div>
           <span class="svc-tile-label">Daftar Mitra</span>
+          <span class="svc-tile-sub">Gabung Driver</span>
         </button>
       </div>
     </div>
@@ -4616,297 +4680,267 @@
 
   function saveToCloud(keys) {
     if (!state.isAdmin) return;
-    keys.forEach(k => set(ref(db, `amanah_grab_data/${k}`), state[k]).catch(() => {}));
+    keys.forEach(k => set(ref(db, "amanah_grab_data/" + k), state[k]).catch(e => console.error(e)));
   }
 
-  window.switchTab = function(tabName, btn) {
+  window.switchTab = function(tabName, btnEl) {
     state.activeTab = tabName;
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-    const targetSec = document.getElementById("tab-" + tabName);
-    if (targetSec) targetSec.classList.add("active");
-
-    const navTarget = (tabName === "ojek" || tabName === "kuliner") ? "home" : tabName;
-    const targetNav = btn || document.querySelector(`.nav-btn[data-nav="${navTarget}"]`);
-    if (targetNav) targetNav.classList.add("active");
-
-    if (tabName === "ojek") {
-      setTimeout(() => {
-        initOrRefreshDirectBookingMap();
-        if (monitorMap) monitorMap.invalidateSize();
-        renderTripMonitor();
-      }, 120);
-    }
+    const target = document.getElementById("tab-" + tabName);
+    if (target) target.classList.add("active");
+    const navTarget = btnEl || document.querySelector(`.nav-btn[data-nav="${tabName}"]`);
+    if (navTarget) navTarget.classList.add("active");
 
     const floatingBar = document.getElementById("floatingCartBar");
     if (floatingBar) {
       if (tabName === "kuliner" && Object.keys(state.cart).length > 0) floatingBar.classList.add("show");
       else floatingBar.classList.remove("show");
     }
+
+    if (tabName === "ojek") {
+      setTimeout(() => {
+        initOrRefreshDirectBookingMap();
+        if (monitorMap) monitorMap.invalidateSize();
+      }, 100);
+    }
   };
 
   window.loginAdmin = async function() {
-    const emailEl = document.getElementById("adminEmailInput");
-    const passEl = document.getElementById("adminPassInput");
-    const btnEl = document.getElementById("btnLoginAdmin");
-
-    const email = (emailEl?.value || "").trim();
-    const pass = passEl?.value || "";
-
-    setLoginFeedback("");
-
-    if (!email || !pass) {
-      setLoginFeedback("Silakan isi Email Admin dan Kata Sandi terlebih dahulu.");
-      return;
-    }
-
-    if (btnEl) {
-      btnEl.disabled = true;
-      btnEl.textContent = "Memeriksa akun...";
-    }
-
+    const email = document.getElementById("adminEmailInput").value.trim();
+    const pass = document.getElementById("adminPassInput").value.trim();
+    if (!email || !pass) return setLoginFeedback("Email dan kata sandi wajib diisi.");
     try {
       await signInWithEmailAndPassword(auth, email, pass);
-    } catch (e) {
-      const msg = "Gagal masuk: " + (e.message || e.code || "Periksa email dan kata sandi.");
-      setLoginFeedback(msg);
-    } finally {
-      if (btnEl) {
-        btnEl.disabled = false;
-        btnEl.textContent = "Masuk ke Panel Kelola";
-      }
-    }
+      setLoginFeedback("");
+    } catch (e) { setLoginFeedback("Email atau kata sandi admin salah."); }
   };
 
-  window.logoutAdmin = async function() {
-    setLoginFeedback("");
-    try {
-      await signOut(auth);
-    } catch (e) {
-      alert("Gagal keluar: " + (e.message || e.code || ""));
-    }
-  };
+  window.logoutAdmin = async function() { await signOut(auth); };
 
-  onAuthStateChanged(auth, u => {
-    state.isAdmin = Boolean(u);
+  onAuthStateChanged(auth, (user) => {
+    state.isAdmin = Boolean(user);
     document.getElementById("adminLoginBox").style.display = state.isAdmin ? "none" : "block";
     document.getElementById("adminDashboard").style.display = state.isAdmin ? "block" : "none";
-    const emailLabel = document.getElementById("adminEmailLabel");
-    if (emailLabel && u?.email) {
-      emailLabel.textContent = `Masuk sebagai ${u.email}`;
-    }
-    window.renderHistorySection();
     if (state.isAdmin) {
-      setLoginFeedback("");
-      renderVisitorStats();
-      renderAdminCityDropdowns();
+      document.getElementById("adminEmailLabel").textContent = "Login sebagai: " + user.email;
+      document.getElementById("danaNumberInput").value = state.paymentConfig.danaNumber || "";
+      document.getElementById("danaNameInput").value = state.paymentConfig.danaName || "";
+      document.getElementById("bankAccountInput").value = state.paymentConfig.bankAccount || "";
+      document.getElementById("bankHolderInput").value = state.paymentConfig.bankHolder || "";
+      document.getElementById("openHourInput").value = state.operatingHours.openHour ?? 6;
+      document.getElementById("closeHourInput").value = state.operatingHours.closeHour ?? 24;
+      document.getElementById("forceCloseSelect").value = state.operatingHours.forceClosed ? "closed" : "auto";
+      const gKeyInp = document.getElementById("googleMapsApiKeyInput");
+      if (gKeyInp) gKeyInp.value = state.googleMapsApiKey || "";
+      renderAll();
       renderSheetApplicants();
-      renderAdminDriverList();
-      renderAdminMenuList();
     }
   });
 
   onValue(connectedRef, (snap) => {
-    state.socketConnected = snap.val() === true;
+    state.socketConnected = Boolean(snap.val());
     refreshLiveStatusIndicator();
   });
 
   onValue(driverLocationsRef, (snap) => {
-    const val = snap.val();
-    state.driverLocations = (val && typeof val === "object") ? val : {};
+    const raw = snap.val();
+    state.driverLocations = raw && typeof raw === "object" ? raw : {};
     renderTripMonitor();
     renderCustomerOrderHistory();
-  });
+  }, () => {});
 
   onValue(analyticsRef, (snap) => {
-    const val = snap.val();
-    if (val && typeof val === "object") {
+    const raw = snap.val();
+    if (raw && typeof raw === "object") {
       state.analytics = {
-        totalViews: Number(val.totalViews || 0),
-        todayDate: String(val.todayDate || ""),
-        todayViews: Number(val.todayViews || 0)
+        totalViews: Number(raw.totalViews) || 0,
+        todayDate: String(raw.todayDate || ""),
+        todayViews: Number(raw.todayViews) || 0
       };
       renderVisitorStats();
     }
-  });
+  }, () => {});
 
   onValue(appDataRef, (snap) => {
+    const data = snap.val();
     state.cloudLoaded = true;
-    refreshLiveStatusIndicator();
-
-    const v = snap.val();
-    if (!v) {
-      renderAll({ preserveFareInputs: state.fareDirty });
+    if (!data) {
+      refreshLiveStatusIndicator();
+      renderAll({ preserveFareInputs: true });
       return;
     }
 
-    let localFare = {};
-    try {
-      localFare = JSON.parse(localStorage.getItem("amanah_grab_fare_config_v1") || "{}") || {};
-    } catch (e) {}
+    const incomingDrivers = parseDriversCollection(data.drivers);
+    const driverCities = incomingDrivers.map(d => d.city).filter(Boolean);
+    const fareCities = data.fareConfig && typeof data.fareConfig === "object"
+      ? Object.keys(data.fareConfig)
+      : [];
+    state.cities = mergeCitiesList(defaultData.cities, state.cities, data.cities, driverCities, fareCities, [state.activeCity]);
 
-    const cloudCities = Array.isArray(v.cities)
-      ? v.cities
-      : (v.cities && typeof v.cities === "object" ? Object.values(v.cities) : []);
-    const fareCities = [
-      ...Object.keys(v.fareConfig && typeof v.fareConfig === "object" ? v.fareConfig : {}),
-      ...Object.keys(localFare)
-    ].filter(k => k && !k.startsWith("cityFare") && !k.startsWith("cityRadius") && !k.startsWith("extraPerKm"));
-
-    state.cities = mergeCitiesList(defaultData.cities, cloudCities, fareCities, [state.activeCity]);
-
-    const parsedDrivers = parseDriversCollection(v.drivers);
-    if (parsedDrivers.length > 0) {
-      state.drivers = parsedDrivers;
-      saveCachedDriversLocal(parsedDrivers);
-    } else if (v.drivers === null || v.drivers === undefined) {
-      const cachedFallback = loadCachedDriversLocal();
-      if (cachedFallback.length > 0 && state.drivers.length === 0) {
-        state.drivers = cachedFallback;
-      }
+    if (incomingDrivers.length > 0) {
+      state.drivers = incomingDrivers.map((d) => {
+        const st = getDriverDeliveryStatus(d);
+        if (!st.isDelivering && d.busy) {
+          return { ...d, busy: false, busyUntil: 0 };
+        }
+        return d;
+      });
+      saveCachedDriversLocal(state.drivers);
     }
 
-    if (Array.isArray(v.menus)) {
-      state.menus = v.menus;
-    } else if (v.menus && typeof v.menus === "object") {
-      state.menus = Object.values(v.menus).filter(Boolean);
+    if (data.driverLocations && typeof data.driverLocations === "object") {
+      state.driverLocations = data.driverLocations;
     }
 
-    const mergedFare = { ...defaultFareByCity };
-    if (v.fareConfig && typeof v.fareConfig === "object") {
-      if (typeof v.fareConfig.cityFare === "number") {
-        mergedFare[state.activeCity] = {
-          cityFare: v.fareConfig.cityFare,
-          cityRadiusKm: v.fareConfig.cityRadiusKm ?? 3,
-          extraPerKm: v.fareConfig.extraPerKm ?? 2000
-        };
-      }
-      Object.entries(v.fareConfig).forEach(([k, val]) => {
+    if (data.analytics && typeof data.analytics === "object") {
+      state.analytics = {
+        totalViews: Number(data.analytics.totalViews) || 0,
+        todayDate: String(data.analytics.todayDate || ""),
+        todayViews: Number(data.analytics.todayViews) || 0
+      };
+    }
+
+    if (Array.isArray(data.menus)) state.menus = data.menus.filter(Boolean);
+    else if (data.menus && typeof data.menus === "object") state.menus = Object.values(data.menus).filter(Boolean);
+
+    if (data.fareConfig && typeof data.fareConfig === "object") {
+      let localMap = {};
+      try {
+        localMap = JSON.parse(localStorage.getItem("amanah_grab_fare_config_v1") || "{}") || {};
+      } catch (e) {}
+      const mergedFares = { ...defaultFareByCity };
+      Object.entries(data.fareConfig).forEach(([k, val]) => {
         if (val && typeof val === "object") {
-          const cleanName = val.namaKota || k;
-          mergedFare[cleanName] = { ...defaultFareByCity[cleanName], ...val, namaKota: cleanName };
+          const cityLabel = val.namaKota || k;
+          const locItem = localMap[cityLabel] || localMap[k];
+          if (locItem && Number(locItem.updatedAt || 0) > Number(val.updatedAt || 0)) {
+            mergedFares[cityLabel] = locItem;
+          } else {
+            mergedFares[cityLabel] = val;
+          }
         }
       });
-    }
-    Object.entries(localFare).forEach(([k, val]) => {
-      if (val && typeof val === "object") {
-        const cleanName = val.namaKota || k;
-        const prev = mergedFare[cleanName] || {};
-        if (Number(val.updatedAt || 0) >= Number(prev.updatedAt || 0)) {
-          mergedFare[cleanName] = { ...defaultFareByCity[cleanName], ...prev, ...val, namaKota: cleanName };
+      Object.entries(localMap).forEach(([lk, lval]) => {
+        if (!mergedFares[lk] && lval && typeof lval === "object") {
+          mergedFares[lk] = lval;
         }
-      }
-    });
-    state.fareConfig = mergedFare;
-
-    if (v.paymentConfig && typeof v.paymentConfig === "object") {
-      state.paymentConfig = { ...defaultData.paymentConfig, ...v.paymentConfig };
-      if (state.isAdmin) {
-        document.getElementById("danaNumberInput").value = state.paymentConfig.danaNumber || "";
-        document.getElementById("danaNameInput").value = state.paymentConfig.danaName || "";
-        document.getElementById("bankAccountInput").value = state.paymentConfig.bankAccount || "";
-        document.getElementById("bankHolderInput").value = state.paymentConfig.bankHolder || "";
-      }
+      });
+      state.fareConfig = mergedFares;
+    }
+    if (data.paymentConfig) state.paymentConfig = { ...defaultData.paymentConfig, ...data.paymentConfig };
+    if (data.operatingHours) state.operatingHours = { ...defaultData.operatingHours, ...data.operatingHours };
+    if (typeof data.googleMapsApiKey === "string") {
+      state.googleMapsApiKey = data.googleMapsApiKey.trim();
     }
 
-    if (v.operatingHours && typeof v.operatingHours === "object") {
-      state.operatingHours = { ...defaultData.operatingHours, ...v.operatingHours };
-      if (state.isAdmin) {
-        document.getElementById("openHourInput").value = state.operatingHours.openHour ?? 6;
-        document.getElementById("closeHourInput").value = state.operatingHours.closeHour ?? 24;
-        document.getElementById("forceCloseSelect").value = state.operatingHours.forceClosed ? "closed" : "auto";
+    if (data.orders) {
+      if (Array.isArray(data.orders)) {
+        state.orders = data.orders.filter(Boolean).map((o, idx) => ({ ...o, id: o.id || String(idx), fbKey: o.fbKey || o.id || String(idx) }));
+      } else if (typeof data.orders === "object") {
+        state.orders = Object.entries(data.orders)
+          .filter(([, v]) => v && typeof v === "object")
+          .map(([k, v]) => ({ ...v, id: v.id || k, fbKey: k }));
       }
-    }
-
-    if (typeof v.googleMapsApiKey === "string") {
-      state.googleMapsApiKey = v.googleMapsApiKey.trim();
-      try {
-        if (state.googleMapsApiKey) localStorage.setItem("amanah_gmaps_api_key", state.googleMapsApiKey);
-        else localStorage.removeItem("amanah_gmaps_api_key");
-      } catch (e) {}
-      if (state.isAdmin) {
-        const keyInp = document.getElementById("googleMapsApiKeyInput");
-        if (keyInp) keyInp.value = state.googleMapsApiKey;
-        const stText = document.getElementById("gmapsKeyStatusText");
-        if (stText) {
-          stText.textContent = state.googleMapsApiKey
-            ? "✅ Google Maps API Key aktif dari Cloud!"
-            : "✅ Mode peta gratis aktif (tanpa API Key berbayar).";
-        }
-      }
-    }
-
-    if (v.orders && typeof v.orders === "object") {
-      state.orders = Object.entries(v.orders)
-        .filter(([, val]) => val && typeof val === "object")
-        .map(([k, val]) => ({ ...val, fbKey: k, id: val.id || k }))
-        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-    } else if (Array.isArray(v.orders)) {
-      state.orders = v.orders.filter(Boolean);
     } else {
       state.orders = [];
     }
 
-    renderAll({ preserveFareInputs: state.fareDirty });
+    const myIds = loadMyCustomerOrderIds();
+    const myLatestActive = (state.orders || [])
+      .slice()
+      .reverse()
+      .find(o => myIds.includes(String(o.id || "")) && String(o.status || "").toLowerCase() !== "selesai");
+    if (myLatestActive) {
+      state.trackedOrderId = myLatestActive.id;
+      state.lastTripDriverName = myLatestActive.driverName || "";
+      state.lastTripDriverId = myLatestActive.driverId || "";
+      state.lastTripService = myLatestActive.type || "Pengantaran";
+      state.tripStage = typeof myLatestActive.trackingStage === "number" ? myLatestActive.trackingStage : 2;
+      if (myLatestActive.pickupCoords) state.gpsCoords.pickupLoc = myLatestActive.pickupCoords;
+      if (myLatestActive.dropoffCoords) state.gpsCoords.dropoffLoc = myLatestActive.dropoffCoords;
+    }
+
+    renderAll({ preserveFareInputs: true });
   }, (err) => {
-    console.warn("Gagal membaca data dari Firebase:", err?.message || err);
-    renderAll({ preserveFareInputs: state.fareDirty });
+    console.warn("Firebase read fallback:", err?.code || err?.message);
+    refreshLiveStatusIndicator();
+    renderAll({ preserveFareInputs: true });
   });
 
-  renderAll();
+  setInterval(() => {
+    applyOperatingHoursUI();
+    let anyExpiredReleased = false;
+    state.drivers.forEach((drv, idx) => {
+      if (drv.busy && Number(drv.busyUntil || 0) > 0 && Date.now() >= Number(drv.busyUntil)) {
+        drv.busy = false;
+        drv.busyUntil = 0;
+        anyExpiredReleased = true;
+        update(ref(db, `amanah_grab_data/drivers/${idx}`), { busy: false, busyUntil: 0 }).catch(() => {});
+      }
+    });
+    if (anyExpiredReleased) {
+      saveCachedDriversLocal(state.drivers);
+    }
+    renderDrivers();
+    if (state.isAdmin) renderAdminDriverList();
+  }, 15000);
+
   recordSiteVisitOncePerSession();
-  window.loadGoogleSheetsData();
+  renderAll();
   detectUserCityAutomatically();
+  window.loadGoogleSheetsData();
 </script>
 
-<!-- Modal Pilih Titik Lokasi di Peta -->
+<!-- Modal Peta Titik Lokasi -->
 <div class="map-picker-modal" id="mapPinModal" onclick="if(event.target===this) closeMapPinModal()">
   <div class="map-picker-box">
     <div class="map-picker-header">
-      <h3 id="mapModalTitle">🗺️ Tandai Lokasi Pengantaran di Maps</h3>
+      <h3 id="mapModalTitle">🗺️ Tandai Titik Lokasi di Maps</h3>
       <button type="button" class="map-close-btn" onclick="closeMapPinModal()">✕ Tutup</button>
     </div>
 
     <div class="map-search-row">
-      <input type="text" id="mapSearchQuery" placeholder="Ketik nama tempat, jalan, atau desa..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
-      <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">🔍 Cari</button>
-    </div>
-
-    <div class="form-group" style="margin-bottom:7px;">
-      <label for="mapLabelInput">Nama Patokan / Alamat Singkat (Opsional)</label>
-      <input type="text" id="mapLabelInput" placeholder="Contoh: Depan Masjid Agung / RSUD Bantaeng..." oninput="updateMapLinksOnly(mapPickerState.lat, mapPickerState.lng, this.value.trim())" />
+      <input type="text" id="mapSearchQuery" placeholder="Cari tempat / pasar / masjid / jalan..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
+      <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">Cari</button>
     </div>
 
     <div class="map-canvas-wrap">
       <div class="map-layer-bar" role="group" aria-label="Tampilan Peta">
-        <button type="button" class="map-layer-btn active" data-layer="street" onclick="switchRealisticMapLayer('street')">🗺️ Peta</button>
+        <button type="button" class="map-layer-btn active" data-layer="street" onclick="switchRealisticMapLayer('street')">🗺️ Jalan</button>
         <button type="button" class="map-layer-btn" data-layer="satellite" onclick="switchRealisticMapLayer('satellite')">🛰️ Satelit</button>
-        <button type="button" class="map-layer-btn" data-layer="terrain" onclick="switchRealisticMapLayer('terrain')">⛰️ Kontur</button>
+        <button type="button" class="map-layer-btn" data-layer="terrain" onclick="switchRealisticMapLayer('terrain')">⛰️ Medan</button>
       </div>
-      <button type="button" class="map-locate-btn" title="Lokasi Saya (GPS)" onclick="centerMapToMyGPS()">🎯</button>
+      <button type="button" class="map-locate-btn" title="Lokasi GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
       <div id="googlePickerMap" style="width:100%; height:100%; z-index:1;"></div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:7px; flex-wrap:wrap;">
+      <span id="mapPreviewStatus" style="font-size:10.5px; color:var(--muted); font-weight:700;">Ketuk peta atau geser pin untuk menandai lokasi</span>
+      <a id="mapExternalLink" class="gmaps-app-link-btn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Buka Maps ↗</a>
+    </div>
+
+    <div class="form-group" style="margin-top:7px; margin-bottom:0;">
+      <label>Nama Patokan / Alamat Singkat (Opsional)</label>
+      <input type="text" id="mapLabelInput" placeholder="Contoh: Depan Masjid Agung / Pasar Sentral..." />
     </div>
 
     <div class="coord-grid">
       <div class="form-group" style="margin-bottom:0;">
-        <label for="mapLatInput">Latitude</label>
-        <input type="number" step="0.000001" id="mapLatInput" oninput="previewMapFromInputs()" />
+        <label>Latitude</label>
+        <input type="number" step="any" id="mapLatInput" oninput="previewMapFromInputs()" />
       </div>
       <div class="form-group" style="margin-bottom:0;">
-        <label for="mapLngInput">Longitude</label>
-        <input type="number" step="0.000001" id="mapLngInput" oninput="previewMapFromInputs()" />
+        <label>Longitude</label>
+        <input type="number" step="any" id="mapLngInput" oninput="previewMapFromInputs()" />
       </div>
-    </div>
-
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:7px; flex-wrap:wrap;">
-      <p id="mapPreviewStatus" style="font-size:10.5px; color:var(--muted); margin:0;">Ketuk peta atau geser pin untuk menandai lokasi akurat.</p>
-      <a id="mapExternalLink" class="gmaps-app-link-btn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Buka di Google Maps ↗</a>
     </div>
 
     <div class="map-actions-row">
-      <button type="button" class="btn btn-primary" onclick="confirmMapPinLocation()">✅ Gunakan Lokasi Ini</button>
+      <button type="button" class="btn btn-primary" onclick="confirmMapPinLocation()">✅ Gunakan Titik Lokasi Ini</button>
     </div>
   </div>
 </div>
+
 </body>
-        </html>
+          </html>
