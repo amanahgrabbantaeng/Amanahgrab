@@ -138,14 +138,14 @@
     .dot-live.connected { background: #16a34a; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25); }
     .dot-live.fallback { background: #16a34a; }
 
-    /* Hero Banner Utama dengan Tampilan Ka'bah Besar di Depan (Persis Video) */
+    /* Hero Banner Utama dengan Foto Ka'bah Realistis */
     .hero-super-banner {
       background-color: #03150a;
       background-image:
         linear-gradient(125deg, rgba(2, 22, 11, 0.88) 0%, rgba(5, 46, 22, 0.62) 52%, rgba(2, 12, 6, 0.45) 100%),
-        url('https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=85');
+        url('kaaba-bg.jpg');
       background-size: cover;
-      background-position: right center;
+      background-position: center;
       border-radius: 20px;
       padding: 15px 14px;
       color: #fff;
@@ -197,21 +197,25 @@
     }
     .hero-kaaba-showcase {
       position: relative; z-index: 2;
-      width: 96px; height: 96px; border-radius: 22px;
-      background: linear-gradient(145deg, rgba(6, 36, 18, 0.85), rgba(2, 16, 8, 0.95));
+      width: 98px; height: 98px; border-radius: 22px;
+      background-color: #03150a;
+      background-image:
+        linear-gradient(180deg, rgba(2, 20, 10, 0.25) 0%, rgba(2, 20, 10, 0.78) 100%),
+        url('kaaba-bg.jpg');
+      background-size: cover;
+      background-position: center;
       border: 2px solid #facc15;
-      box-shadow: 0 0 22px rgba(250, 204, 21, 0.45), inset 0 0 14px rgba(253, 224, 71, 0.28);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      flex-shrink: 0; overflow: hidden; padding: 4px;
-    }
-    .hero-kaaba-showcase svg {
-      width: 66px; height: 66px;
-      filter: drop-shadow(0 3px 8px rgba(250, 204, 21, 0.45));
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.45), inset 0 0 12px rgba(253, 224, 71, 0.25);
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      flex-shrink: 0; overflow: hidden; padding: 6px;
     }
     .hero-kaaba-showcase span {
-      font-size: 8.5px; font-weight: 900; margin-top: 2px; color: #fef08a;
+      position: relative; z-index: 2;
+      font-size: 8.5px; font-weight: 900; color: #fef08a;
       letter-spacing: 0.3px; text-transform: uppercase;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      background: rgba(0, 0, 0, 0.65);
+      padding: 2px 7px; border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.45);
     }
 
     /* Bar Info Tarif Hijau Melengkung */
@@ -244,12 +248,12 @@
       white-space: nowrap;
     }
 
-    /* Grid Menu Utama dengan Latar Ka'bah Malam Hari & Kartu Layanan Tegas */
+    /* Grid Menu Utama dengan Latar Foto Ka'bah Realistis & Kartu Layanan Tegas */
     .service-grid-wrap {
       background-color: #03150a;
       background-image:
         linear-gradient(180deg, rgba(2, 24, 12, 0.84) 0%, rgba(5, 46, 22, 0.78) 60%, rgba(10, 15, 28, 0.88) 100%),
-        url('https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=85');
+        url('kaaba-bg.jpg');
       background-size: cover;
       background-position: center;
       border-radius: 20px;
@@ -749,10 +753,10 @@
   </div>
 
   <!-- =========================================================
-       BERANDA UTAMA (PERSIS TAMPILAN VIDEO: KA'BAH BESAR DI DEPAN & MENU LENGKAP)
+       BERANDA UTAMA (FOTO KA'BAH REALISTIS & MENU LENGKAP)
        ========================================================= -->
   <section id="tab-home" class="section active">
-    <!-- Banner Utama Super-App dengan Tampilan Ka'bah Besar di Depan -->
+    <!-- Banner Utama Super-App dengan Foto Ka'bah Realistis -->
     <div class="hero-super-banner">
       <div class="hero-banner-copy">
         <div class="hero-banner-kicker">✨ Amanah & Berkah Multi-Kota</div>
@@ -760,28 +764,7 @@
         <p>Layanan lokal cepat & terpercaya di <strong id="activeCityLabel">Bantaeng</strong> dan sekitarnya.</p>
         <span class="hero-banner-tag">🕒 <span id="stripHoursLabel">06.00 – 24.00</span> • 👁️ <span id="headerVisitorCount">0 lihat</span></span>
       </div>
-      <div class="hero-kaaba-showcase" aria-label="Ikon Ka'bah Amanah Grab">
-        <svg viewBox="0 0 80 80" fill="none">
-          <defs>
-            <linearGradient id="kaabaBody" x1="15" y1="14" x2="65" y2="66" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#1e293b"/>
-              <stop offset="55%" stop-color="#090d16"/>
-              <stop offset="100%" stop-color="#020617"/>
-            </linearGradient>
-            <linearGradient id="goldBand" x1="14" y1="24" x2="66" y2="28" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fef08a"/>
-              <stop offset="50%" stop-color="#facc15"/>
-              <stop offset="100%" stop-color="#eab308"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="40" cy="67" rx="28" ry="5" fill="#facc15" fill-opacity="0.25"/>
-          <rect x="16" y="14" width="48" height="48" rx="5" fill="url(#kaabaBody)" stroke="#facc15" stroke-width="2.5"/>
-          <rect x="16" y="23" width="48" height="5.5" fill="url(#goldBand)"/>
-          <path d="M21 34H31M36 34H46M51 34H59" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
-          <path d="M21 40H29M34 40H42" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.85"/>
-          <rect x="44" y="42" width="10" height="16" rx="1.5" fill="url(#goldBand)" stroke="#fef08a" stroke-width="1"/>
-          <path d="M12 62H68" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
+      <div class="hero-kaaba-showcase" aria-label="Foto Ka'bah Amanah Grab">
         <span>Amanah Lokal</span>
       </div>
     </div>
@@ -798,7 +781,7 @@
       <span class="fare-pill-status" id="cityDriverCountLabel">0 siap</span>
     </div>
 
-    <!-- Grid Ikon Layanan Berlogo Besar dengan Latar Ka'bah Malam Hari -->
+    <!-- Grid Ikon Layanan Berlogo Besar dengan Latar Foto Ka'bah Realistis -->
     <div class="service-grid-wrap">
       <div class="service-grid-3">
         <button type="button" class="svc-tile" data-tile="BIKE_OJEK" onclick="selectSuperAppTile('BIKE_OJEK')">
@@ -4731,11 +4714,20 @@
       document.getElementById("openHourInput").value = state.operatingHours.openHour ?? 6;
       document.getElementById("closeHourInput").value = state.operatingHours.closeHour ?? 24;
       document.getElementById("forceCloseSelect").value = state.operatingHours.forceClosed ? "closed" : "auto";
-      const gKeyInp = document.getElementById("googleMapsApiKeyInput");
-      if (gKeyInp) gKeyInp.value = state.googleMapsApiKey || "";
-      renderAll();
+      const gmapsInp = document.getElementById("googleMapsApiKeyInput");
+      const gmapsSt = document.getElementById("gmapsKeyStatusText");
+      if (gmapsInp) gmapsInp.value = state.googleMapsApiKey || "";
+      if (gmapsSt) {
+        gmapsSt.textContent = state.googleMapsApiKey
+          ? "✅ Google Maps API Key aktif."
+          : "✅ Mode peta gratis aktif (tanpa API Key berbayar).";
+      }
+      renderAdminDriverList();
+      renderAdminMenuList();
+      renderAdminCityDropdowns();
       renderSheetApplicants();
     }
+    renderAll();
   });
 
   onValue(connectedRef, (snap) => {
@@ -4744,196 +4736,133 @@
   });
 
   onValue(driverLocationsRef, (snap) => {
-    const raw = snap.val();
-    state.driverLocations = raw && typeof raw === "object" ? raw : {};
+    const rawLocs = snap.val();
+    state.driverLocations = (rawLocs && typeof rawLocs === "object") ? rawLocs : {};
     renderTripMonitor();
     renderCustomerOrderHistory();
-  }, () => {});
-
-  onValue(analyticsRef, (snap) => {
-    const raw = snap.val();
-    if (raw && typeof raw === "object") {
-      state.analytics = {
-        totalViews: Number(raw.totalViews) || 0,
-        todayDate: String(raw.todayDate || ""),
-        todayViews: Number(raw.todayViews) || 0
-      };
-      renderVisitorStats();
-    }
-  }, () => {});
+  }, (err) => {
+    console.warn("Gagal membaca driverLocations:", err?.message || err);
+  });
 
   onValue(appDataRef, (snap) => {
-    const data = snap.val();
+    const raw = snap.val();
     state.cloudLoaded = true;
-    if (!data) {
-      refreshLiveStatusIndicator();
-      renderAll({ preserveFareInputs: true });
-      return;
-    }
-
-    const incomingDrivers = parseDriversCollection(data.drivers);
-    const driverCities = incomingDrivers.map(d => d.city).filter(Boolean);
-    const fareCities = data.fareConfig && typeof data.fareConfig === "object"
-      ? Object.keys(data.fareConfig)
-      : [];
-    state.cities = mergeCitiesList(defaultData.cities, state.cities, data.cities, driverCities, fareCities, [state.activeCity]);
-
-    if (incomingDrivers.length > 0) {
-      state.drivers = incomingDrivers.map((d) => {
-        const st = getDriverDeliveryStatus(d);
-        if (!st.isDelivering && d.busy) {
-          return { ...d, busy: false, busyUntil: 0 };
-        }
-        return d;
-      });
-      saveCachedDriversLocal(state.drivers);
-    }
-
-    if (data.driverLocations && typeof data.driverLocations === "object") {
-      state.driverLocations = data.driverLocations;
-    }
-
-    if (data.analytics && typeof data.analytics === "object") {
-      state.analytics = {
-        totalViews: Number(data.analytics.totalViews) || 0,
-        todayDate: String(data.analytics.todayDate || ""),
-        todayViews: Number(data.analytics.todayViews) || 0
-      };
-    }
-
-    if (Array.isArray(data.menus)) state.menus = data.menus.filter(Boolean);
-    else if (data.menus && typeof data.menus === "object") state.menus = Object.values(data.menus).filter(Boolean);
-
-    if (data.fareConfig && typeof data.fareConfig === "object") {
-      let localMap = {};
-      try {
-        localMap = JSON.parse(localStorage.getItem("amanah_grab_fare_config_v1") || "{}") || {};
-      } catch (e) {}
-      const mergedFares = { ...defaultFareByCity };
-      Object.entries(data.fareConfig).forEach(([k, val]) => {
-        if (val && typeof val === "object") {
-          const cityLabel = val.namaKota || k;
-          const locItem = localMap[cityLabel] || localMap[k];
-          if (locItem && Number(locItem.updatedAt || 0) > Number(val.updatedAt || 0)) {
-            mergedFares[cityLabel] = locItem;
-          } else {
-            mergedFares[cityLabel] = val;
-          }
-        }
-      });
-      Object.entries(localMap).forEach(([lk, lval]) => {
-        if (!mergedFares[lk] && lval && typeof lval === "object") {
-          mergedFares[lk] = lval;
-        }
-      });
-      state.fareConfig = mergedFares;
-    }
-    if (data.paymentConfig) state.paymentConfig = { ...defaultData.paymentConfig, ...data.paymentConfig };
-    if (data.operatingHours) state.operatingHours = { ...defaultData.operatingHours, ...data.operatingHours };
-    if (typeof data.googleMapsApiKey === "string") {
-      state.googleMapsApiKey = data.googleMapsApiKey.trim();
-    }
-
-    if (data.orders) {
-      if (Array.isArray(data.orders)) {
-        state.orders = data.orders.filter(Boolean).map((o, idx) => ({ ...o, id: o.id || String(idx), fbKey: o.fbKey || o.id || String(idx) }));
-      } else if (typeof data.orders === "object") {
-        state.orders = Object.entries(data.orders)
-          .filter(([, v]) => v && typeof v === "object")
-          .map(([k, v]) => ({ ...v, id: v.id || k, fbKey: k }));
-      }
-    } else {
-      state.orders = [];
-    }
-
-    const myIds = loadMyCustomerOrderIds();
-    const myLatestActive = (state.orders || [])
-      .slice()
-      .reverse()
-      .find(o => myIds.includes(String(o.id || "")) && String(o.status || "").toLowerCase() !== "selesai");
-    if (myLatestActive) {
-      state.trackedOrderId = myLatestActive.id;
-      state.lastTripDriverName = myLatestActive.driverName || "";
-      state.lastTripDriverId = myLatestActive.driverId || "";
-      state.lastTripService = myLatestActive.type || "Pengantaran";
-      state.tripStage = typeof myLatestActive.trackingStage === "number" ? myLatestActive.trackingStage : 2;
-      if (myLatestActive.pickupCoords) state.gpsCoords.pickupLoc = myLatestActive.pickupCoords;
-      if (myLatestActive.dropoffCoords) state.gpsCoords.dropoffLoc = myLatestActive.dropoffCoords;
-    }
-
-    renderAll({ preserveFareInputs: true });
-  }, (err) => {
-    console.warn("Firebase read fallback:", err?.code || err?.message);
     refreshLiveStatusIndicator();
-    renderAll({ preserveFareInputs: true });
+    if (raw) {
+      if (raw.analytics && typeof raw.analytics === "object") {
+        state.analytics = raw.analytics;
+        renderVisitorStats();
+      }
+      const parsedDrivers = parseDriversCollection(raw.drivers);
+      const driverCities = parsedDrivers.map(d => d.city).filter(Boolean);
+      const fareCities = raw.fareConfig && typeof raw.fareConfig === "object"
+        ? Object.keys(raw.fareConfig).map(k => (raw.fareConfig[k]?.namaKota || k))
+        : [];
+      state.cities = mergeCitiesList(defaultData.cities, raw.cities, driverCities, fareCities, [state.activeCity]);
+      if (parsedDrivers.length > 0) {
+        state.drivers = parsedDrivers;
+        saveCachedDriversLocal(parsedDrivers);
+      } else if (!Array.isArray(state.drivers) || state.drivers.length === 0) {
+        state.drivers = [];
+      }
+      state.menus = Array.isArray(raw.menus) ? raw.menus.filter(Boolean) : [...defaultData.menus];
+
+      const mergedFare = { ...defaultFareByCity };
+      if (raw.fareConfig && typeof raw.fareConfig === "object") {
+        Object.entries(raw.fareConfig).forEach(([k, v]) => {
+          if (!v || typeof v !== "object") return;
+          const labelCity = v.namaKota || k;
+          const existing = mergedFare[labelCity];
+          if (!existing || Number(v.updatedAt || 0) >= Number(existing.updatedAt || 0)) {
+            mergedFare[labelCity] = v;
+          }
+        });
+      }
+      try {
+        const localMap = JSON.parse(localStorage.getItem("amanah_grab_fare_config_v1") || "{}") || {};
+        Object.entries(localMap).forEach(([k, v]) => {
+          if (!v || typeof v !== "object") return;
+          const labelCity = v.namaKota || k;
+          const existing = mergedFare[labelCity];
+          if (!existing || Number(v.updatedAt || 0) >= Number(existing.updatedAt || 0)) {
+            mergedFare[labelCity] = v;
+          }
+        });
+      } catch (e) {}
+      state.fareConfig = mergedFare;
+
+      state.paymentConfig = raw.paymentConfig || { danaNumber: "", danaName: "", bankAccount: "", bankHolder: "" };
+      state.operatingHours = raw.operatingHours || { openHour: 6, closeHour: 24, forceClosed: false };
+      let savedLocalKey = "";
+      try { savedLocalKey = localStorage.getItem("amanah_gmaps_api_key") || ""; } catch (e) {}
+      state.googleMapsApiKey = raw.googleMapsApiKey || savedLocalKey || "";
+      if (raw.orders && typeof raw.orders === "object") {
+        state.orders = Object.entries(raw.orders).map(([k, v]) => ({
+          ...v,
+          id: (v && v.id) ? String(v.id) : k,
+          fbKey: k
+        }));
+      } else {
+        state.orders = [];
+      }
+    }
+    renderAll({ preserveFareInputs: state.fareDirty });
+  }, (err) => {
+    console.warn("Gagal membaca data utama dari Firebase:", err?.message || err);
+    refreshLiveStatusIndicator();
+    renderAll({ preserveFareInputs: state.fareDirty });
   });
+
+  renderAll();
+  recordSiteVisitOncePerSession();
+  detectUserCityAutomatically();
+  window.loadGoogleSheetsData();
 
   setInterval(() => {
     applyOperatingHoursUI();
-    let anyExpiredReleased = false;
-    state.drivers.forEach((drv, idx) => {
-      if (drv.busy && Number(drv.busyUntil || 0) > 0 && Date.now() >= Number(drv.busyUntil)) {
-        drv.busy = false;
-        drv.busyUntil = 0;
-        anyExpiredReleased = true;
-        update(ref(db, `amanah_grab_data/drivers/${idx}`), { busy: false, busyUntil: 0 }).catch(() => {});
-      }
-    });
-    if (anyExpiredReleased) {
-      saveCachedDriversLocal(state.drivers);
-    }
     renderDrivers();
+    renderTripMonitor();
+    renderCustomerOrderHistory();
     if (state.isAdmin) renderAdminDriverList();
-  }, 15000);
-
-  recordSiteVisitOncePerSession();
-  renderAll();
-  detectUserCityAutomatically();
-  window.loadGoogleSheetsData();
+  }, 30000);
 </script>
 
-<!-- Modal Peta Titik Lokasi -->
+<!-- Modal Peta Lokasi Interaktif (Leaflet Street, Satelit & Topografi) -->
 <div class="map-picker-modal" id="mapPinModal" onclick="if(event.target===this) closeMapPinModal()">
   <div class="map-picker-box">
     <div class="map-picker-header">
-      <h3 id="mapModalTitle">🗺️ Tandai Titik Lokasi di Maps</h3>
+      <h3 id="mapModalTitle">🗺️ Tandai Lokasi di Maps</h3>
       <button type="button" class="map-close-btn" onclick="closeMapPinModal()">✕ Tutup</button>
     </div>
 
     <div class="map-search-row">
-      <input type="text" id="mapSearchQuery" placeholder="Cari tempat / pasar / masjid / jalan..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
+      <input type="text" id="mapSearchQuery" placeholder="Cari tempat/jalan atau ketuk peta di bawah..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
       <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">Cari</button>
     </div>
 
+    <div class="form-group" style="margin-bottom:7px;">
+      <label for="mapLabelInput">Nama Tempat / Patokan (Opsional)</label>
+      <input type="text" id="mapLabelInput" placeholder="Contoh: Depan Masjid Agung / RSUD / Rumah..." />
+    </div>
+
     <div class="map-canvas-wrap">
-      <div class="map-layer-bar" role="group" aria-label="Tampilan Peta">
+      <div class="map-layer-bar" role="group" aria-label="Pilihan Tampilan Peta">
         <button type="button" class="map-layer-btn active" data-layer="street" onclick="switchRealisticMapLayer('street')">🗺️ Jalan</button>
         <button type="button" class="map-layer-btn" data-layer="satellite" onclick="switchRealisticMapLayer('satellite')">🛰️ Satelit</button>
-        <button type="button" class="map-layer-btn" data-layer="terrain" onclick="switchRealisticMapLayer('terrain')">⛰️ Medan</button>
+        <button type="button" class="map-layer-btn" data-layer="terrain" onclick="switchRealisticMapLayer('terrain')">⛰️ Topo</button>
       </div>
-      <button type="button" class="map-locate-btn" title="Lokasi GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
+      <button type="button" class="map-locate-btn" title="Pusatkan ke Lokasi GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
       <div id="googlePickerMap" style="width:100%; height:100%; z-index:1;"></div>
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:7px; flex-wrap:wrap;">
-      <span id="mapPreviewStatus" style="font-size:10.5px; color:var(--muted); font-weight:700;">Ketuk peta atau geser pin untuk menandai lokasi</span>
-      <a id="mapExternalLink" class="gmaps-app-link-btn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Buka Maps ↗</a>
-    </div>
-
-    <div class="form-group" style="margin-top:7px; margin-bottom:0;">
-      <label>Nama Patokan / Alamat Singkat (Opsional)</label>
-      <input type="text" id="mapLabelInput" placeholder="Contoh: Depan Masjid Agung / Pasar Sentral..." />
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:7px;">
+      <p id="mapPreviewStatus" style="font-size:10.5px; color:var(--muted); margin:0; flex:1;">Ketuk langsung pada peta atau geser pin untuk menandai lokasi.</p>
+      <a id="mapExternalLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="gmaps-app-link-btn">Buka Google Maps ↗</a>
     </div>
 
     <div class="coord-grid">
-      <div class="form-group" style="margin-bottom:0;">
-        <label>Latitude</label>
-        <input type="number" step="any" id="mapLatInput" oninput="previewMapFromInputs()" />
-      </div>
-      <div class="form-group" style="margin-bottom:0;">
-        <label>Longitude</label>
-        <input type="number" step="any" id="mapLngInput" oninput="previewMapFromInputs()" />
-      </div>
+      <input type="text" id="mapLatInput" placeholder="Latitude (Contoh: -5.546900)" oninput="previewMapFromInputs()" />
+      <input type="text" id="mapLngInput" placeholder="Longitude (Contoh: 119.949800)" oninput="previewMapFromInputs()" />
     </div>
 
     <div class="map-actions-row">
@@ -4943,4 +4872,4 @@
 </div>
 
 </body>
-          </html>
+</html>
