@@ -714,7 +714,6 @@
 </head>
 <body>
 
-<!-- Top Header dengan Logo Resmi Amanah Grab (Ka'bah Emas-Hijau) -->
 <header class="app-topbar">
   <div class="topbar-inner">
     <div class="brand-logo-wrap" onclick="goToSuperAppHome()">
@@ -756,7 +755,6 @@
        BERANDA UTAMA (FOTO KA'BAH REALISTIS & MENU LENGKAP)
        ========================================================= -->
   <section id="tab-home" class="section active">
-    <!-- Banner Utama Super-App dengan Foto Ka'bah Realistis -->
     <div class="hero-super-banner">
       <div class="hero-banner-copy">
         <div class="hero-banner-kicker">✨ Amanah & Berkah Multi-Kota</div>
@@ -769,7 +767,6 @@
       </div>
     </div>
 
-    <!-- Bar Info Tarif Hijau Melengkung -->
     <div class="fare-pill-bar" id="headerFareStrip">
       <div class="fare-pill-left">
         <div class="fare-coin-icon">Rp</div>
@@ -781,7 +778,6 @@
       <span class="fare-pill-status" id="cityDriverCountLabel">0 siap</span>
     </div>
 
-    <!-- Grid Ikon Layanan Berlogo Besar dengan Latar Foto Ka'bah Realistis -->
     <div class="service-grid-wrap">
       <div class="service-grid-3">
         <button type="button" class="svc-tile" data-tile="BIKE_OJEK" onclick="selectSuperAppTile('BIKE_OJEK')">
@@ -845,7 +841,6 @@
       </div>
     </div>
 
-    <!-- Riwayat Pengantaran Aktif di Perangkat Ini (Muncul hanya jika pernah pesan) -->
     <div class="card" id="myCustomerOrdersCardHome" style="display:none;">
       <div class="card-title">
         <span>🧾 Pesanan Aktif & Riwayat Saya</span>
@@ -1153,7 +1148,6 @@
       <div id="deliveryHistoryList"></div>
     </div>
 
-    <!-- Login Box Admin -->
     <div class="card" id="adminLoginBox">
       <div class="card-title">🔒 Login Admin Amanah Grab</div>
       <p style="font-size:10.5px; color:var(--muted); margin-bottom:8px; line-height:1.35;">
@@ -1171,13 +1165,12 @@
       <button type="button" id="btnLoginAdmin" class="btn btn-primary" onclick="loginAdmin()">Masuk ke Panel Kelola</button>
     </div>
 
-    <!-- Admin Dashboard -->
     <div id="adminDashboard" style="display:none;">
       <div class="card" style="background:var(--primary-soft); border-color:#a6f4c5;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
             <strong style="color:var(--primary-dark); font-size:12.5px;">🛡️ Mode Admin Aktif</strong>
-            <p id="adminEmailLabel" style="font-size:10.5px; color:#15803d;">Tersambung ke Cloud Pusat</p>
+            <p id="adminEmailLabel" style="font-size:10.5px; color:#15803d;">Tersambung ke Cloud Pusat (Kunjungan Admin Dikecualikan)</p>
           </div>
           <button type="button" class="btn-danger" onclick="logoutAdmin()">Keluar</button>
         </div>
@@ -1186,7 +1179,10 @@
       <div class="card">
         <div class="card-title">
           <span>👁️ Statistik Pengunjung Website</span>
-          <span class="badge badge-online" id="adminTodayVisitsBadge">Hari ini: 0</span>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <span class="badge badge-online" id="adminTodayVisitsBadge">Hari ini: 0</span>
+            <button type="button" class="btn-danger" onclick="resetVisitorStats()">🗑️ Reset</button>
+          </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
           <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px;">
@@ -1340,7 +1336,6 @@
   <button type="button" class="fc-btn" onclick="scrollToCheckout()">Lanjut Pesan ↓</button>
 </div>
 
-<!-- Bilah Navigasi Bawah Bersih -->
 <nav class="bottom-nav">
   <button class="nav-btn active" data-nav="home" onclick="switchTab('home', this)">
     <span class="icon">🏠</span>
@@ -1371,6 +1366,33 @@
   const DELIVERY_DURATION_MS = DELIVERY_DURATION_MINUTES * 60 * 1000;
   const MY_ORDER_IDS_KEY = "amanah_my_order_ids_v1";
   const VISIT_SESSION_KEY = "amanah_grab_visit_counted_v1";
+  const ADMIN_FLAG_KEY = "amanah_is_admin";
+  const ADMIN_SESSION_FLAG_KEY = "amanah_grab_admin_session";
+
+  function syncAdminFlagFromUrlAndStorage() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const paramAdmin = params.get("admin");
+      if (paramAdmin === "1") {
+        localStorage.setItem(ADMIN_FLAG_KEY, "true");
+        localStorage.setItem(ADMIN_SESSION_FLAG_KEY, "1");
+      } else if (paramAdmin === "0") {
+        localStorage.removeItem(ADMIN_FLAG_KEY);
+        localStorage.removeItem(ADMIN_SESSION_FLAG_KEY);
+      }
+    } catch (e) {}
+  }
+
+  function isAmanahAdminSession() {
+    if (state.isAdmin || auth.currentUser) return true;
+    try {
+      return localStorage.getItem(ADMIN_FLAG_KEY) === "true" || localStorage.getItem(ADMIN_SESSION_FLAG_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  syncAdminFlagFromUrlAndStorage();
 
   const SHEET_ID = "1DBCk6e-P26yW6YRrxgyTcCYcCwSp9d28K7LsmsYJYiI";
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbykM7SdpBSWuYfug8HqpteUlq5Qk3gyGXAzXpEe5silCmlqrSVGYgT9_pcJb8OQvV1Aig/exec";
@@ -1820,7 +1842,43 @@
     if (todayBadge) todayBadge.textContent = `Hari ini: ${todayCount.toLocaleString("id-ID")}`;
   }
 
+  window.resetVisitorStats = async function() {
+    if (!state.isAdmin) {
+      alert("Silakan login sebagai Admin terlebih dahulu untuk menghapus data pengunjung.");
+      return;
+    }
+    if (!confirm("Hapus dan reset jumlah pengunjung (total & hari ini) menjadi 0?")) return;
+
+    const todayKey = getTodayDateKey();
+    const resetPayload = {
+      totalViews: 0,
+      todayDate: todayKey,
+      todayViews: 0,
+      resetAt: Date.now()
+    };
+
+    state.analytics = {
+      totalViews: 0,
+      todayDate: todayKey,
+      todayViews: 0
+    };
+    renderVisitorStats();
+
+    try {
+      await set(analyticsRef, resetPayload);
+      alert("✅ Jumlah pengunjung berhasil direset menjadi 0.");
+    } catch (err) {
+      console.error("Gagal mereset statistik pengunjung:", err?.code || err?.message || err);
+      alert("⚠️ Gagal mereset statistik pengunjung di Firebase: " + (err?.message || "Periksa Rules Firebase."));
+    }
+  };
+
   function recordSiteVisitOncePerSession() {
+    syncAdminFlagFromUrlAndStorage();
+    if (isAmanahAdminSession()) {
+      return;
+    }
+
     try {
       if (sessionStorage.getItem(VISIT_SESSION_KEY)) return;
       sessionStorage.setItem(VISIT_SESSION_KEY, "1");
@@ -1828,6 +1886,10 @@
 
     const todayKey = getTodayDateKey();
     runTransaction(analyticsRef, (current) => {
+      if (isAmanahAdminSession()) {
+        return current;
+      }
+
       const baseTotal = Number(state.analytics?.totalViews || 0);
       const baseToday = state.analytics?.todayDate === todayKey
         ? Number(state.analytics?.todayViews || 0)
@@ -4672,62 +4734,149 @@
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     const target = document.getElementById("tab-" + tabName);
     if (target) target.classList.add("active");
-    const navTarget = btnEl || document.querySelector(`.nav-btn[data-nav="${tabName}"]`);
-    if (navTarget) navTarget.classList.add("active");
+    const navBtn = btnEl || document.querySelector(`.nav-btn[data-nav="${tabName}"]`);
+    if (navBtn) navBtn.classList.add("active");
 
-    const floatingBar = document.getElementById("floatingCartBar");
-    if (floatingBar) {
-      if (tabName === "kuliner" && Object.keys(state.cart).length > 0) floatingBar.classList.add("show");
-      else floatingBar.classList.remove("show");
+    const fBar = document.getElementById("floatingCartBar");
+    if (fBar) {
+      if (tabName === "kuliner" && Object.keys(state.cart).length > 0) fBar.classList.add("show");
+      else fBar.classList.remove("show");
     }
 
     if (tabName === "ojek") {
-      setTimeout(() => {
-        initOrRefreshDirectBookingMap();
-        if (monitorMap) monitorMap.invalidateSize();
-      }, 100);
+      initOrRefreshDirectBookingMap();
+      renderTripMonitor();
+    } else if (tabName === "kuliner") {
+      renderShopChips();
+      window.renderMenus();
+      window.renderCart();
+    } else if (tabName === "admin") {
+      window.renderHistorySection();
+      if (state.isAdmin) {
+        renderAdminDriverList();
+        renderAdminMenuList();
+        renderAdminCityDropdowns({ preserveFareInputs: state.fareDirty });
+        renderSheetApplicants();
+        renderVisitorStats();
+      }
     }
   };
 
   window.loginAdmin = async function() {
-    const email = document.getElementById("adminEmailInput").value.trim();
-    const pass = document.getElementById("adminPassInput").value.trim();
-    if (!email || !pass) return setLoginFeedback("Email dan kata sandi wajib diisi.");
+    const emailInput = document.getElementById("adminEmailInput");
+    const passInput = document.getElementById("adminPassInput");
+    const loginBtn = document.getElementById("btnLoginAdmin");
+    const email = (emailInput?.value || "").trim();
+    const password = passInput?.value || "";
+
+    setLoginFeedback("");
+    if (!email || !password) {
+      setLoginFeedback("Masukkan email dan kata sandi admin terlebih dahulu.");
+      return;
+    }
+
+    if (loginBtn) {
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Memeriksa...";
+    }
+
     try {
-      await signInWithEmailAndPassword(auth, email, pass);
-      setLoginFeedback("");
-    } catch (e) { setLoginFeedback("Email atau kata sandi admin salah."); }
+      await signInWithEmailAndPassword(auth, email, password);
+      try {
+        localStorage.setItem(ADMIN_FLAG_KEY, "true");
+        localStorage.setItem(ADMIN_SESSION_FLAG_KEY, "1");
+      } catch (e) {}
+      if (passInput) passInput.value = "";
+    } catch (err) {
+      console.error("Login Admin gagal:", err?.code || err?.message || err);
+      const code = err?.code || "";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found" || code === "auth/invalid-email") {
+        setLoginFeedback("Email atau kata sandi admin salah.");
+      } else if (code === "auth/too-many-requests") {
+        setLoginFeedback("Terlalu banyak percobaan login. Tunggu sebentar lalu coba lagi.");
+      } else if (code === "auth/network-request-failed") {
+        setLoginFeedback("Koneksi jaringan bermasalah saat mencoba masuk.");
+      } else {
+        setLoginFeedback(`Gagal masuk (${code || "error"}). Pastikan akun admin aktif di Firebase Authentication.`);
+      }
+    } finally {
+      if (loginBtn) {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Masuk ke Panel Kelola";
+      }
+    }
   };
 
-  window.logoutAdmin = async function() { await signOut(auth); };
+  window.logoutAdmin = async function() {
+    state.isAdmin = false;
+    state.fareDirty = false;
+    setLoginFeedback("");
+    try {
+      localStorage.removeItem(ADMIN_FLAG_KEY);
+      localStorage.removeItem(ADMIN_SESSION_FLAG_KEY);
+    } catch (e) {}
+    try {
+      await signOut(auth);
+    } catch (e) {
+      console.warn("SignOut error:", e?.message || e);
+    }
+    document.getElementById("adminLoginBox").style.display = "block";
+    document.getElementById("adminDashboard").style.display = "none";
+    window.renderHistorySection();
+  };
+
+  function populateAdminInputsFromState() {
+    document.getElementById("danaNumberInput").value = state.paymentConfig?.danaNumber || "";
+    document.getElementById("danaNameInput").value = state.paymentConfig?.danaName || "";
+    document.getElementById("bankAccountInput").value = state.paymentConfig?.bankAccount || "";
+    document.getElementById("bankHolderInput").value = state.paymentConfig?.bankHolder || "";
+    document.getElementById("openHourInput").value = state.operatingHours?.openHour ?? 6;
+    document.getElementById("closeHourInput").value = state.operatingHours?.closeHour ?? 24;
+    document.getElementById("forceCloseSelect").value = state.operatingHours?.forceClosed ? "closed" : "auto";
+    const gmInput = document.getElementById("googleMapsApiKeyInput");
+    if (gmInput) gmInput.value = state.googleMapsApiKey || "";
+    const gmStatus = document.getElementById("gmapsKeyStatusText");
+    if (gmStatus) {
+      gmStatus.textContent = state.googleMapsApiKey
+        ? "✅ Google Maps API Key aktif."
+        : "✅ Mode peta gratis aktif (tanpa API Key berbayar).";
+    }
+    renderAdminCityDropdowns({ preserveFareInputs: state.fareDirty });
+    renderAdminDriverList();
+    renderAdminMenuList();
+    renderSheetApplicants();
+    renderVisitorStats();
+  }
 
   onAuthStateChanged(auth, (user) => {
     state.isAdmin = Boolean(user);
-    document.getElementById("adminLoginBox").style.display = state.isAdmin ? "none" : "block";
-    document.getElementById("adminDashboard").style.display = state.isAdmin ? "block" : "none";
-    if (state.isAdmin) {
-      document.getElementById("adminEmailLabel").textContent = "Login sebagai: " + user.email;
-      document.getElementById("danaNumberInput").value = state.paymentConfig.danaNumber || "";
-      document.getElementById("danaNameInput").value = state.paymentConfig.danaName || "";
-      document.getElementById("bankAccountInput").value = state.paymentConfig.bankAccount || "";
-      document.getElementById("bankHolderInput").value = state.paymentConfig.bankHolder || "";
-      document.getElementById("openHourInput").value = state.operatingHours.openHour ?? 6;
-      document.getElementById("closeHourInput").value = state.operatingHours.closeHour ?? 24;
-      document.getElementById("forceCloseSelect").value = state.operatingHours.forceClosed ? "closed" : "auto";
-      const gmapsInp = document.getElementById("googleMapsApiKeyInput");
-      const gmapsSt = document.getElementById("gmapsKeyStatusText");
-      if (gmapsInp) gmapsInp.value = state.googleMapsApiKey || "";
-      if (gmapsSt) {
-        gmapsSt.textContent = state.googleMapsApiKey
-          ? "✅ Google Maps API Key aktif."
-          : "✅ Mode peta gratis aktif (tanpa API Key berbayar).";
+    const loginBox = document.getElementById("adminLoginBox");
+    const dashboard = document.getElementById("adminDashboard");
+    const emailLabel = document.getElementById("adminEmailLabel");
+
+    if (user) {
+      try {
+        localStorage.setItem(ADMIN_FLAG_KEY, "true");
+        localStorage.setItem(ADMIN_SESSION_FLAG_KEY, "1");
+      } catch (e) {}
+      setLoginFeedback("");
+      if (loginBox) loginBox.style.display = "none";
+      if (dashboard) dashboard.style.display = "block";
+      if (emailLabel) {
+        emailLabel.textContent = `Masuk sebagai ${user.email || "Admin"} • Kunjungan Admin Dikecualikan`;
       }
-      renderAdminDriverList();
-      renderAdminMenuList();
-      renderAdminCityDropdowns();
-      renderSheetApplicants();
+      populateAdminInputsFromState();
+      window.renderHistorySection();
+    } else {
+      state.fareDirty = false;
+      try {
+        localStorage.removeItem(ADMIN_FLAG_KEY);
+        localStorage.removeItem(ADMIN_SESSION_FLAG_KEY);
+      } catch (e) {}
+      if (loginBox) loginBox.style.display = "block";
+      if (dashboard) dashboard.style.display = "none";
+      window.renderHistorySection();
     }
-    renderAll();
   });
 
   onValue(connectedRef, (snap) => {
@@ -4736,99 +4885,124 @@
   });
 
   onValue(driverLocationsRef, (snap) => {
-    const rawLocs = snap.val();
-    state.driverLocations = (rawLocs && typeof rawLocs === "object") ? rawLocs : {};
+    const val = snap.val();
+    state.driverLocations = (val && typeof val === "object") ? val : {};
     renderTripMonitor();
     renderCustomerOrderHistory();
   }, (err) => {
-    console.warn("Gagal membaca driverLocations:", err?.message || err);
+    console.warn("Gagal memuat driverLocations:", err?.message || err);
   });
 
   onValue(appDataRef, (snap) => {
-    const raw = snap.val();
+    const val = snap.val();
     state.cloudLoaded = true;
     refreshLiveStatusIndicator();
-    if (raw) {
-      if (raw.analytics && typeof raw.analytics === "object") {
-        state.analytics = raw.analytics;
-        renderVisitorStats();
-      }
-      const parsedDrivers = parseDriversCollection(raw.drivers);
-      const driverCities = parsedDrivers.map(d => d.city).filter(Boolean);
-      const fareCities = raw.fareConfig && typeof raw.fareConfig === "object"
-        ? Object.keys(raw.fareConfig).map(k => (raw.fareConfig[k]?.namaKota || k))
-        : [];
-      state.cities = mergeCitiesList(defaultData.cities, raw.cities, driverCities, fareCities, [state.activeCity]);
-      if (parsedDrivers.length > 0) {
-        state.drivers = parsedDrivers;
-        saveCachedDriversLocal(parsedDrivers);
-      } else if (!Array.isArray(state.drivers) || state.drivers.length === 0) {
-        state.drivers = [];
-      }
-      state.menus = Array.isArray(raw.menus) ? raw.menus.filter(Boolean) : [...defaultData.menus];
+    if (!val) {
+      renderAll({ preserveFareInputs: state.fareDirty });
+      return;
+    }
 
-      const mergedFare = { ...defaultFareByCity };
-      if (raw.fareConfig && typeof raw.fareConfig === "object") {
-        Object.entries(raw.fareConfig).forEach(([k, v]) => {
-          if (!v || typeof v !== "object") return;
-          const labelCity = v.namaKota || k;
-          const existing = mergedFare[labelCity];
-          if (!existing || Number(v.updatedAt || 0) >= Number(existing.updatedAt || 0)) {
-            mergedFare[labelCity] = v;
-          }
-        });
-      }
+    const parsedDrivers = parseDriversCollection(val.drivers);
+    if (parsedDrivers.length > 0) {
+      state.drivers = parsedDrivers;
+      saveCachedDriversLocal(parsedDrivers);
+    } else {
+      const cached = loadCachedDriversLocal();
+      if (cached.length > 0) state.drivers = cached;
+    }
+
+    if (val.driverLocations && typeof val.driverLocations === "object") {
+      state.driverLocations = val.driverLocations;
+    }
+    if (val.analytics && typeof val.analytics === "object") {
+      state.analytics = {
+        totalViews: Number(val.analytics.totalViews || 0),
+        todayDate: String(val.analytics.todayDate || getTodayDateKey()),
+        todayViews: Number(val.analytics.todayViews || 0)
+      };
+    }
+
+    if (Array.isArray(val.menus)) {
+      state.menus = val.menus.filter(Boolean);
+    } else if (val.menus && typeof val.menus === "object") {
+      state.menus = Object.entries(val.menus).filter(([, v]) => v && typeof v === "object").map(([k, v], i) => ({ ...v, id: v.id || k || ("mnu_" + i) }));
+    }
+
+    if (val.fareConfig && typeof val.fareConfig === "object") {
+      const mergedFares = { ...defaultFareByCity };
+      Object.entries(val.fareConfig).forEach(([k, v]) => {
+        if (!v || typeof v !== "object") return;
+        const cleanCity = String(v.namaKota || k || "").trim();
+        if (!cleanCity) return;
+        const prev = mergedFares[cleanCity] || {};
+        mergedFares[cleanCity] = {
+          cityFare: Number(v.cityFare ?? prev.cityFare ?? 8000),
+          cityRadiusKm: Number(v.cityRadiusKm ?? prev.cityRadiusKm ?? 3),
+          extraPerKm: Number(v.extraPerKm ?? prev.extraPerKm ?? 2000),
+          updatedAt: Number(v.updatedAt ?? prev.updatedAt ?? 0)
+        };
+      });
       try {
         const localMap = JSON.parse(localStorage.getItem("amanah_grab_fare_config_v1") || "{}") || {};
-        Object.entries(localMap).forEach(([k, v]) => {
-          if (!v || typeof v !== "object") return;
-          const labelCity = v.namaKota || k;
-          const existing = mergedFare[labelCity];
-          if (!existing || Number(v.updatedAt || 0) >= Number(existing.updatedAt || 0)) {
-            mergedFare[labelCity] = v;
+        Object.entries(localMap).forEach(([k, lv]) => {
+          if (!lv || typeof lv !== "object") return;
+          const cleanCity = String(lv.namaKota || k || "").trim();
+          if (!cleanCity) return;
+          const cloudEntry = mergedFares[cleanCity];
+          if (!cloudEntry || Number(lv.updatedAt || 0) >= Number(cloudEntry.updatedAt || 0)) {
+            mergedFares[cleanCity] = {
+              cityFare: Number(lv.cityFare ?? cloudEntry?.cityFare ?? 8000),
+              cityRadiusKm: Number(lv.cityRadiusKm ?? cloudEntry?.cityRadiusKm ?? 3),
+              extraPerKm: Number(lv.extraPerKm ?? cloudEntry?.extraPerKm ?? 2000),
+              updatedAt: Number(lv.updatedAt || 0)
+            };
           }
         });
       } catch (e) {}
-      state.fareConfig = mergedFare;
+      state.fareConfig = mergedFares;
+    }
 
-      state.paymentConfig = raw.paymentConfig || { danaNumber: "", danaName: "", bankAccount: "", bankHolder: "" };
-      state.operatingHours = raw.operatingHours || { openHour: 6, closeHour: 24, forceClosed: false };
-      let savedLocalKey = "";
-      try { savedLocalKey = localStorage.getItem("amanah_gmaps_api_key") || ""; } catch (e) {}
-      state.googleMapsApiKey = raw.googleMapsApiKey || savedLocalKey || "";
-      if (raw.orders && typeof raw.orders === "object") {
-        state.orders = Object.entries(raw.orders).map(([k, v]) => ({
-          ...v,
-          id: (v && v.id) ? String(v.id) : k,
-          fbKey: k
-        }));
-      } else {
-        state.orders = [];
+    state.cities = mergeCitiesList(defaultData.cities, Array.isArray(val.cities) ? val.cities : [], Object.keys(state.fareConfig || {}));
+    if (val.paymentConfig) state.paymentConfig = val.paymentConfig;
+    if (val.operatingHours) state.operatingHours = val.operatingHours;
+    if (typeof val.googleMapsApiKey === "string") {
+      state.googleMapsApiKey = val.googleMapsApiKey.trim();
+      try {
+        if (state.googleMapsApiKey) localStorage.setItem("amanah_gmaps_api_key", state.googleMapsApiKey);
+      } catch (e) {}
+    }
+
+    if (val.orders) {
+      if (Array.isArray(val.orders)) {
+        state.orders = val.orders.filter(Boolean).map((o, idx) => ({ ...o, id: o.id || ("ord_" + idx), fbKey: o.fbKey || o.id || String(idx) }));
+      } else if (typeof val.orders === "object") {
+        state.orders = Object.entries(val.orders).filter(([, v]) => v && typeof v === "object").map(([k, v]) => ({ ...v, id: v.id || k, fbKey: k }));
       }
     }
+
     renderAll({ preserveFareInputs: state.fareDirty });
+    if (state.isAdmin && !state.fareDirty) {
+      populateAdminInputsFromState();
+    }
   }, (err) => {
-    console.warn("Gagal membaca data utama dari Firebase:", err?.message || err);
-    refreshLiveStatusIndicator();
+    console.warn("Gagal membaca data dari Firebase:", err?.message || err);
     renderAll({ preserveFareInputs: state.fareDirty });
   });
-
-  renderAll();
-  recordSiteVisitOncePerSession();
-  detectUserCityAutomatically();
-  window.loadGoogleSheetsData();
 
   setInterval(() => {
     applyOperatingHoursUI();
     renderDrivers();
-    renderTripMonitor();
-    renderCustomerOrderHistory();
-    if (state.isAdmin) renderAdminDriverList();
   }, 30000);
+
+  recordSiteVisitOncePerSession();
+  window.renderPaymentInfo("ojekPaymentMethod", "ojekPaymentDetails");
+  window.renderPaymentInfo("foodPaymentMethod", "foodPaymentDetails");
+  renderAll();
+  window.loadGoogleSheetsData();
+  detectUserCityAutomatically();
 </script>
 
-<!-- Modal Peta Lokasi Interaktif (Leaflet Street, Satelit & Topografi) -->
-<div class="map-picker-modal" id="mapPinModal" onclick="if(event.target===this) closeMapPinModal()">
+<div id="mapPinModal" class="map-picker-modal" aria-hidden="true">
   <div class="map-picker-box">
     <div class="map-picker-header">
       <h3 id="mapModalTitle">🗺️ Tandai Lokasi di Maps</h3>
@@ -4836,33 +5010,39 @@
     </div>
 
     <div class="map-search-row">
-      <input type="text" id="mapSearchQuery" placeholder="Cari tempat/jalan atau ketuk peta di bawah..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
+      <input type="text" id="mapSearchQuery" placeholder="Cari jalan, sekolah, pasar, atau koordinat..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
       <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">Cari</button>
+      <button type="button" class="btn-edit" onclick="centerMapToMyGPS()" title="Pusatkan ke Lokasi GPS Saya">📍 GPS</button>
     </div>
 
     <div class="form-group" style="margin-bottom:7px;">
       <label for="mapLabelInput">Nama Tempat / Patokan (Opsional)</label>
-      <input type="text" id="mapLabelInput" placeholder="Contoh: Depan Masjid Agung / RSUD / Rumah..." />
+      <input type="text" id="mapLabelInput" placeholder="Contoh: Rumah / Masjid / Pasar / Toko..." />
     </div>
 
     <div class="map-canvas-wrap">
-      <div class="map-layer-bar" role="group" aria-label="Pilihan Tampilan Peta">
+      <div class="map-layer-bar" role="group" aria-label="Tampilan Peta">
         <button type="button" class="map-layer-btn active" data-layer="street" onclick="switchRealisticMapLayer('street')">🗺️ Jalan</button>
         <button type="button" class="map-layer-btn" data-layer="satellite" onclick="switchRealisticMapLayer('satellite')">🛰️ Satelit</button>
-        <button type="button" class="map-layer-btn" data-layer="terrain" onclick="switchRealisticMapLayer('terrain')">⛰️ Topo</button>
+        <button type="button" class="map-layer-btn" data-layer="terrain" onclick="switchRealisticMapLayer('terrain')">⛰️ Kontur</button>
       </div>
-      <button type="button" class="map-locate-btn" title="Pusatkan ke Lokasi GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
       <div id="googlePickerMap" style="width:100%; height:100%; z-index:1;"></div>
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:7px;">
-      <p id="mapPreviewStatus" style="font-size:10.5px; color:var(--muted); margin:0; flex:1;">Ketuk langsung pada peta atau geser pin untuk menandai lokasi.</p>
-      <a id="mapExternalLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="gmaps-app-link-btn">Buka Google Maps ↗</a>
+    <div class="coord-grid">
+      <div>
+        <label>Latitude</label>
+        <input type="text" id="mapLatInput" onchange="previewMapFromInputs()" />
+      </div>
+      <div>
+        <label>Longitude</label>
+        <input type="text" id="mapLngInput" onchange="previewMapFromInputs()" />
+      </div>
     </div>
 
-    <div class="coord-grid">
-      <input type="text" id="mapLatInput" placeholder="Latitude (Contoh: -5.546900)" oninput="previewMapFromInputs()" />
-      <input type="text" id="mapLngInput" placeholder="Longitude (Contoh: 119.949800)" oninput="previewMapFromInputs()" />
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:7px; gap:8px; flex-wrap:wrap;">
+      <span id="mapPreviewStatus" style="font-size:10.5px; color:#344054; font-weight:700;">Ketuk langsung pada peta atau geser pin untuk memilih titik.</span>
+      <a id="mapExternalLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="gmaps-app-link-btn">Buka di Google Maps ↗</a>
     </div>
 
     <div class="map-actions-row">
@@ -4872,4 +5052,4 @@
 </div>
 
 </body>
-</html>
+  </html>
