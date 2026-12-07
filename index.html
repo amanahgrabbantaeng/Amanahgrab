@@ -6,7 +6,7 @@
   <title>Amanah Grab — Ojek, Kurir, Mobil & Kuliner Multi-Kota</title>
   <meta name="theme-color" content="#00aa13" />
 
-  <!-- Google Analytics 4 (gtag.js) — Ganti G-XXXXXXXXXX dengan Measurement ID Anda -->
+  <!-- Google Analytics 4 (gtag.js) — Ganti G-XXXXXXXXXX dengan Measurement ID Anda jika dipakai -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -722,6 +722,12 @@
       display: flex; align-items: center; gap: 7px; margin-bottom: 7px; font-size: 11px; font-weight: 700; color: #344054;
     }
     .checkbox-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); }
+    .src-tag {
+      display: inline-block; font-size: 9px; font-weight: 800; padding: 1px 5px;
+      border-radius: 999px; margin-left: 4px; vertical-align: middle;
+    }
+    .src-tag.gps { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .src-tag.ip { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
   </style>
 </head>
 <body>
@@ -1190,7 +1196,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>👁️ Statistik Pengunjung Website</span>
+          <span>👁️ Statistik Pengunjung & Sebaran Area</span>
           <div style="display:flex; align-items:center; gap:5px;">
             <span class="badge badge-online" id="adminTodayVisitsBadge">Hari ini: 0</span>
             <button type="button" class="btn-danger" onclick="resetVisitorStats()">🗑️ Reset</button>
@@ -1207,7 +1213,7 @@
           </div>
         </div>
         <div id="adminVisitorCityBreakdown" style="margin-top:8px; font-size:10.5px; color:#344054; background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px;">
-          Memuat asal kota/daerah pengunjung...
+          Memuat sebaran area pengunjung...
         </div>
       </div>
 
@@ -1381,6 +1387,7 @@
   const DELIVERY_DURATION_MS = DELIVERY_DURATION_MINUTES * 60 * 1000;
   const MY_ORDER_IDS_KEY = "amanah_my_order_ids_v1";
   const VISIT_SESSION_KEY = "amanah_grab_visit_counted_v1";
+  const GPS_UPGRADED_SESSION_KEY = "amanah_grab_visit_gps_upgraded_v1";
   const ADMIN_FLAG_KEY = "amanah_is_admin";
   const ADMIN_SESSION_FLAG_KEY = "amanah_grab_admin_session";
 
@@ -1665,6 +1672,7 @@
         const lng = Number(e.latlng.lng.toFixed(6));
         state.gpsCoords[targetId] = { lat, lng };
         state.lastComputedOjek = null;
+        if (targetId === "pickupLoc") upgradeVisitorLocationFromGpsCoords(lat, lng);
 
         const inp = document.getElementById(targetId);
         if (inp) {
@@ -1813,6 +1821,7 @@
           const lat = Number(pos.coords.latitude.toFixed(6));
           const lng = Number(pos.coords.longitude.toFixed(6));
           state.gpsCoords.pickupLoc = { lat, lng };
+          upgradeVisitorLocationFromGpsCoords(lat, lng);
           const pickInp = document.getElementById("pickupLoc");
           if (pickInp && !pickInp.value.trim()) {
             pickInp.value = `https://maps.google.com/?q=${lat},${lng}`;
@@ -1839,12 +1848,12 @@
     return `${y}-${m}-${d}`;
   }
 
-  function sanitizeCityStatKey(rawCity) {
-    const clean = String(rawCity || "Tidak Diketahui")
+  function sanitizeAreaStatKey(rawText) {
+    const clean = String(rawText || "Area Belum Terdeteksi")
       .replace(/[.#$/\[\]]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
-    return clean.slice(0, 50) || "Tidak Diketahui";
+    return clean.slice(0, 65) || "Area Belum Terdeteksi";
   }
 
   async function detectVisitorRegionInfo() {
@@ -1852,18 +1861,109 @@
       const res = await fetch("https://ipwho.is/", { cache: "no-store" });
       const data = await res.json();
       if (data && data.success !== false) {
-        const city = sanitizeCityStatKey(data.city || data.region || "Tidak Diketahui");
-        const region = sanitizeCityStatKey(data.region || "");
-        const country = sanitizeCityStatKey(data.country || "ID");
+        const city = sanitizeAreaStatKey(data.city || data.region || "Tidak Diketahui");
+        const region = sanitizeAreaStatKey(data.region || "");
+        const country = sanitizeAreaStatKey(data.country || "ID");
+        const label = region && region.toLowerCase() !== city.toLowerCase()
+          ? `${city}, ${region}`
+          : `${city} (${country})`;
         return {
-          cityKey: city,
-          label: region && region.toLowerCase() !== city.toLowerCase()
-            ? `${city}, ${region}`
-            : `${city} (${country})`
+          areaKey: sanitizeAreaStatKey(`IP - ${city}`),
+          label,
+          source: "IP"
         };
       }
     } catch (e) {}
-    return { cityKey: "Tidak Diketahui", label: "Tidak Diketahui" };
+    return {
+      areaKey: "IP - Tidak Diketahui",
+      label: "Tidak Diketahui",
+      source: "IP"
+    };
+  }
+
+  async function reverseGeocodeAreaName(lat, lng) {
+    try {
+      const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=15&addressdetails=1`;
+      const res = await fetch(url, { headers: { "Accept": "application/json" } });
+      const data = await res.json();
+      const addr = data?.address || {};
+      const kelDesa = addr.village || addr.suburb || addr.hamlet || addr.neighbourhood || "";
+      const kec = addr.city_district || addr.district || addr.subdistrict || addr.county || "";
+      const kotaKab = addr.city || addr.town || addr.regency || addr.state || "";
+
+      const parts = [kelDesa, kec, kotaKab]
+        .map(x => String(x || "").trim())
+        .filter((v, idx, arr) => v && arr.indexOf(v) === idx);
+
+      if (parts.length > 0) {
+        const displayLabel = parts.slice(0, 3).join(", ");
+        const keyBase = parts.slice(0, 2).join(" - ") || displayLabel;
+        return {
+          areaKey: sanitizeAreaStatKey(`GPS - ${keyBase}`),
+          label: sanitizeAreaStatKey(displayLabel),
+          source: "GPS",
+          coords: `${Number(lat).toFixed(4)}, ${Number(lng).toFixed(4)}`
+        };
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function getBrowserGpsQuick() {
+    if (!navigator.geolocation) return Promise.resolve(null);
+    return new Promise((resolve) => {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+        () => resolve(null),
+        { enableHighAccuracy: true, timeout: 4500, maximumAge: 60000 }
+      );
+    });
+  }
+
+  async function detectVisitorSpecificLocation() {
+    const gpsPt = await getBrowserGpsQuick();
+    if (gpsPt) {
+      const gpsArea = await reverseGeocodeAreaName(gpsPt.lat, gpsPt.lng);
+      if (gpsArea) return gpsArea;
+    }
+    return detectVisitorRegionInfo();
+  }
+
+  async function upgradeVisitorLocationFromGpsCoords(lat, lng) {
+    if (isAmanahAdminSession()) return;
+    try {
+      if (sessionStorage.getItem(GPS_UPGRADED_SESSION_KEY)) return;
+      sessionStorage.setItem(GPS_UPGRADED_SESSION_KEY, "1");
+    } catch (e) {}
+
+    const gpsArea = await reverseGeocodeAreaName(lat, lng);
+    if (!gpsArea || isAmanahAdminSession()) return;
+
+    runTransaction(analyticsRef, (current) => {
+      if (isAmanahAdminSession()) return current;
+      const prevObj = (current && typeof current === "object") ? current : {};
+      const prevByCity = (prevObj.byCity && typeof prevObj.byCity === "object")
+        ? { ...prevObj.byCity }
+        : {};
+      const existing = prevByCity[gpsArea.areaKey];
+      const existingCount = typeof existing === "number"
+        ? existing
+        : (Number(existing?.count) || 0);
+
+      prevByCity[gpsArea.areaKey] = {
+        label: gpsArea.label,
+        source: "GPS",
+        coords: gpsArea.coords || "",
+        count: existingCount + 1,
+        lastSeenAt: Date.now()
+      };
+
+      return {
+        ...prevObj,
+        byCity: prevByCity,
+        lastVisitedAt: Date.now()
+      };
+    }).catch(() => {});
   }
 
   function renderVisitorStats() {
@@ -1890,22 +1990,34 @@
     if (cityBox) {
       const entries = Object.entries(byCity)
         .map(([key, val]) => {
-          if (typeof val === "number") return { label: key, count: Number(val) || 0 };
+          if (typeof val === "number") {
+            const isGpsKey = key.startsWith("GPS - ");
+            return {
+              label: key.replace(/^(GPS|IP)\s*-\s*/i, ""),
+              source: isGpsKey ? "GPS" : "IP",
+              count: Number(val) || 0
+            };
+          }
+          const src = val?.source || (key.startsWith("GPS - ") ? "GPS" : "IP");
           return {
-            label: val?.label || key,
+            label: (val?.label || key).replace(/^(GPS|IP)\s*-\s*/i, ""),
+            source: src,
             count: Number(val?.count || 0)
           };
         })
         .filter(item => item.count > 0)
-        .sort((a, b) => b.count - a.count);
+        .sort((a, b) => {
+          if (a.source !== b.source) return a.source === "GPS" ? -1 : 1;
+          return b.count - a.count;
+        });
 
       if (entries.length === 0) {
-        cityBox.innerHTML = `<div style="color:var(--muted); font-weight:700;">🌍 Asal Kota/Daerah: Belum ada data kota tercatat.</div>`;
+        cityBox.innerHTML = `<div style="color:var(--muted); font-weight:700;">🌍 Sebaran Area Pengunjung: Belum ada data area tercatat.</div>`;
       } else {
-        cityBox.innerHTML = `<div style="font-weight:800; margin-bottom:5px; color:#064e3b;">🌍 Asal Kota / Daerah Pengunjung:</div>`
-          + entries.slice(0, 10).map(item => `
-            <div style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px dashed #e4e7ec;">
-              <span>${escapeHtml(item.label)}</span>
+        cityBox.innerHTML = `<div style="font-weight:800; margin-bottom:5px; color:#064e3b;">🌍 Sebaran Area Pengunjung (Desa/Kecamatan & Kota):</div>`
+          + entries.slice(0, 15).map(item => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:3.5px 0; border-bottom:1px dashed #e4e7ec;">
+              <span>${escapeHtml(item.label)} <span class="src-tag ${item.source === "GPS" ? "gps" : "ip"}">${item.source === "GPS" ? "GPS Spesifik" : "IP Jaringan"}</span></span>
               <strong>${item.count.toLocaleString("id-ID")}</strong>
             </div>
           `).join("");
@@ -1918,7 +2030,7 @@
       alert("Silakan login sebagai Admin terlebih dahulu untuk menghapus data pengunjung.");
       return;
     }
-    if (!confirm("Hapus dan reset jumlah pengunjung (total, hari ini, & asal kota) menjadi 0?")) return;
+    if (!confirm("Hapus dan reset jumlah pengunjung (total, hari ini, & sebaran area) menjadi 0?")) return;
 
     const todayKey = getTodayDateKey();
     const resetPayload = {
@@ -1939,7 +2051,7 @@
 
     try {
       await set(analyticsRef, resetPayload);
-      alert("✅ Statistik pengunjung dan asal kota berhasil direset.");
+      alert("✅ Statistik pengunjung dan sebaran area berhasil direset.");
     } catch (err) {
       console.error("Gagal mereset statistik pengunjung:", err?.code || err?.message || err);
       alert("⚠️ Gagal mereset statistik pengunjung di Firebase: " + (err?.message || "Periksa Rules Firebase."));
@@ -1948,23 +2060,23 @@
 
   async function recordSiteVisitOncePerSession() {
     syncAdminFlagFromUrlAndStorage();
-    if (isAmanahAdminSession()) {
-      return;
-    }
+    if (isAmanahAdminSession()) return;
 
     try {
       if (sessionStorage.getItem(VISIT_SESSION_KEY)) return;
       sessionStorage.setItem(VISIT_SESSION_KEY, "1");
     } catch (e) {}
 
-    const originInfo = await detectVisitorRegionInfo();
+    const originInfo = await detectVisitorSpecificLocation();
     if (isAmanahAdminSession()) return;
+
+    if (originInfo.source === "GPS") {
+      try { sessionStorage.setItem(GPS_UPGRADED_SESSION_KEY, "1"); } catch (e) {}
+    }
 
     const todayKey = getTodayDateKey();
     runTransaction(analyticsRef, (current) => {
-      if (isAmanahAdminSession()) {
-        return current;
-      }
+      if (isAmanahAdminSession()) return current;
 
       const baseTotal = Number(state.analytics?.totalViews || 0);
       const baseToday = state.analytics?.todayDate === todayKey
@@ -1979,13 +2091,15 @@
       const prevByCity = (prevObj.byCity && typeof prevObj.byCity === "object")
         ? { ...prevObj.byCity }
         : {};
-      const existingCity = prevByCity[originInfo.cityKey];
-      const existingCount = typeof existingCity === "number"
-        ? existingCity
-        : (Number(existingCity?.count) || 0);
+      const existingArea = prevByCity[originInfo.areaKey];
+      const existingCount = typeof existingArea === "number"
+        ? existingArea
+        : (Number(existingArea?.count) || 0);
 
-      prevByCity[originInfo.cityKey] = {
+      prevByCity[originInfo.areaKey] = {
         label: originInfo.label,
+        source: originInfo.source,
+        coords: originInfo.coords || "",
         count: existingCount + 1,
         lastSeenAt: Date.now()
       };
@@ -2408,10 +2522,6 @@
     return getDriverDeliveryStatus(drv).isReadyNow;
   }
 
-  function formatNowTime() {
-    return new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  }
-
   function refreshLiveStatusIndicator() {
     const syncTextEl = document.getElementById("syncText");
     const syncDotEl = document.getElementById("syncDot");
@@ -2707,6 +2817,7 @@
     try {
       const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { timeout: 5000, enableHighAccuracy: true }));
       const userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      upgradeVisitorLocationFromGpsCoords(userCoords.lat, userCoords.lng);
       let closestCity = null;
       let minDst = 999999;
       Object.entries(CITY_COORDS).forEach(([cityKey, refC]) => {
@@ -2780,6 +2891,7 @@
       (pos) => {
         const lat = pos.coords.latitude;
         const lng = pos.coords.longitude;
+        upgradeVisitorLocationFromGpsCoords(lat, lng);
         mapPickerState.lat = lat;
         mapPickerState.lng = lng;
         document.getElementById("mapLatInput").value = lat.toFixed(6);
@@ -3098,6 +3210,9 @@
     const mapsUrl = `https://maps.google.com/?q=${latStr},${lngStr}`;
 
     state.gpsCoords[mapPickerState.inputId] = { lat: latVal, lng: lngVal };
+    if (mapPickerState.inputId === "pickupLoc" || mapPickerState.inputId === "foodAddress") {
+      upgradeVisitorLocationFromGpsCoords(latVal, lngVal);
+    }
     if (mapPickerState.mode === "ojek") state.lastComputedOjek = null;
     else state.lastComputedFood = null;
     const targetInput = document.getElementById(mapPickerState.inputId);
@@ -3128,6 +3243,9 @@
         const lat = pos.coords.latitude.toFixed(6);
         const lng = pos.coords.longitude.toFixed(6);
         state.gpsCoords[inputId] = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        if (inputId === "pickupLoc" || inputId === "foodAddress") {
+          upgradeVisitorLocationFromGpsCoords(pos.coords.latitude, pos.coords.longitude);
+        }
         if (mode === "ojek") state.lastComputedOjek = null;
         else state.lastComputedFood = null;
         if (input) input.value = `https://maps.google.com/?q=${lat},${lng}`;
@@ -4594,43 +4712,38 @@
   };
 
   window.addDriver = function() {
+    if (!state.isAdmin) return;
     const name = document.getElementById("newDriverName").value.trim();
     const wa = normalizeWaNumber(document.getElementById("newDriverWa").value);
-    const pinInput = (document.getElementById("newDriverPin")?.value || "").trim();
-    const pin = pinInput || wa.slice(-4);
+    const rawPin = document.getElementById("newDriverPin").value.trim();
     const photoUrl = document.getElementById("newDriverPhoto").value.trim();
-    const city = document.getElementById("newDriverCitySelect").value;
+    const city = document.getElementById("newDriverCitySelect").value || "Bantaeng";
     const type = document.getElementById("newDriverType").value;
     const bikeRaw = document.getElementById("newDriverBike").value.trim();
     const docsNote = document.getElementById("newDriverDocsNote").value.trim();
     const verified = document.getElementById("newDriverVerified").checked;
-
-    if (!name || !wa) {
-      alert("Nama driver dan nomor WhatsApp wajib diisi.");
-      return;
-    }
-
-    const bikeDisplay = bikeRaw ? `${type} - ${bikeRaw}` : type;
+    if (!name || !wa) return alert("Nama & Nomor WA driver wajib diisi.");
+    if (rawPin && rawPin.length < 4) return alert("PIN Driver minimal harus 4 angka/karakter (atau kosongkan untuk otomatis 4 angka akhir WA).");
+    const pin = rawPin || wa.slice(-4);
     state.drivers.push({
       id: "drv_" + Date.now(),
       name,
       wa,
       pin,
       photoUrl,
-      bike: bikeDisplay,
+      bike: bikeRaw ? `${type} - ${bikeRaw}` : type,
       online: true,
       busy: false,
       busyUntil: 0,
       city,
       verified,
-      docsNote: docsNote || (verified ? "KTP, SIM & STNK Terverifikasi" : "Menunggu kelengkapan berkas")
+      docsNote: docsNote || (verified ? "KTP, SIM, STNK Aktif" : "Menunggu pemeriksaan berkas")
     });
-
     saveCachedDriversLocal(state.drivers);
     saveToCloud(["drivers"]);
     document.getElementById("newDriverName").value = "";
     document.getElementById("newDriverWa").value = "";
-    if (document.getElementById("newDriverPin")) document.getElementById("newDriverPin").value = "";
+    document.getElementById("newDriverPin").value = "";
     document.getElementById("newDriverPhoto").value = "";
     document.getElementById("newDriverBike").value = "";
     document.getElementById("newDriverDocsNote").value = "";
@@ -4638,12 +4751,13 @@
   };
 
   window.addMenu = function() {
+    if (!state.isAdmin) return;
     const name = document.getElementById("newMenuName").value.trim();
-    const shop = document.getElementById("newMenuShop").value.trim();
-    const price = parseInt(document.getElementById("newMenuPrice").value, 10);
-    const city = document.getElementById("newMenuCitySelect").value;
-    if (!name || !shop || !price) return alert("Lengkapi nama menu, nama warung, dan harga.");
-    state.menus.push({ id: "mnu_" + Date.now(), name, shop, price, city });
+    const shop = document.getElementById("newMenuShop").value.trim() || "Umum";
+    const price = Number(document.getElementById("newMenuPrice").value);
+    const city = document.getElementById("newMenuCitySelect").value || "Bantaeng";
+    if (!name || !price) return alert("Nama menu & harga wajib diisi.");
+    state.menus.push({ id: "mn_" + Date.now(), name, shop, price, city });
     saveToCloud(["menus"]);
     document.getElementById("newMenuName").value = "";
     document.getElementById("newMenuShop").value = "";
@@ -4653,337 +4767,196 @@
 
   function renderAdminCityDropdowns(options = {}) {
     const preserveFareInputs = Boolean(options.preserveFareInputs);
-    const dCity = document.getElementById("newDriverCitySelect");
-    const mCity = document.getElementById("newMenuCitySelect");
-    const fCity = document.getElementById("adminFareCitySelect");
-    const prevFareCity = fCity && fCity.value !== "__baru__" ? fCity.value : "";
-    const cities = mergeCitiesList(defaultData.cities, state.cities, [state.activeCity]);
+    const cities = mergeCitiesList(defaultData.cities, state.cities, Object.keys(state.fareConfig || {}));
     state.cities = cities;
+    const fareSel = document.getElementById("adminFareCitySelect");
+    const prevFareCity = fareSel ? fareSel.value : "";
 
-    [dCity, mCity].forEach(sel => {
+    ["adminFareCitySelect", "newDriverCitySelect", "newMenuCitySelect"].forEach(id => {
+      const sel = document.getElementById(id);
       if (!sel) return;
+      const cur = id === "adminFareCitySelect" ? prevFareCity : sel.value;
       sel.innerHTML = "";
       cities.forEach(c => {
         const opt = document.createElement("option");
         opt.value = c;
         opt.textContent = c;
+        if (cur === c || (!cur && c === state.activeCity)) opt.selected = true;
         sel.appendChild(opt);
       });
+      if (id === "adminFareCitySelect") {
+        const addOpt = document.createElement("option");
+        addOpt.value = "__baru__";
+        addOpt.textContent = "+ Tambah Kota Baru...";
+        if (cur === "__baru__") addOpt.selected = true;
+        sel.appendChild(addOpt);
+      }
     });
 
-    if (fCity) {
-      fCity.innerHTML = "";
-      cities.forEach(c => {
-        const opt = document.createElement("option");
-        opt.value = c;
-        opt.textContent = c;
-        if (prevFareCity && c === prevFareCity) opt.selected = true;
-        else if (!prevFareCity && c === state.activeCity) opt.selected = true;
-        fCity.appendChild(opt);
-      });
-      const optNew = document.createElement("option");
-      optNew.value = "__baru__";
-      optNew.textContent = "+ Tambah Kota Baru...";
-      fCity.appendChild(optNew);
-      if (!preserveFareInputs && !state.fareDirty) {
-        window.loadAdminFareInputs({ keepStatus: true });
-      }
+    if (!preserveFareInputs && !state.fareDirty) {
+      window.loadAdminFareInputs({ silentStatus: true });
     }
   }
 
   window.loadAdminFareInputs = function(options = {}) {
-    const keepStatus = Boolean(options.keepStatus);
+    const silentStatus = Boolean(options.silentStatus);
     const select = document.getElementById("adminFareCitySelect");
-    const newCityBox = document.getElementById("adminFareNewCityBox");
-    const newCityInp = document.getElementById("adminNewCityInline");
+    const newBox = document.getElementById("adminFareNewCityBox");
     if (!select) return;
+    const val = select.value;
 
     state.fareDirty = false;
-    if (!keepStatus) setTarifStatus("");
 
-    if (select.value === "__baru__") {
-      if (newCityBox) newCityBox.style.display = "block";
-      if (newCityInp) {
-        newCityInp.value = "";
-        newCityInp.focus();
+    if (val === "__baru__") {
+      if (newBox) newBox.style.display = "block";
+      const inlineInp = document.getElementById("adminNewCityInline");
+      if (inlineInp) {
+        inlineInp.value = "";
+        if (!silentStatus) inlineInp.focus();
       }
       document.getElementById("cityFareInput").value = 8000;
       document.getElementById("cityRadiusInput").value = 3;
       document.getElementById("extraPerKmInput").value = 2000;
+      if (!silentStatus) setTarifStatus("➕ Masukkan nama kota baru dan nominal tarifnya, lalu klik Simpan.", "info");
       return;
     }
 
-    if (newCityBox) newCityBox.style.display = "none";
-    const city = select.value || state.activeCity || "Bantaeng";
+    if (newBox) newBox.style.display = "none";
+    const city = val || state.activeCity || "Bantaeng";
     const cfg = getCityFareConfig(city);
-    document.getElementById("cityFareInput").value = Number(cfg.cityFare ?? 8000);
-    document.getElementById("cityRadiusInput").value = Number(cfg.cityRadiusKm ?? 3);
-    document.getElementById("extraPerKmInput").value = Number(cfg.extraPerKm ?? 2000);
+    document.getElementById("cityFareInput").value = Number(cfg.cityFare) || 8000;
+    document.getElementById("cityRadiusInput").value = Number(cfg.cityRadiusKm) || 3;
+    document.getElementById("extraPerKmInput").value = Number(cfg.extraPerKm) || 2000;
+    if (!silentStatus) setTarifStatus("", "ok");
   };
 
   window.saveFareSettings = async function() {
     if (!state.isAdmin) {
-      setTarifStatus("⚠️ Silakan login sebagai Admin terlebih dahulu untuk menyimpan tarif.", "err");
       alert("Silakan login sebagai Admin terlebih dahulu.");
       return;
     }
 
-    const selectEl = document.getElementById("adminFareCitySelect");
-    let city = selectEl ? selectEl.value : state.activeCity;
-    if (city === "__baru__") {
-      const inlineInp = document.getElementById("adminNewCityInline");
-      const newCityName = (inlineInp?.value || "").trim();
-      if (!newCityName) {
-        setTarifStatus("⚠️ Masukkan nama kota baru terlebih dahulu.", "err");
-        inlineInp?.focus();
+    const select = document.getElementById("adminFareCitySelect");
+    if (!select) return;
+
+    let targetCity = select.value;
+    if (targetCity === "__baru__") {
+      const inlineInput = document.getElementById("adminNewCityInline");
+      targetCity = (inlineInput?.value || "").trim();
+      if (!targetCity) {
+        setTarifStatus("⚠️ Mohon ketik nama kota baru terlebih dahulu.", "err");
+        alert("Mohon ketik nama kota baru terlebih dahulu.");
         return;
       }
-      city = newCityName;
-      state.cities = mergeCitiesList(state.cities, [city]);
-      if (inlineInp) inlineInp.value = "";
-      const newCityBox = document.getElementById("adminFareNewCityBox");
-      if (newCityBox) newCityBox.style.display = "none";
-    } else if (!city) {
-      city = state.activeCity || "Bantaeng";
+      const existingCity = state.cities.find(c => c.toLowerCase() === targetCity.toLowerCase());
+      if (existingCity) targetCity = existingCity;
     }
 
-    const fareVal = Number(document.getElementById("cityFareInput")?.value);
-    const radiusVal = Number(document.getElementById("cityRadiusInput")?.value);
-    const extraVal = Number(document.getElementById("extraPerKmInput")?.value);
+    const rawFare = Number(document.getElementById("cityFareInput").value);
+    const rawRadius = Number(document.getElementById("cityRadiusInput").value);
+    const rawExtra = Number(document.getElementById("extraPerKmInput").value);
 
-    const newCityFare = {
-      cityFare: Number.isFinite(fareVal) && fareVal >= 0 ? Math.round(fareVal) : 8000,
-      cityRadiusKm: Number.isFinite(radiusVal) && radiusVal >= 0 ? radiusVal : 3,
-      extraPerKm: Number.isFinite(extraVal) && extraVal >= 0 ? Math.round(extraVal) : 2000,
+    const cityFare = Number.isFinite(rawFare) && rawFare >= 0 ? rawFare : 8000;
+    const cityRadiusKm = Number.isFinite(rawRadius) && rawRadius >= 0 ? rawRadius : 3;
+    const extraPerKm = Number.isFinite(rawExtra) && rawExtra >= 0 ? rawExtra : 2000;
+
+    if (!state.fareConfig || typeof state.fareConfig !== "object") {
+      state.fareConfig = {};
+    }
+
+    const newFarePayload = {
+      cityFare,
+      cityRadiusKm,
+      extraPerKm,
       updatedAt: Date.now()
     };
 
-    const updatedFareConfig = {
-      ...(state.fareConfig || {}),
-      [city]: newCityFare
-    };
-    state.fareConfig = updatedFareConfig;
+    state.fareConfig[targetCity] = newFarePayload;
+    state.cities = mergeCitiesList(defaultData.cities, state.cities, [targetCity]);
     state.fareDirty = false;
-    state.lastComputedOjek = null;
-    state.lastComputedFood = null;
 
     try {
       const localMap = JSON.parse(localStorage.getItem("amanah_grab_fare_config_v1") || "{}") || {};
-      localMap[city] = newCityFare;
+      localMap[targetCity] = newFarePayload;
       localStorage.setItem("amanah_grab_fare_config_v1", JSON.stringify(localMap));
     } catch (e) {}
 
-    syncCityFareStrip(city);
-    initCitySelector();
-    renderAdminCityDropdowns({ preserveFareInputs: true });
-    if (selectEl) selectEl.value = city;
-    document.getElementById("cityFareInput").value = newCityFare.cityFare;
-    document.getElementById("cityRadiusInput").value = newCityFare.cityRadiusKm;
-    document.getElementById("extraPerKmInput").value = newCityFare.extraPerKm;
+    const newBox = document.getElementById("adminFareNewCityBox");
+    if (newBox) newBox.style.display = "none";
 
+    renderAdminCityDropdowns({ preserveFareInputs: true });
+    if (select) select.value = targetCity;
+
+    initCitySelector();
+    syncCityFareStrip(state.activeCity);
     window.updateOjekEstimate();
     window.renderCart();
-    renderTripMonitor();
 
-    setTarifStatus(
-      `⏳ Menyimpan tarif ${city}: Dasar Rp ${newCityFare.cityFare.toLocaleString("id-ID")} / ${newCityFare.cityRadiusKm} km (+Rp ${newCityFare.extraPerKm.toLocaleString("id-ID")}/km)...`,
-      "info"
-    );
-
-    const btnSave = document.getElementById("btnSaveFareCity");
-    if (btnSave) {
-      btnSave.disabled = true;
-      btnSave.textContent = "Menyimpan...";
+    const saveBtn = document.getElementById("btnSaveFareCity");
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Menyimpan...";
     }
+    setTarifStatus(`⏳ Menyimpan tarif untuk kota ${targetCity}...`, "info");
 
     try {
-      await update(ref(db, "amanah_grab_data"), {
-        cities: state.cities,
-        fareConfig: updatedFareConfig
-      });
+      await Promise.all([
+        set(ref(db, `amanah_grab_data/fareConfig/${targetCity}`), newFarePayload),
+        set(ref(db, "amanah_grab_data/cities"), state.cities)
+      ]);
       setTarifStatus(
-        `✅ Tarif ${city} tersimpan: Dasar Rp ${newCityFare.cityFare.toLocaleString("id-ID")} / ${newCityFare.cityRadiusKm} km (+Rp ${newCityFare.extraPerKm.toLocaleString("id-ID")}/km).`,
+        `✅ Berhasil disimpan! Tarif ${targetCity}: Dasar Rp ${cityFare.toLocaleString("id-ID")} (≤${cityRadiusKm} km) + Rp ${extraPerKm.toLocaleString("id-ID")}/km.`,
         "ok"
       );
-      alert(`✅ Tarif ongkir untuk ${city} berhasil disimpan!`);
     } catch (err) {
-      console.error("Gagal menyimpan tarif kota ke Firebase:", err);
-      const errMsg = err?.message || "Periksa koneksi internet atau Rules Firebase.";
+      console.error("Gagal simpan tarif ke Firebase:", err?.code || err?.message || err);
       setTarifStatus(
-        `⚠️ Tarif ${city} tersimpan di perangkat ini, namun gagal sinkron ke cloud: ${errMsg}`,
+        `⚠️ Tersimpan di perangkat ini, namun gagal sinkron ke Cloud (${err?.code || err?.message || "cek Rules Firebase"}).`,
         "err"
       );
-      alert(`⚠️ Tarif tersimpan di perangkat ini, tetapi gagal tersimpan ke cloud:\n${errMsg}`);
     } finally {
-      if (btnSave) {
-        btnSave.disabled = false;
-        btnSave.textContent = "Simpan Tarif untuk Kota Ini";
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Simpan Tarif untuk Kota Ini";
       }
     }
   };
 
-  function saveToCloud(keys = ["drivers", "menus", "fareConfig", "paymentConfig", "operatingHours", "cities", "googleMapsApiKey"]) {
-    const payload = {};
-    keys.forEach(k => { payload[k] = state[k]; });
-    update(appDataRef, payload).catch((err) => {
-      console.warn("Gagal menyimpan ke Firebase:", err?.message || err);
-    });
-  }
-
-  function syncAdminAuthUI(user) {
-    const isLoggedIn = Boolean(user);
-    state.isAdmin = isLoggedIn;
-    try {
-      if (isLoggedIn) {
-        localStorage.setItem(ADMIN_FLAG_KEY, "true");
-        localStorage.setItem(ADMIN_SESSION_FLAG_KEY, "1");
-      } else {
-        localStorage.removeItem(ADMIN_FLAG_KEY);
-        localStorage.removeItem(ADMIN_SESSION_FLAG_KEY);
-      }
-    } catch (e) {}
-
-    const loginBox = document.getElementById("adminLoginBox");
-    const dash = document.getElementById("adminDashboard");
-    const emailLabel = document.getElementById("adminEmailLabel");
-
-    if (loginBox) loginBox.style.display = isLoggedIn ? "none" : "block";
-    if (dash) dash.style.display = isLoggedIn ? "block" : "none";
-    if (emailLabel && user) {
-      emailLabel.textContent = `Login sebagai ${user.email} (Kunjungan Admin Dikecualikan)`;
-    }
-
-    if (isLoggedIn) {
-      setLoginFeedback("");
-      document.getElementById("danaNumberInput").value = state.paymentConfig.danaNumber || "";
-      document.getElementById("danaNameInput").value = state.paymentConfig.danaName || "";
-      document.getElementById("bankAccountInput").value = state.paymentConfig.bankAccount || "";
-      document.getElementById("bankHolderInput").value = state.paymentConfig.bankHolder || "";
-      document.getElementById("openHourInput").value = state.operatingHours.openHour ?? 6;
-      document.getElementById("closeHourInput").value = state.operatingHours.closeHour ?? 24;
-      document.getElementById("forceCloseSelect").value = state.operatingHours.forceClosed ? "closed" : "auto";
-      const gmapsInp = document.getElementById("googleMapsApiKeyInput");
-      const gmapsSt = document.getElementById("gmapsKeyStatusText");
-      if (gmapsInp) gmapsInp.value = state.googleMapsApiKey || "";
-      if (gmapsSt) {
-        gmapsSt.textContent = state.googleMapsApiKey
-          ? "✅ Google Maps API Key tersimpan."
-          : "✅ Mode peta gratis aktif (tanpa API Key berbayar).";
-      }
-      renderAdminCityDropdowns();
-      renderSheetApplicants();
-      renderAll();
-    } else {
-      window.renderHistorySection();
-    }
-  }
-
-  window.loginAdmin = async function() {
-    const emailEl = document.getElementById("adminEmailInput");
-    const passEl = document.getElementById("adminPassInput");
-    const btn = document.getElementById("btnLoginAdmin");
-    const email = (emailEl?.value || "").trim();
-    const pass = (passEl?.value || "").trim();
-
-    if (!email || !pass) {
-      setLoginFeedback("Masukkan email dan kata sandi Admin terlebih dahulu.");
+  function saveToCloud(keysToUpdate = null) {
+    if (!state.isAdmin) return;
+    if (Array.isArray(keysToUpdate) && keysToUpdate.length > 0) {
+      const updates = {};
+      keysToUpdate.forEach(k => { updates[k] = state[k]; });
+      update(appDataRef, updates).catch(err => console.warn("Gagal update sebagian ke Firebase:", err?.message || err));
       return;
     }
-
-    try {
-      localStorage.setItem(ADMIN_FLAG_KEY, "true");
-      localStorage.setItem(ADMIN_SESSION_FLAG_KEY, "1");
-    } catch (e) {}
-
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = "Memeriksa akun...";
-    }
-    setLoginFeedback("");
-
-    try {
-      const cred = await signInWithEmailAndPassword(auth, email, pass);
-      syncAdminAuthUI(cred.user);
-      if (passEl) passEl.value = "";
-    } catch (err) {
-      try {
-        localStorage.removeItem(ADMIN_FLAG_KEY);
-        localStorage.removeItem(ADMIN_SESSION_FLAG_KEY);
-      } catch (e) {}
-      console.error("Gagal login admin Firebase Auth:", err?.code || err?.message || err);
-      const code = String(err?.code || "");
-      let friendly = "Login gagal. Periksa email dan kata sandi Admin Anda.";
-      if (code.includes("invalid-email")) {
-        friendly = "Format email tidak valid.";
-      } else if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) {
-        friendly = "Email atau kata sandi salah. Pastikan akun Admin sudah dibuat di Firebase Authentication.";
-      } else if (code.includes("too-many-requests")) {
-        friendly = "Terlalu banyak percobaan login. Coba lagi beberapa saat.";
-      } else if (code.includes("network-request-failed")) {
-        friendly = "Koneksi internet bermasalah saat menghubungi Firebase Auth.";
-      }
-      setLoginFeedback(friendly);
-    } finally {
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = "Masuk ke Panel Kelola";
-      }
-    }
-  };
-
-  window.logoutAdmin = async function() {
-    state.isAdmin = false;
-    try {
-      localStorage.removeItem(ADMIN_FLAG_KEY);
-      localStorage.removeItem(ADMIN_SESSION_FLAG_KEY);
-    } catch (e) {}
-    try {
-      await signOut(auth);
-    } catch (e) {
-      console.warn("Error saat signOut:", e);
-    }
-    syncAdminAuthUI(null);
-  };
-
-  onAuthStateChanged(auth, (user) => {
-    syncAdminAuthUI(user);
-  });
-
-  window.switchTab = function(tabName, btnEl) {
-    state.activeTab = tabName;
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-    const targetSec = document.getElementById("tab-" + tabName);
-    if (targetSec) targetSec.classList.add("active");
-
-    const navKey = (tabName === "ojek" || tabName === "kuliner") ? "home" : tabName;
-    document.querySelectorAll(".nav-btn").forEach(b => {
-      b.classList.toggle("active", b.dataset.nav === navKey);
-    });
-
-    const fBar = document.getElementById("floatingCartBar");
-    if (fBar) {
-      if (tabName === "kuliner" && Object.keys(state.cart).length > 0) fBar.classList.add("show");
-      else fBar.classList.remove("show");
-    }
-
-    if (tabName === "ojek") {
-      initOrRefreshDirectBookingMap();
-      renderTripMonitor();
-    } else if (tabName === "kuliner") {
-      window.renderMenus();
-      window.renderCart();
-      renderCustomerOrderHistory();
-    } else if (tabName === "admin") {
-      window.renderHistorySection();
-      if (state.isAdmin) renderSheetApplicants();
-    } else if (tabName === "home") {
-      renderCustomerOrderHistory();
-    }
-  };
+    update(appDataRef, {
+      cities: state.cities,
+      drivers: state.drivers,
+      menus: state.menus,
+      fareConfig: state.fareConfig,
+      paymentConfig: state.paymentConfig,
+      operatingHours: state.operatingHours,
+      googleMapsApiKey: state.googleMapsApiKey
+    }).catch(err => console.warn("Gagal menyimpan ke Firebase:", err?.message || err));
+  }
 
   onValue(connectedRef, (snap) => {
     state.socketConnected = Boolean(snap.val());
     refreshLiveStatusIndicator();
+  });
+
+  onValue(analyticsRef, (snap) => {
+    const val = snap.val();
+    if (val && typeof val === "object") {
+      state.analytics = {
+        totalViews: Number(val.totalViews) || 0,
+        todayDate: String(val.todayDate || ""),
+        todayViews: Number(val.todayViews) || 0,
+        byCity: (val.byCity && typeof val.byCity === "object") ? val.byCity : {}
+      };
+      renderVisitorStats();
+    }
   });
 
   onValue(driverLocationsRef, (snap) => {
@@ -4993,139 +4966,264 @@
     renderCustomerOrderHistory();
   });
 
-  onValue(analyticsRef, (snap) => {
-    const val = snap.val();
-    if (val && typeof val === "object") {
-      state.analytics = {
-        totalViews: Number(val.totalViews) || 0,
-        todayDate: val.todayDate || "",
-        todayViews: Number(val.todayViews) || 0,
-        byCity: (val.byCity && typeof val.byCity === "object") ? val.byCity : {}
-      };
-      renderVisitorStats();
+  onValue(appDataRef, (snap) => {
+    state.cloudLoaded = true;
+    const d = snap.val();
+    if (!d) {
+      renderAll();
+      return;
     }
+    state.cities = mergeCitiesList(defaultData.cities, d.cities, Object.keys(d.fareConfig || {}), [state.activeCity]);
+    if (d.drivers !== undefined) {
+      state.drivers = parseDriversCollection(d.drivers);
+      saveCachedDriversLocal(state.drivers);
+    }
+    if (d.driverLocations && typeof d.driverLocations === "object") {
+      state.driverLocations = d.driverLocations;
+    }
+    if (d.analytics && typeof d.analytics === "object") {
+      state.analytics = {
+        totalViews: Number(d.analytics.totalViews) || 0,
+        todayDate: String(d.analytics.todayDate || ""),
+        todayViews: Number(d.analytics.todayViews) || 0,
+        byCity: (d.analytics.byCity && typeof d.analytics.byCity === "object") ? d.analytics.byCity : {}
+      };
+    }
+    state.menus = Array.isArray(d.menus) ? d.menus : (d.menus ? Object.values(d.menus) : defaultData.menus);
+    state.fareConfig = { ...defaultFareByCity, ...(d.fareConfig || {}) };
+    state.paymentConfig = d.paymentConfig || defaultData.paymentConfig;
+    state.operatingHours = d.operatingHours || defaultData.operatingHours;
+    state.googleMapsApiKey = d.googleMapsApiKey || "";
+
+    if (d.orders && typeof d.orders === "object") {
+      state.orders = Object.entries(d.orders).map(([fbKey, val]) => ({
+        ...(val || {}),
+        fbKey,
+        id: val?.id || fbKey
+      }));
+    } else if (Array.isArray(d.orders)) {
+      state.orders = d.orders.filter(Boolean).map((val, idx) => ({
+        ...val,
+        fbKey: String(idx),
+        id: val.id || String(idx)
+      }));
+    } else {
+      state.orders = [];
+    }
+
+    const myIds = loadMyCustomerOrderIds();
+    const activeMyOrder = state.orders
+      .slice()
+      .reverse()
+      .find(o => myIds.includes(String(o.id || "")) && String(o.status || "").toLowerCase() !== "selesai");
+    if (activeMyOrder && !state.trackedOrderId) {
+      state.trackedOrderId = activeMyOrder.id;
+      state.lastTripDriverName = activeMyOrder.driverName || "";
+      state.lastTripDriverId = activeMyOrder.driverId || "";
+      state.lastTripService = activeMyOrder.type || "Pengantaran";
+      state.tripStage = typeof activeMyOrder.trackingStage === "number" ? activeMyOrder.trackingStage : 2;
+      if (activeMyOrder.pickupCoords) state.gpsCoords.pickupLoc = activeMyOrder.pickupCoords;
+      if (activeMyOrder.dropoffCoords) state.gpsCoords.dropoffLoc = activeMyOrder.dropoffCoords;
+    }
+
+    if (state.isAdmin) {
+      const openInp = document.getElementById("openHourInput");
+      const closeInp = document.getElementById("closeHourInput");
+      const forceSel = document.getElementById("forceCloseSelect");
+      if (openInp && document.activeElement !== openInp) openInp.value = state.operatingHours.openHour ?? 6;
+      if (closeInp && document.activeElement !== closeInp) closeInp.value = state.operatingHours.closeHour ?? 24;
+      if (forceSel && document.activeElement !== forceSel) forceSel.value = state.operatingHours.forceClosed ? "closed" : "auto";
+
+      const keyInp = document.getElementById("googleMapsApiKeyInput");
+      if (keyInp && document.activeElement !== keyInp) keyInp.value = state.googleMapsApiKey;
+
+      const danaNumInp = document.getElementById("danaNumberInput");
+      const danaNameInp = document.getElementById("danaNameInput");
+      const bankAccInp = document.getElementById("bankAccountInput");
+      const bankHoldInp = document.getElementById("bankHolderInput");
+      if (danaNumInp && document.activeElement !== danaNumInp) danaNumInp.value = state.paymentConfig.danaNumber || "";
+      if (danaNameInp && document.activeElement !== danaNameInp) danaNameInp.value = state.paymentConfig.danaName || "";
+      if (bankAccInp && document.activeElement !== bankAccInp) bankAccInp.value = state.paymentConfig.bankAccount || "";
+      if (bankHoldInp && document.activeElement !== bankHoldInp) bankHoldInp.value = state.paymentConfig.bankHolder || "";
+    }
+
+    renderAll({ preserveFareInputs: true });
+    if (state.activeTab === "ojek") {
+      initOrRefreshDirectBookingMap();
+    }
+  }, (err) => {
+    console.warn("Firebase onValue error:", err?.code || err?.message || err);
+    refreshLiveStatusIndicator();
+    renderAll({ preserveFareInputs: true });
   });
 
-  onValue(appDataRef, (snap) => {
-    const val = snap.val();
-    state.cloudLoaded = true;
-    refreshLiveStatusIndicator();
+  onAuthStateChanged(auth, (user) => {
+    state.isAdmin = Boolean(user);
+    const loginBox = document.getElementById("adminLoginBox");
+    const dashboard = document.getElementById("adminDashboard");
+    const emailLabel = document.getElementById("adminEmailLabel");
 
-    if (val && typeof val === "object") {
-      state.cities = mergeCitiesList(defaultData.cities, val.cities, state.cities, [state.activeCity]);
-      if (val.drivers !== undefined) {
-        const parsedCloudDrivers = parseDriversCollection(val.drivers);
-        if (parsedCloudDrivers.length > 0 || !Array.isArray(state.drivers) || state.drivers.length === 0) {
-          state.drivers = parsedCloudDrivers;
-          if (parsedCloudDrivers.length > 0) saveCachedDriversLocal(parsedCloudDrivers);
-        }
-      }
-      if (val.driverLocations && typeof val.driverLocations === "object") {
-        state.driverLocations = val.driverLocations;
-      }
-      if (val.analytics && typeof val.analytics === "object") {
-        state.analytics = {
-          totalViews: Number(val.analytics.totalViews) || 0,
-          todayDate: val.analytics.todayDate || "",
-          todayViews: Number(val.analytics.todayViews) || 0,
-          byCity: (val.analytics.byCity && typeof val.analytics.byCity === "object") ? val.analytics.byCity : {}
-        };
-      }
-      if (val.menus) state.menus = Array.isArray(val.menus) ? val.menus : Object.values(val.menus);
-      if (val.fareConfig && typeof val.fareConfig === "object") {
-        const mergedFares = { ...defaultFareByCity };
-        try {
-          const localMap = JSON.parse(localStorage.getItem("amanah_grab_fare_config_v1") || "{}") || {};
-          Object.entries(localMap).forEach(([lk, lv]) => {
-            if (lv && typeof lv === "object") mergedFares[lk] = { ...lv };
-          });
-        } catch (e) {}
-        Object.entries(val.fareConfig).forEach(([ck, cv]) => {
-          if (!cv || typeof cv !== "object") return;
-          const prev = mergedFares[ck];
-          if (!prev || Number(cv.updatedAt || 0) >= Number(prev.updatedAt || 0)) {
-            mergedFares[ck] = { ...cv };
-          }
-        });
-        state.fareConfig = mergedFares;
-      }
-      if (val.paymentConfig) state.paymentConfig = { ...defaultData.paymentConfig, ...val.paymentConfig };
-      if (val.operatingHours) state.operatingHours = { ...defaultData.operatingHours, ...val.operatingHours };
-      state.googleMapsApiKey = val.googleMapsApiKey || state.googleMapsApiKey || "";
-      if (val.orders && typeof val.orders === "object") {
-        state.orders = Object.entries(val.orders).map(([fbKey, oVal]) => ({
-          ...(oVal || {}),
-          id: (oVal && oVal.id) || fbKey,
-          fbKey
-        }));
-      } else {
-        state.orders = [];
-      }
-      renderAll({ preserveFareInputs: state.fareDirty });
+    if (user) {
+      try {
+        localStorage.setItem(ADMIN_FLAG_KEY, "true");
+        localStorage.setItem(ADMIN_SESSION_FLAG_KEY, "1");
+      } catch (e) {}
+      state.fareDirty = false;
+      if (loginBox) loginBox.style.display = "none";
+      if (dashboard) dashboard.style.display = "block";
+      if (emailLabel) emailLabel.textContent = `Login sebagai: ${user.email || "Admin"} (Kunjungan Admin Dikecualikan)`;
+      renderSheetApplicants();
+      renderAll();
     } else {
-      set(appDataRef, defaultData).catch(() => {});
+      if (loginBox) loginBox.style.display = "block";
+      if (dashboard) dashboard.style.display = "none";
       renderAll();
     }
   });
 
-  window.renderPaymentInfo("ojekPaymentMethod", "ojekPaymentDetails");
-  window.renderPaymentInfo("foodPaymentMethod", "foodPaymentDetails");
-  renderAll();
-  recordSiteVisitOncePerSession();
-  detectUserCityAutomatically();
-  window.loadGoogleSheetsData();
+  window.loginAdmin = async function() {
+    const email = (document.getElementById("adminEmailInput")?.value || "").trim();
+    const pass = (document.getElementById("adminPassInput")?.value || "").trim();
+    const btn = document.getElementById("btnLoginAdmin");
+    setLoginFeedback("");
+
+    if (!email || !pass) {
+      setLoginFeedback("Email dan Kata Sandi Admin wajib diisi.");
+      return;
+    }
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Memeriksa akun...";
+    }
+
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+      setLoginFeedback("");
+    } catch (err) {
+      const code = err?.code || "";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+        setLoginFeedback("Email atau kata sandi Admin salah.");
+      } else if (code === "auth/invalid-email") {
+        setLoginFeedback("Format alamat email tidak valid.");
+      } else if (code === "auth/too-many-requests") {
+        setLoginFeedback("Terlalu banyak percobaan gagal. Coba beberapa saat lagi.");
+      } else {
+        setLoginFeedback("Gagal login: " + (err?.message || "Periksa koneksi internet Anda."));
+      }
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Masuk ke Panel Kelola";
+      }
+    }
+  };
+
+  window.logoutAdmin = async function() {
+    try {
+      await signOut(auth);
+      try {
+        localStorage.removeItem(ADMIN_FLAG_KEY);
+        localStorage.removeItem(ADMIN_SESSION_FLAG_KEY);
+      } catch (e) {}
+      state.isAdmin = false;
+    } catch (e) {}
+  };
+
+  window.switchTab = function(tabName, btnEl) {
+    state.activeTab = tabName;
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById("tab-" + tabName)?.classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) {
+      btnEl.classList.add("active");
+    } else {
+      const matchBtn = document.querySelector(`.nav-btn[data-nav="${tabName}"]`);
+      if (matchBtn) matchBtn.classList.add("active");
+    }
+    const fc = document.getElementById("floatingCartBar");
+    if (fc) {
+      fc.classList.toggle("show", tabName === "kuliner" && Object.keys(state.cart).length > 0);
+    }
+    if (tabName === "ojek") {
+      initOrRefreshDirectBookingMap();
+      renderTripMonitor();
+    }
+  };
 
   setInterval(() => {
-    renderDrivers();
+    let anyExpired = false;
+    const now = Date.now();
+    state.drivers.forEach((drv, idx) => {
+      if (drv.busy && Number(drv.busyUntil || 0) > 0 && Number(drv.busyUntil) <= now) {
+        drv.busy = false;
+        drv.busyUntil = 0;
+        anyExpired = true;
+        update(ref(db, `amanah_grab_data/drivers/${idx}`), { busy: false, busyUntil: 0 }).catch(() => {});
+      }
+    });
+    if (anyExpired) saveCachedDriversLocal(state.drivers);
     applyOperatingHoursUI();
+    renderDrivers();
     renderTripMonitor();
     renderCustomerOrderHistory();
+    if (state.isAdmin) renderAdminDriverList();
   }, 15000);
+
+  initCitySelector();
+  syncCityFareStrip(state.activeCity);
+  renderAll();
+  window.loadGoogleSheetsData();
+  detectUserCityAutomatically();
+  recordSiteVisitOncePerSession();
 </script>
 
-<div class="map-picker-modal" id="mapPinModal">
+<!-- Modal Tandai Titik Peta -->
+<div class="map-picker-modal" id="mapPinModal" onclick="if(event.target===this) closeMapPinModal()">
   <div class="map-picker-box">
     <div class="map-picker-header">
-      <h3 id="mapModalTitle">🗺️ Pilih & Tandai Titik di Maps</h3>
+      <h3 id="mapModalTitle">🗺️ Cari & Tandai Titik Lokasi</h3>
       <button type="button" class="map-close-btn" onclick="closeMapPinModal()">✕ Tutup</button>
     </div>
-
+    <p style="font-size:10.5px; color:var(--muted); margin-bottom:7px; line-height:1.35;">
+      Cari nama tempat atau <strong>ketuk langsung pada peta</strong> untuk menandai lokasi.
+    </p>
     <div class="map-search-row">
-      <input type="text" id="mapSearchQuery" placeholder="Ketik nama tempat, jalan, atau koordinat..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
-      <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">Cari</button>
+      <input type="text" id="mapSearchQuery" placeholder="Ketik nama tempat, desa, pasar..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceOnMap();}" />
+      <button type="button" class="btn btn-primary" onclick="searchPlaceOnMap()">🔍 Cari</button>
     </div>
-
-    <div class="form-group" style="margin-bottom:7px;">
-      <label style="margin-bottom:2px;">Label Lokasi (Opsional)</label>
-      <input type="text" id="mapLabelInput" placeholder="Contoh: Rumah, Pasar Sentral, Warkop..." />
-    </div>
-
     <div class="map-canvas-wrap">
-      <div class="map-layer-bar" role="group" aria-label="Tampilan Peta">
+      <div class="map-layer-bar" role="group" aria-label="Pilih Tampilan Peta">
         <button type="button" class="map-layer-btn active" data-layer="street" onclick="switchRealisticMapLayer('street')">🗺️ Jalan</button>
         <button type="button" class="map-layer-btn" data-layer="satellite" onclick="switchRealisticMapLayer('satellite')">🛰️ Satelit</button>
         <button type="button" class="map-layer-btn" data-layer="terrain" onclick="switchRealisticMapLayer('terrain')">⛰️ Medan</button>
       </div>
-      <button type="button" class="map-locate-btn" title="Pusatkan ke Lokasi GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
-      <div id="googlePickerMap" style="width:100%; height:100%; z-index:1;"></div>
+      <button type="button" class="map-locate-btn" title="Lokasi GPS Saya" onclick="centerMapToMyGPS()">🎯</button>
+      <div id="googlePickerMap" style="width:100%; height:100%;"></div>
     </div>
-
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px; font-size:10.5px; color:#475467;">
-      <span id="mapPreviewStatus" style="font-weight:600;">Ketuk pada peta atau geser pin untuk menandai titik.</span>
-      <a id="mapExternalLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer"
-         style="font-weight:800; color:#1d4ed8; text-decoration:none; white-space:nowrap;">Buka Google Maps ↗</a>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:6px; flex-wrap:wrap;">
+      <span id="mapPreviewStatus" style="font-size:10px; color:#047857; font-weight:700;">Ketuk peta untuk menandai titik...</span>
+      <a id="mapExternalLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="gmaps-app-link-btn">Buka di Maps ↗</a>
     </div>
-
+    <div class="form-group" style="margin-top:7px; margin-bottom:0;">
+      <label>Nama Patokan / Alamat Singkat (Opsional)</label>
+      <input type="text" id="mapLabelInput" placeholder="Contoh: Depan Masjid / Pasar Sentral..." />
+    </div>
     <div class="coord-grid">
-      <input type="text" id="mapLatInput" placeholder="Latitude (contoh: -5.546900)" oninput="previewMapFromInputs()" />
-      <input type="text" id="mapLngInput" placeholder="Longitude (contoh: 119.949800)" oninput="previewMapFromInputs()" />
+      <div>
+        <label>Latitude</label>
+        <input type="number" id="mapLatInput" step="any" oninput="previewMapFromInputs()" />
+      </div>
+      <div>
+        <label>Longitude</label>
+        <input type="number" id="mapLngInput" step="any" oninput="previewMapFromInputs()" />
+      </div>
     </div>
-
     <div class="map-actions-row">
-      <button type="button" class="btn btn-primary" onclick="confirmMapPinLocation()">✅ Gunakan Titik Lokasi Ini</button>
+      <button type="button" class="btn btn-primary" onclick="confirmMapPinLocation()">✅ Gunakan Titik Ini</button>
     </div>
   </div>
 </div>
 
 </body>
-  </html>
+                                                         </html>
