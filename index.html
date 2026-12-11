@@ -4773,6 +4773,11 @@
     const verifyBadgeHtml = isVerified
       ? `<span class="verified-badge">✅ Terverifikasi</span>`
       : `<span class="unverified-badge">⏳ Verifikasi</span>`;
+    const cleanDriverDana = window.normalizeDanaNumber(drv.danaNumber || "");
+    const driverDanaHolder = (drv.danaHolderName || drv.name || "").trim();
+    const driverDanaLineHtml = cleanDriverDana
+      ? `<div style="font-size:10px; color:#0369a1; font-weight:700; margin-top:2px;">💙 DANA Driver: ${escapeHtml(cleanDriverDana)}${driverDanaHolder ? ` (a.n ${escapeHtml(driverDanaHolder)})` : ""}</div>`
+      : `<div style="font-size:9.5px; color:var(--muted); margin-top:2px;">💙 DANA Driver: Belum diatur (pakai DANA pengelola)</div>`;
 
     let actionBtnHtml = "";
     let statusBadgeHtml = `<span class="badge badge-offline">Offline</span>`;
@@ -4794,6 +4799,7 @@
           ${verifyBadgeHtml}
         </div>
         <p>${escapeHtml(drv.bike)} • ${escapeHtml(drv.city || "Bantaeng")}${escapeHtml(todayBadgeText)}</p>
+        ${driverDanaLineHtml}
       </div>
       <div class="driver-right-col">
         ${actionBtnHtml}
@@ -4906,7 +4912,9 @@
           const veh = getVehicleVisual(d.bike);
           const opt = document.createElement("option");
           opt.value = d.id;
-          opt.textContent = `${veh.icon} ${d.name} (${d.bike}) — Siap`;
+          const dDana = window.normalizeDanaNumber(d.danaNumber || "");
+          const danaLabel = dDana ? ` • DANA: ${dDana}` : "";
+          opt.textContent = `${veh.icon} ${d.name} (${d.bike})${danaLabel} — Siap`;
           if (d.id === prevFoodDriver) opt.selected = true;
           selectEl.appendChild(opt);
         });
@@ -6602,10 +6610,16 @@
     state.drivers[idx].danaHolderName = danaHolderName;
     saveCachedDriversLocal(state.drivers);
 
-    await update(ref(db, `amanah_grab_data/drivers/${idx}`), {
-      danaNumber,
-      danaHolderName
-    }).catch(() => {});
+    // Pastikan sinkronisasi ke Firebase tepat pada entri dengan ID driver yang cocok
+    const targetIdx = state.drivers.findIndex(d => d.id === drv.id);
+    if (targetIdx !== -1 && state.drivers[targetIdx]?.id === drv.id) {
+      await update(ref(db, `amanah_grab_data/drivers/${targetIdx}`), {
+        id: drv.id,
+        danaNumber,
+        danaHolderName
+      }).catch(() => {});
+    }
+    saveToCloud(["drivers"]);
 
     alert(danaNumber ? `✅ Nomor DANA (${danaNumber}) tersimpan.` : "✅ Data DANA diperbarui.");
     renderAll();
@@ -6831,4 +6845,4 @@
 </div>
 
 </body>
-          </html>
+  </html>
