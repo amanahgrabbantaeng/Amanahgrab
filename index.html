@@ -1147,7 +1147,7 @@
 
       <div class="form-group">
         <label>Kurir / Driver Pengantar (<span id="cityFoodCountLabel">0</span> siap)</label>
-        <select id="foodDriverSelect"></select>
+        <select id="foodDriverSelect" onchange="renderPaymentInfo('foodPaymentMethod', 'foodPaymentDetails')"></select>
       </div>
 
       <div class="form-row-2">
@@ -1453,6 +1453,87 @@
     </div>
   </section>
 
+  <!-- =========================================================
+       HALAMAN KHUSUS MITRA DRIVER (LOGIN PIN, TERIMA & SELESAIKAN ORDER)
+       ========================================================= -->
+  <section id="tab-driver" class="section">
+    <div class="booking-page-header">
+      <button type="button" class="btn-back-home" onclick="goToSuperAppHome()">← Beranda</button>
+      <div>
+        <div class="booking-header-title">🛵 Panel Mitra Driver</div>
+        <div class="booking-header-sub">Masuk dengan No. WA & PIN Driver Anda</div>
+      </div>
+    </div>
+
+    <div class="card" id="driverLoginBox">
+      <div class="card-title">🔑 Masuk Akun Mitra Driver</div>
+      <p style="font-size:10.5px; color:var(--muted); margin-bottom:8px; line-height:1.35;">
+        Masukkan <strong>Nomor WhatsApp</strong> terdaftar dan <strong>PIN Driver</strong> (default: 4 angka terakhir No. WA) untuk menerima & menyelesaikan pesanan.
+      </p>
+      <div class="form-group">
+        <label for="driverLoginWaInput">Nomor WhatsApp Driver</label>
+        <input type="tel" id="driverLoginWaInput" placeholder="Contoh: 0812xxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label for="driverLoginPinInput">PIN Driver (4–6 Angka)</label>
+        <input type="password" id="driverLoginPinInput" inputmode="numeric" maxlength="8" placeholder="Masukkan PIN Driver..." />
+      </div>
+      <p id="driverLoginFeedback" style="font-size:10.5px; color:var(--danger); margin-bottom:7px; display:none; font-weight:700;"></p>
+      <button type="button" class="btn btn-primary" onclick="loginDriverPortal()">🔓 Masuk Panel Driver</button>
+    </div>
+
+    <div id="driverPortalDashboard" style="display:none;">
+      <div class="card" style="background:var(--primary-soft); border-color:#a6f4c5;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <strong id="driverPortalNameLabel" style="color:var(--primary-dark); font-size:12.5px;">🛵 Driver Aktif</strong>
+            <p id="driverPortalSubLabel" style="font-size:10.5px; color:#15803d;">Armada • Kota</p>
+          </div>
+          <button type="button" class="btn-danger" onclick="logoutDriverPortal()">Keluar</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin-top:8px;">
+          <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="driverPortalSetStatus('READY')">🟢 Siap Terima</button>
+          <button type="button" class="btn-edit" style="width:100%; padding:6px 4px; font-weight:800;" onclick="driverPortalSetStatus('BUSY')">🟡 Mengantar</button>
+          <button type="button" class="btn-danger" style="width:100%; padding:6px 4px; font-weight:800;" onclick="driverPortalSetStatus('OFFLINE')">⚫ Offline</button>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:#93c5fd; background:#eff6ff;">
+        <div class="card-title">
+          <span>📦 Pesanan Masuk / Sedang Diantar</span>
+          <button type="button" class="btn-track" onclick="driverPortalShareGps()">📡 Kirim Lokasi GPS</button>
+        </div>
+        <div id="driverPortalActiveOrders">
+          <p style="font-size:10.5px; color:var(--muted);">Belum ada pesanan aktif untuk Anda saat ini.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💳 Nomor DANA Penerima Pembayaran</div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="driverPortalDanaInput">Nomor DANA Anda</label>
+            <input type="tel" id="driverPortalDanaInput" inputmode="numeric" placeholder="0812xxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label for="driverPortalDanaNameInput">Atas Nama DANA</label>
+            <input type="text" id="driverPortalDanaNameInput" placeholder="Nama akun DANA..." />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="driverPortalSaveDana()">💾 Simpan Nomor DANA Saya</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🧾 Riwayat Pengantaran Saya</span>
+          <span class="badge badge-online" id="driverPortalDoneCountBadge">0 Selesai</span>
+        </div>
+        <div id="driverPortalHistoryList"></div>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <div class="floating-cart" id="floatingCartBar">
@@ -1467,6 +1548,10 @@
   <button class="nav-btn active" data-nav="home" onclick="switchTab('home', this)">
     <span class="icon">🏠</span>
     <span>Beranda</span>
+  </button>
+  <button class="nav-btn" data-nav="driver" onclick="switchTab('driver', this)">
+    <span class="icon">🛵</span>
+    <span>Driver</span>
   </button>
   <button class="nav-btn" data-nav="admin" onclick="switchTab('admin', this)">
     <span class="icon">⚙️</span>
@@ -2017,12 +2102,22 @@
     if (modal) modal.classList.remove("show");
   };
 
+  window.normalizeDanaNumber = function(rawVal) {
+    if (!rawVal) return "";
+    let cleaned = String(rawVal).replace(/[^\d+]/g, "");
+    if (cleaned.startsWith("+62")) cleaned = "0" + cleaned.slice(3);
+    else if (cleaned.startsWith("62")) cleaned = "0" + cleaned.slice(2);
+    return cleaned.replace(/\D/g, "");
+  };
+
   window.submitPartnerRegistration = async function() {
     const city = (document.getElementById("partnerCitySelect")?.value || "").trim();
     const name = (document.getElementById("partnerNameInput")?.value || "").trim();
     const wa = normalizeWaNumber(document.getElementById("partnerWaInput")?.value || "");
     const vehType = document.getElementById("partnerVehicleType")?.value || "Motor";
     const plate = (document.getElementById("partnerPlateInput")?.value || "").trim();
+    const danaNumber = window.normalizeDanaNumber(document.getElementById("partnerDanaInput")?.value || "");
+    const danaHolderName = (document.getElementById("partnerDanaNameInput")?.value || "").trim() || name;
 
     if (!city) {
       alert("⚠️ Wajib pilih wilayah kota operasional terlebih dahulu.");
@@ -2047,6 +2142,8 @@
       city,
       vehicle: vehType,
       plate,
+      danaNumber,
+      danaHolderName,
       detectedCity: partnerDetectionState.nearestCity || "",
       detectedAreaLabel: partnerDetectionState.areaLabel || "",
       detectedCoords: (Number.isFinite(partnerDetectionState.lat) && Number.isFinite(partnerDetectionState.lng))
@@ -2063,9 +2160,11 @@
     try {
       await push(ref(db, "amanah_grab_data/driverApplicants"), applicantData);
       alert(`✅ Pendaftaran mitra untuk wilayah ${city} berhasil dikirim. Menunggu verifikasi Admin.`);
-      document.getElementById("partnerNameInput").value = "";
-      document.getElementById("partnerWaInput").value = "";
-      document.getElementById("partnerPlateInput").value = "";
+      if (document.getElementById("partnerNameInput")) document.getElementById("partnerNameInput").value = "";
+      if (document.getElementById("partnerWaInput")) document.getElementById("partnerWaInput").value = "";
+      if (document.getElementById("partnerPlateInput")) document.getElementById("partnerPlateInput").value = "";
+      if (document.getElementById("partnerDanaInput")) document.getElementById("partnerDanaInput").value = "";
+      if (document.getElementById("partnerDanaNameInput")) document.getElementById("partnerDanaNameInput").value = "";
       window.closePartnerRegisterModal();
     } catch (err) {
       alert("⚠️ Gagal mengirim pendaftaran: " + (err?.message || "Periksa koneksi/aturan Firebase."));
@@ -2150,6 +2249,8 @@
       name: item.name,
       wa: normalizeWaNumber(item.wa),
       bike: `${item.vehicle} - ${item.plate}`,
+      danaNumber: window.normalizeDanaNumber(item.danaNumber || ""),
+      danaHolderName: (item.danaHolderName || item.name || "").trim(),
       online: true,
       busy: false,
       busyUntil: 0,
@@ -4317,11 +4418,26 @@
     const box = document.getElementById(boxId);
     if (!box) return;
     const p = state.paymentConfig || {};
+
+    let targetDrv = null;
+    if (selectId === "foodPaymentMethod") {
+      const foodDrvId = document.getElementById("foodDriverSelect")?.value || "";
+      targetDrv = (state.drivers || []).find(d => d.id === foodDrvId) || null;
+    } else {
+      targetDrv = (state.drivers || []).find(d => d.id === state.selectedDriverId) || null;
+    }
+
     if (method === "DANA") {
       box.style.display = "block";
-      box.innerHTML = p.danaNumber
-        ? `💙 <strong>Transfer DANA:</strong> ${escapeHtml(p.danaNumber)} • a.n <strong>${escapeHtml(p.danaName || "-")}</strong>`
-        : `💙 Pembayaran via <strong>DANA</strong> — Konfirmasi ke driver via WA.`;
+      const drvDana = window.normalizeDanaNumber(targetDrv?.danaNumber || "");
+      const drvHolder = (targetDrv?.danaHolderName || targetDrv?.name || "").trim();
+      if (drvDana) {
+        box.innerHTML = `💙 <strong>DANA Driver (${escapeHtml(drvHolder || "Kurir")}):</strong> ${escapeHtml(drvDana)} • a.n <strong>${escapeHtml(drvHolder)}</strong><br><span style="font-size:9px; color:#047857;">Transfer langsung masuk ke akun DANA driver yang mengantar.</span>`;
+      } else if (p.danaNumber) {
+        box.innerHTML = `💙 <strong>DANA Pengelola / Admin:</strong> ${escapeHtml(p.danaNumber)} • a.n <strong>${escapeHtml(p.danaName || "-")}</strong><br><span style="font-size:9px; color:#92400e;">Driver belum menyetor nomor DANA; sementara diarahkan ke DANA pengelola.</span>`;
+      } else {
+        box.innerHTML = `💙 Pembayaran via <strong>DANA</strong> — Driver belum menyetor nomor DANA, silakan konfirmasi ke driver via WA.`;
+      }
     } else if (method === "Transfer Bank") {
       box.style.display = "block";
       box.innerHTML = p.bankAccount
@@ -5538,10 +5654,12 @@
                 ${isVerified ? `<span class="verified-badge">✅ Terverifikasi</span>` : `<span class="unverified-badge">⏳ Menunggu Surat</span>`}
               </div>
               <div style="font-size:9.5px; color:var(--muted);">${escapeHtml(d.bike)} • WA: ${escapeHtml(d.wa)} • PIN: ${escapeHtml(String(d.pin || normalizeWaNumber(d.wa).slice(-4) || "1234"))}</div>
+              <div style="font-size:9.5px; color:#0369a1;">💳 DANA: <strong>${d.danaNumber ? escapeHtml(d.danaNumber) : "Belum ada"}</strong>${d.danaHolderName ? ` (${escapeHtml(d.danaHolderName)})` : ""}</div>
               ${d.docsNote ? `<div style="font-size:9px; color:#047857; word-break:break-all;">📄 ${escapeHtml(d.docsNote)}</div>` : ""}
             </div>
           </div>
           <div class="admin-actions">
+            <button type="button" class="btn-track" onclick="adminEditDriverDana(${idx})">💳 DANA</button>
             <button type="button" class="btn-edit" onclick="toggleVerifyDriver(${idx})">${isVerified ? "Batalkan Verif" : "✅ Verifikasi"}</button>
             <button type="button" class="btn-ready" onclick="adminSetDriverReady(${idx})">Siap</button>
             <button type="button" class="btn-edit" onclick="toggleDriverOnline(${idx})">${d.online ? "Off" : "On"}</button>
@@ -6284,6 +6402,291 @@
       renderFirebaseApplicantsInAdmin();
       renderSheetApplicants();
     }
+    if (typeof renderDriverPortal === "function") {
+      renderDriverPortal();
+    }
+    renderPaymentInfo("ojekPaymentMethod", "ojekPaymentDetails");
+    renderPaymentInfo("foodPaymentMethod", "foodPaymentDetails");
+  }
+
+  window.adminEditDriverDana = async function(idx) {
+    if (!state.isAdmin) return alert("Silakan login sebagai Admin terlebih dahulu.");
+    const drv = state.drivers[idx];
+    if (!drv) return;
+    const curDana = drv.danaNumber || "";
+    const curHolder = drv.danaHolderName || drv.name || "";
+    const nextDanaRaw = prompt(`Masukkan Nomor DANA untuk ${drv.name} (kosongkan untuk hapus):`, curDana);
+    if (nextDanaRaw === null) return;
+    const cleanDana = window.normalizeDanaNumber(nextDanaRaw);
+    const nextHolderRaw = prompt(`Atas Nama Akun DANA untuk ${drv.name}:`, curHolder);
+    const cleanHolder = nextHolderRaw === null ? curHolder : (nextHolderRaw.trim() || drv.name);
+
+    state.drivers[idx].danaNumber = cleanDana;
+    state.drivers[idx].danaHolderName = cleanHolder;
+    saveCachedDriversLocal(state.drivers);
+    saveToCloud(["drivers"]);
+    renderAll();
+    alert(cleanDana ? `✅ Nomor DANA ${drv.name} (${cleanDana}) tersimpan.` : `✅ Nomor DANA ${drv.name} dikosongkan.`);
+  };
+
+  const DRIVER_SESSION_STORAGE_KEY = "amanah_logged_driver_id_v1";
+  let loggedInDriverId = "";
+  try {
+    loggedInDriverId = localStorage.getItem(DRIVER_SESSION_STORAGE_KEY) || "";
+  } catch (e) {}
+
+  function getLoggedInDriverObj() {
+    if (!loggedInDriverId) return null;
+    return (state.drivers || []).find(d => d.id === loggedInDriverId) || null;
+  }
+
+  window.loginDriverPortal = function() {
+    const rawWa = normalizeWaNumber(document.getElementById("driverLoginWaInput")?.value || "");
+    const rawPin = String(document.getElementById("driverLoginPinInput")?.value || "").trim();
+    const fb = document.getElementById("driverLoginFeedback");
+    if (fb) { fb.style.display = "none"; fb.textContent = ""; }
+
+    if (!rawWa || !rawPin) {
+      if (fb) {
+        fb.textContent = "Mohon isi Nomor WhatsApp dan PIN Driver Anda.";
+        fb.style.display = "block";
+      }
+      return;
+    }
+
+    const matched = (state.drivers || []).find(d => normalizeWaNumber(d.wa) === rawWa);
+    if (!matched) {
+      if (fb) {
+        fb.textContent = "Nomor WhatsApp belum terdaftar sebagai mitra driver aktif.";
+        fb.style.display = "block";
+      }
+      return;
+    }
+
+    const expectedPin = String(matched.pin || normalizeWaNumber(matched.wa).slice(-4) || "1234").trim();
+    if (rawPin !== expectedPin) {
+      if (fb) {
+        fb.textContent = "❌ PIN Driver salah. Silakan periksa kembali PIN Anda.";
+        fb.style.display = "block";
+      }
+      return;
+    }
+
+    loggedInDriverId = matched.id;
+    try { localStorage.setItem(DRIVER_SESSION_STORAGE_KEY, matched.id); } catch (e) {}
+    renderDriverPortal();
+  };
+
+  window.logoutDriverPortal = function() {
+    loggedInDriverId = "";
+    try { localStorage.removeItem(DRIVER_SESSION_STORAGE_KEY); } catch (e) {}
+    renderDriverPortal();
+  };
+
+  window.driverPortalSetStatus = async function(mode) {
+    const drv = getLoggedInDriverObj();
+    if (!drv) return;
+    const idx = state.drivers.findIndex(d => d.id === drv.id);
+    if (idx === -1) return;
+
+    const patch = {
+      online: mode !== "OFFLINE",
+      busy: mode === "BUSY",
+      busyUntil: mode === "BUSY" ? Date.now() + DELIVERY_DURATION_MS : 0,
+      reservedBySession: "",
+      reservedUntil: 0
+    };
+
+    Object.assign(state.drivers[idx], patch);
+    saveCachedDriversLocal(state.drivers);
+    await update(ref(db, `amanah_grab_data/drivers/${idx}`), patch).catch(() => {});
+    if (mode === "READY" && state.driverLocations?.[drv.id]) {
+      delete state.driverLocations[drv.id];
+      remove(ref(db, `amanah_grab_data/driverLocations/${drv.id}`)).catch(() => {});
+    }
+    renderAll();
+  };
+
+  window.driverPortalShareGps = function() {
+    const drv = getLoggedInDriverObj();
+    if (!drv || !navigator.geolocation) return alert("GPS tidak tersedia di perangkat ini.");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lng = Number(pos.coords.longitude.toFixed(6));
+        const locObj = {
+          driverId: drv.id,
+          driverName: drv.name,
+          lat,
+          lng,
+          stage: 2,
+          updatedAt: Date.now()
+        };
+        state.driverLocations[drv.id] = locObj;
+        set(ref(db, `amanah_grab_data/driverLocations/${drv.id}`), locObj).catch(() => {});
+        alert(`📍 Lokasi GPS berhasil dikirim (${lat}, ${lng}).`);
+        renderTripMonitor();
+      },
+      () => alert("Gagal mengambil GPS. Pastikan izin lokasi aktif."),
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  };
+
+  window.driverPortalAcceptOrder = async function(orderId) {
+    const drv = getLoggedInDriverObj();
+    const ord = (state.orders || []).find(o => String(o.id || "") === String(orderId || ""));
+    if (!drv || !ord) return;
+
+    ord.status = "Menuju Jemput";
+    ord.trackingStage = 1;
+    ord.updatedAt = Date.now();
+    const orderDbKey = ord.fbKey || ord.id;
+    await update(ref(db, `amanah_grab_data/orders/${orderDbKey}`), {
+      status: "Menuju Jemput",
+      trackingStage: 1,
+      updatedAt: Date.now()
+    }).catch(() => {});
+
+    window.driverPortalShareGps();
+    renderAll();
+  };
+
+  window.driverPortalStartDelivery = async function(orderId) {
+    const drv = getLoggedInDriverObj();
+    const ord = (state.orders || []).find(o => String(o.id || "") === String(orderId || ""));
+    if (!drv || !ord) return;
+
+    ord.status = "Masih Diantar";
+    ord.trackingStage = 2;
+    ord.updatedAt = Date.now();
+    const orderDbKey = ord.fbKey || ord.id;
+    await update(ref(db, `amanah_grab_data/orders/${orderDbKey}`), {
+      status: "Masih Diantar",
+      trackingStage: 2,
+      updatedAt: Date.now()
+    }).catch(() => {});
+
+    renderAll();
+  };
+
+  window.driverPortalCompleteOrder = async function(orderId) {
+    const drv = getLoggedInDriverObj();
+    const ord = (state.orders || []).find(o => String(o.id || "") === String(orderId || ""));
+    if (!drv || !ord || ord.driverId !== drv.id) return;
+    if (!confirm(`Selesaikan pesanan dari ${ord.customerName || "Pelanggan"} sekarang?`)) return;
+
+    ord.status = "Selesai";
+    ord.trackingStage = 3;
+    ord.updatedAt = Date.now();
+    const orderDbKey = ord.fbKey || ord.id;
+    await update(ref(db, `amanah_grab_data/orders/${orderDbKey}`), {
+      status: "Selesai",
+      trackingStage: 3,
+      updatedAt: Date.now()
+    }).catch(() => {});
+
+    await window.driverPortalSetStatus("READY");
+    alert("✅ Pesanan ditandai Selesai. Status Anda kembali Siap menerima order!");
+  };
+
+  window.driverPortalSaveDana = async function() {
+    const drv = getLoggedInDriverObj();
+    if (!drv) return;
+    const idx = state.drivers.findIndex(d => d.id === drv.id);
+    if (idx === -1) return;
+
+    const danaNumber = window.normalizeDanaNumber(document.getElementById("driverPortalDanaInput")?.value || "");
+    const danaHolderName = (document.getElementById("driverPortalDanaNameInput")?.value || "").trim() || drv.name;
+
+    state.drivers[idx].danaNumber = danaNumber;
+    state.drivers[idx].danaHolderName = danaHolderName;
+    saveCachedDriversLocal(state.drivers);
+
+    await update(ref(db, `amanah_grab_data/drivers/${idx}`), {
+      danaNumber,
+      danaHolderName
+    }).catch(() => {});
+
+    alert(danaNumber ? `✅ Nomor DANA (${danaNumber}) tersimpan.` : "✅ Data DANA diperbarui.");
+    renderAll();
+  };
+
+  function renderDriverPortal() {
+    const loginBox = document.getElementById("driverLoginBox");
+    const dashBox = document.getElementById("driverPortalDashboard");
+    if (!loginBox || !dashBox) return;
+
+    const drv = getLoggedInDriverObj();
+    if (!drv) {
+      loginBox.style.display = "block";
+      dashBox.style.display = "none";
+      return;
+    }
+
+    loginBox.style.display = "none";
+    dashBox.style.display = "block";
+
+    const st = getDriverDeliveryStatus(drv);
+    const statusLabel = st.isReadyNow ? "🟢 Siap" : (st.isDelivering ? "🟡 Mengantar" : "⚫ Offline");
+    document.getElementById("driverPortalNameLabel").textContent = `🛵 ${drv.name} (${statusLabel})`;
+    document.getElementById("driverPortalSubLabel").textContent = `${drv.bike} • ${drv.city || "Bantaeng"}`;
+
+    const danaInp = document.getElementById("driverPortalDanaInput");
+    const danaNameInp = document.getElementById("driverPortalDanaNameInput");
+    if (danaInp && document.activeElement !== danaInp) danaInp.value = drv.danaNumber || "";
+    if (danaNameInp && document.activeElement !== danaNameInp) danaNameInp.value = drv.danaHolderName || drv.name || "";
+
+    const myOrders = (state.orders || []).filter(o => o.driverId === drv.id);
+    const activeOrders = myOrders.filter(o => String(o.status || "").toLowerCase() !== "selesai");
+    const doneOrders = myOrders.filter(o => String(o.status || "").toLowerCase() === "selesai");
+
+    const activeWrap = document.getElementById("driverPortalActiveOrders");
+    if (activeWrap) {
+      if (activeOrders.length === 0) {
+        activeWrap.innerHTML = `<p style="font-size:10.5px; color:var(--muted);">Belum ada pesanan aktif untuk Anda saat ini.</p>`;
+      } else {
+        activeWrap.innerHTML = activeOrders.slice().reverse().map(ord => `
+          <div class="customer-history-item active-order" style="margin-bottom:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:3px;">
+              <strong>${escapeHtml(ord.type || "Order")} • ${escapeHtml(ord.customerName || "Pelanggan")}</strong>
+              <span class="badge badge-online">${escapeHtml(ord.status || "Menunggu")}</span>
+            </div>
+            <div style="font-size:10px; color:#1e3a8a; margin-bottom:3px;">
+              💰 Tarif: <strong>Rp ${Number(ord.total || 0).toLocaleString("id-ID")}</strong> • ${escapeHtml(ord.city || "")}
+            </div>
+            <div style="font-size:10px; color:#344054; margin-bottom:6px; word-break:break-word;">
+              📍 Jemput: ${escapeHtml(ord.pickup || "-")}<br>
+              🏁 Tujuan: ${escapeHtml(ord.dropoff || "-")}
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="btn-track" onclick="driverPortalAcceptOrder('${escapeHtml(ord.id)}')">🤝 Terima & Jemput</button>
+              <button type="button" class="btn-edit" onclick="driverPortalStartDelivery('${escapeHtml(ord.id)}')">🛵 Sedang Antar</button>
+              <button type="button" class="btn-ready" onclick="driverPortalCompleteOrder('${escapeHtml(ord.id)}')">✅ Selesaikan Order</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    const doneBadge = document.getElementById("driverPortalDoneCountBadge");
+    if (doneBadge) doneBadge.textContent = `${doneOrders.length} Selesai`;
+
+    const histWrap = document.getElementById("driverPortalHistoryList");
+    if (histWrap) {
+      if (doneOrders.length === 0) {
+        histWrap.innerHTML = `<p style="font-size:10px; color:var(--muted);">Belum ada pengantaran yang diselesaikan.</p>`;
+      } else {
+        histWrap.innerHTML = doneOrders.slice().reverse().slice(0, 15).map(ord => `
+          <div class="admin-row">
+            <div>
+              <strong style="font-size:11px;">${escapeHtml(ord.type || "Order")} → ${escapeHtml(ord.customerName || "Pelanggan")}</strong>
+              <div style="font-size:9.5px; color:var(--muted);">Rp ${Number(ord.total || 0).toLocaleString("id-ID")} • ${escapeHtml(ord.dropoff || "-")}</div>
+            </div>
+            <span class="badge badge-offline">Selesai</span>
+          </div>
+        `).join("");
+      }
+    }
   }
 
   initCitySelector();
@@ -6359,6 +6762,17 @@
       <input type="text" id="partnerPlateInput" placeholder="Contoh: Honda Beat - DD 1234 AB" />
     </div>
 
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="partnerDanaInput">Nomor DANA (Opsional)</label>
+        <input type="tel" id="partnerDanaInput" placeholder="Contoh: 0812xxxxxxxx" inputmode="numeric" />
+      </div>
+      <div class="form-group">
+        <label for="partnerDanaNameInput">Atas Nama DANA (Opsional)</label>
+        <input type="text" id="partnerDanaNameInput" placeholder="Contoh: Andi Rahman" />
+      </div>
+    </div>
+
     <button type="button" id="btnSubmitPartnerReg" class="btn btn-primary" onclick="submitPartnerRegistration()">
       ✅ Kirim Pendaftaran Mitra
     </button>
@@ -6417,4 +6831,4 @@
 </div>
 
 </body>
-  </html>
+          </html>
