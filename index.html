@@ -6,21 +6,25 @@
   <title>Amanah Grab — Ojek, Kurir, Mobil & Kuliner Multi-Kota</title>
   <meta name="theme-color" content="#00aa13" />
 
-  <!-- Google Analytics 4 (gtag.js) — Ganti G-XXXXXXXXXX dengan Measurement ID Anda jika dipakai -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <!-- Google Analytics 4 (gtag.js) — Aktif otomatis jika GA_MEASUREMENT_ID diisi ID asli -->
   <script>
+    window.GA_MEASUREMENT_ID = "";
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    const isAdminVisit =
-      new URLSearchParams(window.location.search).get("admin") === "1" ||
-      localStorage.getItem("amanah_is_admin") === "true" ||
-      localStorage.getItem("amanah_grab_admin_session") === "1";
-
-    gtag('config', 'G-XXXXXXXXXX', {
-      traffic_type: isAdminVisit ? 'internal' : 'external'
-    });
+    function gtag(){window.dataLayer.push(arguments);}
+    if (window.GA_MEASUREMENT_ID && !window.GA_MEASUREMENT_ID.includes("XXXX")) {
+      const gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(window.GA_MEASUREMENT_ID);
+      document.head.appendChild(gaScript);
+      gtag('js', new Date());
+      const isAdminVisit =
+        new URLSearchParams(window.location.search).get("admin") === "1" ||
+        localStorage.getItem("amanah_is_admin") === "true" ||
+        localStorage.getItem("amanah_grab_admin_session") === "1";
+      gtag('config', window.GA_MEASUREMENT_ID, {
+        traffic_type: isAdminVisit ? 'internal' : 'external'
+      });
+    }
   </script>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
@@ -159,7 +163,7 @@
       background-color: #03150a;
       background-image:
         linear-gradient(125deg, rgba(2, 22, 11, 0.88) 0%, rgba(5, 46, 22, 0.62) 52%, rgba(2, 12, 6, 0.45) 100%),
-        url('kaaba-bg.jpg');
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23facc15' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cpolygon points='60,6 114,60 60,114 6,60'/%3E%3Cpolygon points='60,22 98,60 60,98 22,60'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3C/g%3E%3C/svg%3E");
       background-size: cover;
       background-position: center;
       border-radius: 20px;
@@ -217,7 +221,7 @@
       background-color: #03150a;
       background-image:
         linear-gradient(180deg, rgba(2, 20, 10, 0.25) 0%, rgba(2, 20, 10, 0.78) 100%),
-        url('kaaba-bg.jpg');
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23facc15' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cpolygon points='60,6 114,60 60,114 6,60'/%3E%3Cpolygon points='60,22 98,60 60,98 22,60'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3C/g%3E%3C/svg%3E");
       background-size: cover;
       background-position: center;
       border: 2px solid #facc15;
@@ -267,7 +271,7 @@
       background-color: #03150a;
       background-image:
         linear-gradient(180deg, rgba(2, 24, 12, 0.84) 0%, rgba(5, 46, 22, 0.78) 60%, rgba(10, 15, 28, 0.88) 100%),
-        url('kaaba-bg.jpg');
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23facc15' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cpolygon points='60,6 114,60 60,114 6,60'/%3E%3Cpolygon points='60,22 98,60 60,98 22,60'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3C/g%3E%3C/svg%3E");
       background-size: cover;
       background-position: center;
       border-radius: 20px;
@@ -785,6 +789,327 @@
     .src-tag.gps { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
     .src-tag.ip { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .src-tag.interest { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  
+    /* === MODERN SUPER-APP UI UPGRADE (2026 EDITION) === */
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap');
+
+    :root {
+      --primary: #00aa13;
+      --primary-dark: #007d0e;
+      --primary-light: #22c55e;
+      --primary-soft: #ecfdf5;
+      --accent: #facc15;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --info-bg: #eff6ff;
+      --info-text: #1d4ed8;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --shadow-glow: 0 10px 28px rgba(0, 170, 19, 0.22);
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #e8f8ed 0%, #f1f5f9 36%, #eef2f6 100%);
+      color: var(--text);
+      padding-bottom: 84px;
+      letter-spacing: -0.01em;
+    }
+
+    header.app-topbar {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 11px 14px 10px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .brand-pill-icon {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(135deg, #022c22 0%, #065f46 50%, #00aa13 100%);
+      box-shadow: 0 6px 14px rgba(0, 170, 19, 0.28);
+      border: 1.5px solid #fde047;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .brand-logo-wrap:hover .brand-pill-icon { transform: scale(1.06) rotate(-3deg); }
+
+    .brand-title-text {
+      font-size: 20px; font-weight: 900;
+      background: linear-gradient(90deg, #00880f 0%, #00b815 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -0.6px;
+    }
+    .brand-title-text span {
+      background: linear-gradient(90deg, #064e3b 0%, #0f172a 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .city-pill-select {
+      background: #ffffff;
+      color: #065f46;
+      border: 1.5px solid #a7f3d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 11.5px;
+      box-shadow: 0 2px 6px rgba(6, 95, 70, 0.08);
+      transition: all 0.2s ease;
+    }
+    .city-pill-select:hover { border-color: #00aa13; transform: translateY(-1px); }
+
+    .sync-badge {
+      background: rgba(236, 253, 245, 0.9);
+      border: 1px solid #a7f3d0;
+      padding: 5px 9px;
+      box-shadow: 0 2px 6px rgba(0, 170, 19, 0.08);
+    }
+    .dot-live.connected {
+      animation: livePulse 2s infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+
+    /* Hero Banner Modern Glass & Glow */
+    .hero-super-banner {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(250, 204, 21, 0.25) 0%, transparent 45%),
+        linear-gradient(135deg, rgba(2, 24, 13, 0.92) 0%, rgba(6, 78, 59, 0.78) 55%, rgba(2, 16, 9, 0.65) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23facc15' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cpolygon points='60,6 114,60 60,114 6,60'/%3E%3Cpolygon points='60,22 98,60 60,98 22,60'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 14px 32px rgba(2, 24, 13, 0.28), 0 0 0 1px rgba(250, 204, 21, 0.45);
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+    }
+    .hero-banner-kicker {
+      background: rgba(250, 204, 21, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      padding: 3px 10px;
+      font-size: 10px;
+    }
+    .hero-banner-copy h2 {
+      font-size: 19px;
+      letter-spacing: -0.3px;
+      margin-top: 2px;
+    }
+    .hero-banner-tag {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(253, 224, 71, 0.4);
+      padding: 4px 11px;
+      font-size: 10px;
+    }
+    .hero-kaaba-showcase {
+      width: 102px; height: 102px; border-radius: 24px;
+      border: 2px solid #fde047;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 20px rgba(250, 204, 21, 0.35);
+      transition: transform 0.3s ease;
+    }
+    .hero-super-banner:hover .hero-kaaba-showcase { transform: scale(1.03); }
+
+    /* Fare Pill Modern */
+    .fare-pill-bar {
+      background: linear-gradient(100deg, #047857 0%, #00aa13 55%, #16a34a 100%);
+      border-radius: 18px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(0, 170, 19, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .fare-coin-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 100%);
+      color: #713f12;
+      font-size: 13.5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .fare-pill-status {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 11px;
+    }
+
+    /* Modern Service Grid */
+    .service-grid-wrap {
+      background:
+        linear-gradient(180deg, rgba(2, 28, 16, 0.85) 0%, rgba(6, 78, 59, 0.78) 55%, rgba(15, 23, 42, 0.88) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23facc15' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cpolygon points='60,6 114,60 60,114 6,60'/%3E%3Cpolygon points='60,22 98,60 60,98 22,60'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      border-radius: 24px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    }
+    .service-grid-3 { gap: 10px; }
+    .svc-tile {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 12px 6px 10px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .svc-tile:hover {
+      transform: translateY(-4px);
+      border-color: #fde047;
+      background: #ffffff;
+      box-shadow: 0 12px 24px rgba(0, 170, 19, 0.28);
+    }
+    .svc-tile:active { transform: scale(0.95); }
+    .svc-icon-box {
+      width: 64px; height: 64px; border-radius: 20px;
+      font-size: 34px;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08), inset 0 2px 4px rgba(255,255,255,0.8);
+      transition: transform 0.22s ease;
+    }
+    .svc-tile:hover .svc-icon-box { transform: scale(1.08); }
+    .svc-tile-label { font-size: 12px; margin-top: 8px; }
+    .svc-tile-sub { font-size: 9.5px; color: #059669; }
+
+    /* Cards & Inputs Modern */
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 14px 15px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      transition: box-shadow 0.2s ease;
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+    .card-title { font-size: 13.5px; font-weight: 900; color: #0f172a; margin-bottom: 9px; }
+
+    input, select, textarea {
+      padding: 9px 11px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 12px;
+      background: #f8fafc;
+      transition: all 0.18s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      background: #ffffff;
+      border-color: #00aa13;
+      box-shadow: 0 0 0 3.5px rgba(0, 170, 19, 0.14);
+    }
+
+    .btn {
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.1px;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1.5px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #00b815 0%, #00880f 100%);
+      box-shadow: 0 6px 16px rgba(0, 170, 19, 0.28);
+    }
+    .btn-secondary-wa {
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.26);
+    }
+
+    /* Driver & Menu Cards */
+    .driver-item {
+      padding: 9px 11px;
+      border-radius: 15px;
+      border: 1.5px solid #e2e8f0;
+      margin-bottom: 7px;
+      transition: all 0.18s ease;
+    }
+    .driver-item:hover:not(.offline):not(.locked-busy) {
+      border-color: #4ade80;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 170, 19, 0.1);
+    }
+    .driver-item.selected {
+      border-color: #00aa13;
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      box-shadow: 0 4px 14px rgba(0, 170, 19, 0.16);
+    }
+
+    .menu-item {
+      padding: 9px 11px;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      transition: all 0.18s ease;
+    }
+    .menu-item:hover {
+      border-color: #86efac;
+      background: #f8fdf9;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Modern Floating Glass Bottom Nav */
+    nav.bottom-nav {
+      bottom: 10px;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 20px;
+      padding: 4px 6px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+    }
+    .nav-btn {
+      border-radius: 14px;
+      font-size: 10.5px;
+      gap: 2px;
+      transition: all 0.2s ease;
+    }
+    .nav-btn.active {
+      color: #00880f;
+      background: #ecfdf5;
+    }
+    .nav-btn span.icon {
+      font-size: 18px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .nav-btn.active span.icon { transform: scale(1.12); }
+
+    /* Floating Cart Pill */
+    .floating-cart {
+      bottom: 74px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(14px);
+      border-radius: 16px;
+      padding: 10px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.32);
+    }
+    .floating-cart .fc-btn {
+      background: linear-gradient(135deg, #22c55e 0%, #00aa13 100%);
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 11px;
+    }
+
+    /* Map Cards */
+    .live-route-map-card, .booking-page-header {
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .live-route-map-canvas { border-radius: 14px; }
+
   </style>
 </head>
 <body>
@@ -1615,7 +1940,8 @@
   }
 
   function isAmanahAdminSession() {
-    if (state.isAdmin || auth.currentUser) return true;
+    if (typeof state !== "undefined" && state && state.isAdmin) return true;
+    if (typeof auth !== "undefined" && auth && auth.currentUser) return true;
     try {
       return localStorage.getItem(ADMIN_FLAG_KEY) === "true" || localStorage.getItem(ADMIN_SESSION_FLAG_KEY) === "1";
     } catch (e) {
@@ -1623,11 +1949,46 @@
     }
   }
 
+  function getAdminSheetPin() {
+    try {
+      const cached = sessionStorage.getItem("amanah_sheet_admin_pin_v1");
+      if (cached) return cached;
+      const entered = prompt("Masukkan PIN Admin Google Sheet untuk menyinkronkan status mitra:");
+      if (entered && entered.trim()) {
+        sessionStorage.setItem("amanah_sheet_admin_pin_v1", entered.trim());
+        return entered.trim();
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  function openWhatsAppSafe(waNumber, text) {
+    const cleanWa = normalizeWaNumber(waNumber);
+    if (!cleanWa) {
+      alert("Nomor WhatsApp tujuan tidak valid.");
+      return;
+    }
+    const url = `https://wa.me/${cleanWa}?text=${encodeURIComponent(text)}`;
+    const popup = window.open(url, "_blank", "noopener,noreferrer");
+    if (!popup || popup.closed || typeof popup.closed === "undefined") {
+      window.location.href = url;
+    }
+  }
+
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 6500) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   syncAdminFlagFromUrlAndStorage();
 
   const SHEET_ID = "1DBCk6e-P26yW6YRrxgyTcCYcCwSp9d28K7LsmsYJYiI";
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbykM7SdpBSWuYfug8HqpteUlq5Qk3gyGXAzXpEe5silCmlqrSVGYgT9_pcJb8OQvV1Aig/exec";
-  const ADMIN_SHEET_PIN = "202026";
 
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
@@ -1739,7 +2100,7 @@
 
   function parseDriversCollection(rawDrivers) {
     if (!rawDrivers) return [];
-    const normalizeEntry = (v, fallbackId) => {
+    const normalizeEntry = (v, fallbackId, fbKey) => {
       const statusStr = String(v.status || v.state || "").toLowerCase();
       const onlineVal = typeof v.online === "boolean"
         ? v.online
@@ -1752,6 +2113,7 @@
       const reservedBySessionVal = String(v.reservedBySession || "");
       return {
         ...v,
+        _fbKey: String(fbKey),
         id: v.id || fallbackId,
         city: v.city || "Bantaeng",
         online: onlineVal,
@@ -1763,14 +2125,25 @@
     };
 
     if (Array.isArray(rawDrivers)) {
-      return rawDrivers.filter(Boolean).map((d, i) => normalizeEntry(d, "drv_" + i));
+      return rawDrivers
+        .map((d, i) => (d && typeof d === "object" ? normalizeEntry(d, "drv_" + i, i) : null))
+        .filter(Boolean);
     }
     if (typeof rawDrivers === "object") {
       return Object.entries(rawDrivers)
         .filter(([, v]) => v && typeof v === "object")
-        .map(([k, v], i) => normalizeEntry(v, v.id || k || ("drv_" + i)));
+        .map(([k, v], i) => normalizeEntry(v, v.id || k || ("drv_" + i), k));
     }
     return [];
+  }
+
+  function getDriverFirebasePath(driverId) {
+    const idx = state.drivers.findIndex(d => d.id === driverId);
+    if (idx === -1) return null;
+    const key = state.drivers[idx]._fbKey !== undefined && state.drivers[idx]._fbKey !== ""
+      ? state.drivers[idx]._fbKey
+      : idx;
+    return `amanah_grab_data/drivers/${key}`;
   }
 
   let state = {
@@ -2645,7 +3018,7 @@
   async function reverseGeocodeAreaName(lat, lng) {
     try {
       const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=15&addressdetails=1`;
-      const res = await fetch(url, { headers: { "Accept": "application/json" } });
+      const res = await fetchWithTimeout(url, { headers: { "Accept": "application/json" } }, 6000);
       const data = await res.json();
       const addr = data?.address || {};
       const kelDesa = addr.village || addr.suburb || addr.hamlet || addr.neighbourhood || "";
@@ -3222,7 +3595,8 @@
       ? now + DELIVERY_DURATION_MS
       : now + DRIVER_RESERVATION_HOLD_MS;
 
-    const drvPath = `amanah_grab_data/drivers/${idx}`;
+    const drvPath = getDriverFirebasePath(driverId);
+    if (!drvPath) return false;
     let acquired = false;
 
     try {
@@ -3298,7 +3672,8 @@
     if (idx === -1) return;
 
     const mySession = getClientSessionId();
-    const drvPath = `amanah_grab_data/drivers/${idx}`;
+    const drvPath = getDriverFirebasePath(targetId);
+    if (!drvPath) return;
 
     try {
       await runTransaction(ref(db, drvPath), (current) => {
@@ -3566,7 +3941,8 @@
     state.drivers[idx].reservedBySession = getClientSessionId();
     state.drivers[idx].reservedUntil = busyUntil;
     saveCachedDriversLocal(state.drivers);
-    update(ref(db, `amanah_grab_data/drivers/${idx}`), {
+    const drvPath = getDriverFirebasePath(driverId);
+    if (drvPath) update(ref(db, drvPath), {
       busy: true,
       busyUntil,
       reservedBySession: getClientSessionId(),
@@ -3742,7 +4118,7 @@
   function reverseGeocodeFree(lat, lng) {
     const labelInput = document.getElementById("mapLabelInput");
     const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=18&addressdetails=1`;
-    fetch(url, { headers: { "Accept": "application/json" } })
+    fetchWithTimeout(url, { headers: { "Accept": "application/json" } }, 6000)
       .then((res) => res.json())
       .then((data) => {
         if (data && data.display_name) {
@@ -3999,7 +4375,7 @@
       let found = null;
       for (const candidate of candidates) {
         const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(candidate)}`;
-        const res = await fetch(url, { headers: { "Accept": "application/json" } });
+        const res = await fetchWithTimeout(url, { headers: { "Accept": "application/json" } }, 6000);
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
           found = data[0];
@@ -4106,7 +4482,7 @@
 
     try {
       const url = `https://router.project-osrm.org/route/v1/driving/${lngA},${latA};${lngB},${latB}?overview=false&alternatives=false`;
-      const res = await fetch(url);
+      const res = await fetchWithTimeout(url, {}, 6500);
       const data = await res.json();
       if (data && data.code === "Ok" && Array.isArray(data.routes) && data.routes.length > 0) {
         const meters = Number(data.routes[0].distance || 0);
@@ -4136,7 +4512,7 @@
 
     try {
       const url = `https://router.project-osrm.org/route/v1/driving/${lngA},${latA};${lngB},${latB}?overview=full&geometries=geojson&alternatives=false`;
-      const res = await fetch(url);
+      const res = await fetchWithTimeout(url, {}, 6500);
       const data = await res.json();
       if (data && data.code === "Ok" && Array.isArray(data.routes) && data.routes.length > 0) {
         const route = data.routes[0];
@@ -4303,7 +4679,7 @@
     try {
       const q = clean.toLowerCase().includes(state.activeCity.toLowerCase()) ? clean : `${clean}, ${state.activeCity}, Indonesia`;
       const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`;
-      const res = await fetch(url, { headers: { "Accept": "application/json" } });
+      const res = await fetchWithTimeout(url, { headers: { "Accept": "application/json" } }, 6000);
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
         const coords = { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
@@ -4572,14 +4948,14 @@
       + (note ? `📝 Catatan: ${note}\n` : "")
       + `\nMohon konfirmasinya ya, terima kasih!`;
 
-    window.open(`https://wa.me/${normalizeWaNumber(pickedDriver.wa)}?text=${encodeURIComponent(text)}`, "_blank");
+    openWhatsAppSafe(pickedDriver.wa, text);
   };
 
   window.loadGoogleSheetsData = async function() {
     try {
       const fetchTab = async (tab) => {
         const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(tab)}`;
-        const res = await fetch(url);
+        const res = await fetchWithTimeout(url, {}, 6500);
         const text = await res.text();
         const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
         return JSON.parse(jsonStr).table.rows || [];
@@ -4684,7 +5060,7 @@
     saveToCloud(["drivers"]);
     renderAll();
     try {
-      await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify({ pin: ADMIN_SHEET_PIN, row: sheetRow, status: "Siap" }) });
+      const sheetPin = getAdminSheetPin(); if (sheetPin) await fetchWithTimeout(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify({ pin: sheetPin, row: sheetRow, status: "Siap" }) }, 8000);
       await window.loadGoogleSheetsData();
     } catch (e) {}
   };
@@ -4692,7 +5068,7 @@
   window.rejectSheetApplicant = async function(sheetRow) {
     if (!confirm("Tolak pendaftar ini?")) return;
     try {
-      await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify({ pin: ADMIN_SHEET_PIN, row: sheetRow, status: "Ditolak" }) });
+      const sheetPin = getAdminSheetPin(); if (!sheetPin) return; await fetchWithTimeout(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify({ pin: sheetPin, row: sheetRow, status: "Ditolak" }) }, 8000);
       await window.loadGoogleSheetsData();
     } catch (e) {}
   };
@@ -4773,11 +5149,6 @@
     const verifyBadgeHtml = isVerified
       ? `<span class="verified-badge">✅ Terverifikasi</span>`
       : `<span class="unverified-badge">⏳ Verifikasi</span>`;
-    const cleanDriverDana = window.normalizeDanaNumber(drv.danaNumber || "");
-    const driverDanaHolder = (drv.danaHolderName || drv.name || "").trim();
-    const driverDanaLineHtml = cleanDriverDana
-      ? `<div style="font-size:10px; color:#0369a1; font-weight:700; margin-top:2px;">💙 DANA Driver: ${escapeHtml(cleanDriverDana)}${driverDanaHolder ? ` (a.n ${escapeHtml(driverDanaHolder)})` : ""}</div>`
-      : `<div style="font-size:9.5px; color:var(--muted); margin-top:2px;">💙 DANA Driver: Belum diatur (pakai DANA pengelola)</div>`;
 
     let actionBtnHtml = "";
     let statusBadgeHtml = `<span class="badge badge-offline">Offline</span>`;
@@ -4799,7 +5170,6 @@
           ${verifyBadgeHtml}
         </div>
         <p>${escapeHtml(drv.bike)} • ${escapeHtml(drv.city || "Bantaeng")}${escapeHtml(todayBadgeText)}</p>
-        ${driverDanaLineHtml}
       </div>
       <div class="driver-right-col">
         ${actionBtnHtml}
@@ -4912,9 +5282,7 @@
           const veh = getVehicleVisual(d.bike);
           const opt = document.createElement("option");
           opt.value = d.id;
-          const dDana = window.normalizeDanaNumber(d.danaNumber || "");
-          const danaLabel = dDana ? ` • DANA: ${dDana}` : "";
-          opt.textContent = `${veh.icon} ${d.name} (${d.bike})${danaLabel} — Siap`;
+          opt.textContent = `${veh.icon} ${d.name} (${d.bike}) — Siap`;
           if (d.id === prevFoodDriver) opt.selected = true;
           selectEl.appendChild(opt);
         });
@@ -5251,7 +5619,7 @@
       + (note ? `📝 Catatan: ${note}\n` : "")
       + `\nMohon bantu belikan & antarkan ya, terima kasih!`;
 
-    window.open(`https://wa.me/${normalizeWaNumber(drv.wa)}?text=${encodeURIComponent(text)}`, "_blank");
+    openWhatsAppSafe(drv.wa, text);
   };
 
   function populateCityDropdowns() {
@@ -5534,7 +5902,8 @@
         state.drivers[idx].reservedBySession = "";
         state.drivers[idx].reservedUntil = 0;
         saveCachedDriversLocal(state.drivers);
-        update(ref(db, `amanah_grab_data/drivers/${idx}`), {
+        const drvPath = getDriverFirebasePath(ord.driverId);
+        if (drvPath) update(ref(db, drvPath), {
           busy: false,
           busyUntil: 0,
           reservedBySession: "",
@@ -5570,7 +5939,8 @@
     saveCachedDriversLocal(state.drivers);
 
     try {
-      await update(ref(db, `amanah_grab_data/drivers/${idx}`), {
+      const drvPath = getDriverFirebasePath(driverId);
+      if (drvPath) await update(ref(db, drvPath), {
         online: true,
         busy: true,
         busyUntil,
@@ -5627,7 +5997,8 @@
     saveCachedDriversLocal(state.drivers);
 
     try {
-      await update(ref(db, `amanah_grab_data/drivers/${idx}`), {
+      const drvPath = getDriverFirebasePath(driverId);
+      if (drvPath) await update(ref(db, drvPath), {
         online: true,
         busy: false,
         busyUntil: 0,
@@ -6507,7 +6878,8 @@
 
     Object.assign(state.drivers[idx], patch);
     saveCachedDriversLocal(state.drivers);
-    await update(ref(db, `amanah_grab_data/drivers/${idx}`), patch).catch(() => {});
+    const drvPath = getDriverFirebasePath(drv.id);
+    if (drvPath) await update(ref(db, drvPath), patch).catch(() => {});
     if (mode === "READY" && state.driverLocations?.[drv.id]) {
       delete state.driverLocations[drv.id];
       remove(ref(db, `amanah_grab_data/driverLocations/${drv.id}`)).catch(() => {});
@@ -6610,16 +6982,11 @@
     state.drivers[idx].danaHolderName = danaHolderName;
     saveCachedDriversLocal(state.drivers);
 
-    // Pastikan sinkronisasi ke Firebase tepat pada entri dengan ID driver yang cocok
-    const targetIdx = state.drivers.findIndex(d => d.id === drv.id);
-    if (targetIdx !== -1 && state.drivers[targetIdx]?.id === drv.id) {
-      await update(ref(db, `amanah_grab_data/drivers/${targetIdx}`), {
-        id: drv.id,
-        danaNumber,
-        danaHolderName
-      }).catch(() => {});
-    }
-    saveToCloud(["drivers"]);
+    const drvPath = getDriverFirebasePath(drv.id);
+    if (drvPath) await update(ref(db, drvPath), {
+      danaNumber,
+      danaHolderName
+    }).catch(() => {});
 
     alert(danaNumber ? `✅ Nomor DANA (${danaNumber}) tersimpan.` : "✅ Data DANA diperbarui.");
     renderAll();
@@ -6845,4 +7212,4 @@
 </div>
 
 </body>
-  </html>
+      </html>
