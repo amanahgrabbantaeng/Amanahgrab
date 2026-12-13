@@ -6846,7 +6846,25 @@
     </div>
   </div>
 </div>
+<!-- Banner Install Aplikasi Amanah Grab (Otomatis Muncul di HP) -->
+<div id="pwaInstallBanner" style="display:none; position:sticky; top:0; z-index:99999; background:linear-gradient(135deg,#00aa13,#008a0f); color:#fff; padding:10px 14px; box-shadow:0 4px 12px rgba(0,0,0,0.18); font-family:inherit;">
+  <div style="max-width:520px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <img src="Icon.jpg" alt="Amanah Grab" style="width:38px; height:38px; border-radius:10px; object-fit:cover; background:#fff; flex-shrink:0;" />
+      <div style="line-height:1.25;">
+        <div style="font-size:13px; font-weight:800;">Aplikasi Amanah Grab</div>
+        <div id="pwaInstallSubtext" style="font-size:11px; opacity:0.92;">Pasang di layar HP agar pesan lebih cepat!</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <button id="pwaInstallBtn" type="button" style="background:#fff; color:#008a0f; border:none; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.15);">📥 Install</button>
+      <button id="pwaCloseBannerBtn" type="button" aria-label="Tutup" style="background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:8px; width:28px; height:28px; font-size:14px; font-weight:700; cursor:pointer;">✕</button>
+    </div>
+  </div>
+</div>
+
 <script>
+  // 1. Registrasi Service Worker PWA
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/Amanahgrab/sw.js')
@@ -6854,7 +6872,61 @@
         .catch((err) => console.error('Gagal mendaftarkan PWA:', err));
     });
   }
+
+  // 2. Logika Tombol Install Otomatis
+  (function() {
+    let deferredPrompt = null;
+    const banner = document.getElementById('pwaInstallBanner');
+    const installBtn = document.getElementById('pwaInstallBtn');
+    const subtext = document.getElementById('pwaInstallSubtext');
+    const closeBtn = document.getElementById('pwaCloseBannerBtn');
+
+    // Sembunyikan jika sudah dibuka dalam mode aplikasi (standalone)
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) return;
+
+    // Deteksi jika dibuka lewat browser bawaan WhatsApp / Facebook / Instagram
+    const ua = navigator.userAgent || '';
+    const isInAppBrowser = /WhatsApp|FBAN|FBAV|Instagram/i.test(ua);
+
+    if (isInAppBrowser) {
+      banner.style.display = 'block';
+      subtext.textContent = 'Ketuk titik tiga (⋮) atas → "Buka di Chrome"';
+      installBtn.textContent = 'Cara Buka';
+      installBtn.onclick = function() {
+        alert('Agar bisa di-install ke layar HP:\n\n1. Ketuk ikon titik tiga (⋮) di pojok kanan atas layar ini.\n2. Pilih "Buka di Chrome" (Open in Chrome).\n3. Ketuk tombol hijau "📥 Install" di bagian atas.');
+      };
+    }
+
+    // Tangkap event install resmi dari Chrome Android
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      subtext.textContent = 'Pasang di layar HP agar pesan lebih cepat!';
+      installBtn.textContent = '📥 Install';
+      banner.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        banner.style.display = 'none';
+      }
+      deferredPrompt = null;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      banner.style.display = 'none';
+      deferredPrompt = null;
+    });
+
+    closeBtn.addEventListener('click', () => {
+      banner.style.display = 'none';
+    });
+  })();
 </script>
 
 </body>
-            </html>
+</html>
