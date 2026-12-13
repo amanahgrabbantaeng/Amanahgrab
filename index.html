@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Amanah Grab — Ojek, Kurir, Mobil & Kuliner Multi-Kota</title>
   <meta name="theme-color" content="#00aa13" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="Icon.jpg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
 
   <!-- Google Analytics 4 (gtag.js) — Ganti G-XXXXXXXXXX dengan Measurement ID Anda jika dipakai -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -6843,6 +6846,15 @@
     </div>
   </div>
 </div>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/Amanahgrab/sw.js')
+        .then((reg) => console.log('PWA Amanah Grab aktif:', reg.scope))
+        .catch((err) => console.error('Gagal mendaftarkan PWA:', err));
+    });
+  }
+</script>
 
 </body>
             </html>
