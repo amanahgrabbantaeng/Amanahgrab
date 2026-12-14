@@ -6942,6 +6942,225 @@
     closeBtn.addEventListener('click', hideBanner);
   })();
 </script>
+<script>
+(function () {
+  const FALLBACK_IMG = "kaaba-bg.jpg";
+
+  function compressImage(file, maxWidth = 360, quality = 0.68) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = ev.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function injectPhotoField(afterEl, urlId, fileId, previewId, labelText) {
+    if (!afterEl || document.getElementById(urlId)) return;
+    const box = document.createElement("div");
+    box.style.margin = "6px 0 8px";
+    box.innerHTML = `
+      ${labelText ? `<label style="display:block;font-size:12px;margin-bottom:4px;">${labelText}</label>` : ""}
+      <input type="text" id="${urlId}" placeholder="Link foto (https://...) atau pilih file" style="margin-bottom:6px;" />
+      <input type="file" id="${fileId}" accept="image/*" style="margin-bottom:6px;" />
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img id="${previewId}" src="${FALLBACK_IMG}" alt="Preview" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid #d1d5db;" onerror="this.onerror=null;this.style.display='none';" />
+        <span style="font-size:11px;color:#4b5563;">Pratinjau foto menu</span>
+      </div>
+    `;
+    afterEl.parentNode.insertBefore(box, afterEl.nextSibling);
+
+    const urlEl = document.getElementById(urlId);
+    const fileEl = document.getElementById(fileId);
+    const prevEl = document.getElementById(previewId);
+
+    urlEl.addEventListener("input", () => {
+      prevEl.style.display = "block";
+      prevEl.src = urlEl.value.trim() || FALLBACK_IMG;
+    });
+
+    fileEl.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImage(file);
+        urlEl.value = compressed;
+        prevEl.style.display = "block";
+        prevEl.src = compressed;
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  }
+
+  function setupAdminPhotoInputs() {
+    const cityAdd = document.getElementById("newMenuCitySelect") || document.getElementById("newMenuPrice");
+    injectPhotoField(cityAdd, "newMenuPhotoUrl", "newMenuPhotoFile", "newMenuPhotoPreview", "Foto Menu Baru");
+
+    const editPanel = document.getElementById("editMenuPanel");
+    if (editPanel) {
+      const saveBtn = editPanel.querySelector('button[onclick*="saveEditedMenu"]');
+      const targetBefore = saveBtn ? saveBtn.previousElementSibling : editPanel.lastElementChild;
+      if (targetBefore && !document.getElementById("editMenuPhotoUrl")) {
+        const wrap = document.createElement("div");
+        wrap.className = "form-group";
+        wrap.innerHTML = `
+          <label>Foto Menu (URL atau Pilih File)</label>
+          <input type="text" id="editMenuPhotoUrl" placeholder="https://... atau pilih file" style="margin-bottom:6px;" />
+          <input type="file" id="editMenuPhotoFile" accept="image/*" style="margin-bottom:6px;" />
+          <div style="display:flex;align-items:center;gap:8px;">
+            <img id="editMenuPhotoPreview" src="${FALLBACK_IMG}" alt="Preview Edit" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid #fcd34d;" onerror="this.onerror=null;this.style.display='none';" />
+            <span style="font-size:11px;color:#92400e;">Pratinjau foto menu</span>
+          </div>
+        `;
+        editPanel.insertBefore(wrap, saveBtn || null);
+
+        const urlEl = document.getElementById("editMenuPhotoUrl");
+        const fileEl = document.getElementById("editMenuPhotoFile");
+        const prevEl = document.getElementById("editMenuPhotoPreview");
+
+        urlEl.addEventListener("input", () => {
+          prevEl.style.display = "block";
+          prevEl.src = urlEl.value.trim() || FALLBACK_IMG;
+        });
+
+        fileEl.addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const compressed = await compressImage(file);
+            urlEl.value = compressed;
+            prevEl.style.display = "block";
+            prevEl.src = compressed;
+          } catch (err) {
+            console.error(err);
+          }
+        });
+      }
+    }
+  }
+
+  function attachPhotoToLatestMenu() {
+    const photoVal = (document.getElementById("newMenuPhotoUrl")?.value || "").trim();
+    if (!photoVal || !window.state || !Array.isArray(state.menus) || state.menus.length === 0) return;
+    const nameVal = (document.getElementById("newMenuName")?.value || "").trim().toLowerCase();
+    const target = [...state.menus].reverse().find(m => !nameVal || String(m.name || "").toLowerCase() === nameVal) || state.menus[state.menus.length - 1];
+    if (target) {
+      target.photo = photoVal;
+      target.image = photoVal;
+      if (typeof saveToCloud === "function") saveToCloud(["menus"]);
+      if (typeof window.renderMenus === "function") window.renderMenus();
+    }
+    const urlEl = document.getElementById("newMenuPhotoUrl");
+    const fileEl = document.getElementById("newMenuPhotoFile");
+    const prevEl = document.getElementById("newMenuPhotoPreview");
+    if (urlEl) urlEl.value = "";
+    if (fileEl) fileEl.value = "";
+    if (prevEl) prevEl.src = FALLBACK_IMG;
+  }
+
+  function attachPhotoToEditedMenu() {
+    const photoVal = (document.getElementById("editMenuPhotoUrl")?.value || "").trim();
+    if (!photoVal || !window.state || !Array.isArray(state.menus)) return;
+    const idx = state.menus.findIndex(m => m.id === state.editingMenuId);
+    if (idx !== -1) {
+      state.menus[idx].photo = photoVal;
+      state.menus[idx].image = photoVal;
+      if (typeof saveToCloud === "function") saveToCloud(["menus"]);
+      if (typeof window.renderMenus === "function") window.renderMenus();
+    }
+  }
+
+  function renderThumbnailsInMenuList() {
+    if (!window.state || !Array.isArray(state.menus)) return;
+    const menuByName = new Map();
+    state.menus.forEach(m => {
+      const imgSrc = m.photo || m.image;
+      if (m.name && imgSrc) {
+        menuByName.set(String(m.name).trim().toLowerCase(), imgSrc);
+      }
+    });
+
+    document.querySelectorAll("button").forEach(btn => {
+      const txt = (btn.textContent || "").trim();
+      if (txt !== "+") return;
+      const row = btn.parentElement;
+      if (!row || row.dataset.hasMenuThumb === "1") return;
+      const rowText = (row.textContent || "").toLowerCase();
+      let matchedImg = "";
+      for (const [mName, imgSrc] of menuByName.entries()) {
+        if (rowText.includes(mName)) {
+          matchedImg = imgSrc;
+          break;
+        }
+      }
+      if (!matchedImg) return;
+
+      const thumb = document.createElement("img");
+      thumb.src = matchedImg;
+      thumb.alt = "Foto Menu";
+      thumb.loading = "lazy";
+      thumb.style.cssText = "width:48px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;margin-right:8px;border:1px solid #e5e7eb;";
+      thumb.onerror = function () { this.style.display = "none"; };
+
+      row.dataset.hasMenuThumb = "1";
+      row.insertBefore(thumb, row.firstChild);
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setupAdminPhotoInputs();
+
+    if (typeof window.addMenu === "function") {
+      const origAddMenu = window.addMenu;
+      window.addMenu = function (...args) {
+        const res = origAddMenu.apply(this, args);
+        setTimeout(() => {
+          attachPhotoToLatestMenu();
+          renderThumbnailsInMenuList();
+        }, 120);
+        return res;
+      };
+    }
+
+    if (typeof window.saveEditedMenu === "function") {
+      const origSaveEdit = window.saveEditedMenu;
+      window.saveEditedMenu = function (...args) {
+        const res = origSaveEdit.apply(this, args);
+        setTimeout(() => {
+          attachPhotoToEditedMenu();
+          renderThumbnailsInMenuList();
+        }, 120);
+        return res;
+      };
+    }
+
+    if (typeof window.renderMenus === "function") {
+      const origRenderMenus = window.renderMenus;
+      window.renderMenus = function (...args) {
+        const res = origRenderMenus.apply(this, args);
+        setTimeout(renderThumbnailsInMenuList, 60);
+        return res;
+      };
+    }
+
+    setTimeout(renderThumbnailsInMenuList, 400);
+  });
+})();
+</script>
 
 </body>
 </html>
